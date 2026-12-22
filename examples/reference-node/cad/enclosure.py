@@ -32,8 +32,8 @@ def base(wall: float = 2.0, gap: float = 1.0):
         body += Pos(x, y, -STANDOFF) * Cylinder(3.2, STANDOFF, align=LOW)
     for x, y in HOLES:
         body -= Pos(x, y, -STANDOFF - 0.5) * Cylinder(1.25, STANDOFF + 0.5, align=LOW)
-    opening = Box(wall * 2, CONNECTOR_WIDTH + 0.6, CONNECTOR_HEIGHT + 0.3 + 20, align=LOW)
-    return body - Pos(-gap - wall / 2, CONNECTOR_Y, BOARD[2]) * opening
+    opening = Box(wall * 2, CONNECTOR_WIDTH + 0.6, CONNECTOR_HEIGHT + 20, align=LOW)
+    return body - Pos(-gap - wall / 2, CONNECTOR_Y, BOARD[2] - 0.3) * opening
 
 
 def lid(wall: float = 2.0, gap: float = 1.0):

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from morphe.models import CheckResult, CheckStatus, Location, StrictModel
 from morphe.models.provenance import file_digest
-from morphe.project import Part, Project
+from morphe.project import Part, Project, Shape
 from morphe.verification.process import ProcessResult, run
 
 WORKER = Path(__file__).with_name("worker.py")
@@ -32,7 +32,7 @@ def available(python: str = sys.executable) -> bool:
     return not result.error and result.exit_code == 0
 
 
-def _run(part: Part, root: Path, directory: Path, python: str, timeout: float) -> ProcessResult:
+def _run(part: Shape, root: Path, directory: Path, python: str, timeout: float) -> ProcessResult:
     """One run in a fresh process that inherits nothing from the caller's environment."""
     module = (root / part.module).resolve()
     if not module.is_relative_to(root.resolve()) or not module.is_file():
@@ -42,7 +42,7 @@ def _run(part: Part, root: Path, directory: Path, python: str, timeout: float) -
         "module": str(module),
         "function": part.function,
         "parameters": part.parameters,
-        "min_wall_mm": part.process.min_wall_mm,
+        "min_wall_mm": part.process.min_wall_mm if isinstance(part, Part) else None,
         "envelope_mm": part.envelope_mm,
         "solids": part.solids,
         "step": str(directory / "part.step"),
@@ -62,7 +62,7 @@ def _run(part: Part, root: Path, directory: Path, python: str, timeout: float) -
 
 
 def build_part(
-    part: Part, root: Path, output: Path, *, python: str = sys.executable, timeout: float = 300
+    part: Shape, root: Path, output: Path, *, python: str = sys.executable, timeout: float = 300
 ) -> tuple[CheckResult, BuiltPart | None]:
     check_id = f"cad.geometry.{part.name}"
 
@@ -130,7 +130,8 @@ def build_parts(
     project: Project, root: Path, output: Path, *, python: str = sys.executable
 ) -> tuple[tuple[CheckResult, ...], tuple[BuiltPart, ...]]:
     """Builds every part into `output`. Parts with a finding are reported and not written."""
-    if not project.parts:
+    shapes = (*project.parts, *project.hardware)
+    if not shapes:
         return (), ()
     if not available(python):
         missing = CheckResult(
@@ -141,5 +142,5 @@ def build_parts(
         )
         return (missing,), ()
     output.mkdir(parents=True, exist_ok=True)
-    pairs = [build_part(part, root, output, python=python) for part in project.parts]
+    pairs = [build_part(part, root, output, python=python) for part in shapes]
     return tuple(c for c, _ in pairs), tuple(b for _, b in pairs if b)

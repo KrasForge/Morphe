@@ -370,7 +370,8 @@ def measure(job, part):
     if solids and not findings:
         findings = self_intersections(shape)
     thinnest = None
-    if solids and not findings:  # Distances mean nothing in a broken solid.
+    # Distances mean nothing in a broken solid, and a bought part has no process to suit.
+    if solids and not findings and job["min_wall_mm"] is not None:
         for solid in solids:
             walls = Walls(solid, job["min_wall_mm"])
             findings += walls.measure()

@@ -27,12 +27,14 @@ class Process(StrictModel):
     min_wall_mm: Positive
 
 
-class Part(StrictModel):
+Point = tuple[float, float, float]
+
+
+class Shape(StrictModel):
     name: Name
     # "cad/enclosure.py:lid": a function that returns one build123d shape in millimetres.
     entrypoint: str = Field(pattern=r"^[^:]+\.py:[A-Za-z_][A-Za-z0-9_]*$")
     parameters: dict[str, bool | int | float | str] = Field(default_factory=dict)
-    process: Process
     solids: int = Field(default=1, ge=1)
     envelope_mm: tuple[Positive, Positive, Positive] | None = None
 
@@ -45,12 +47,44 @@ class Part(StrictModel):
         return self.entrypoint.rpartition(":")[2]
 
 
+class Part(Shape):
+    """Something the project makes. `at` and `rotate` put it into the frame of the board."""
+
+    process: Process
+    at: Point = (0, 0, 0)
+    rotate: Point = (0, 0, 0)
+
+
+class Hardware(Shape):
+    """Something the project buys and puts in, such as a screw, once for each place in `at`."""
+
+    at: tuple[Point, ...] = Field(min_length=1)
+    rotate: Point = (0, 0, 0)
+    cuts_into: dict[str, Positive] = Field(default_factory=dict)  # part: mm3 a thread displaces
+
+
+class Keepout(StrictModel):
+    """Room that has to stay free, for example for the plug of a cable."""
+
+    name: Name
+    low_mm: Point
+    high_mm: Point
+    allows: tuple[str, ...] = ()  # what may reach into it
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if any(a >= b for a, b in zip(self.low_mm, self.high_mm, strict=True)):
+            raise ValueError("low_mm has to be below high_mm on every axis")
+        return self
+
+
 class Board(StrictModel):
     """The KiCad design. Both files lie in one directory, as KiCad has it."""
 
     pcb: str = Field(pattern=r"\.kicad_pcb$")
     schematic: str = Field(pattern=r"\.kicad_sch$")
     rails: dict[str, Annotated[float, Field(ge=0)]] = Field(default_factory=dict)  # net: volts
+    flat: tuple[str, ...] = ()  # components without a body worth checking, such as fiducials
 
     @model_validator(mode="after")
     def together(self):
@@ -80,14 +114,20 @@ class Project(StrictModel):
     board: Board | None = None
     fpgas: tuple[Fpga, ...] = Field(default=(), alias="fpga")
     parts: tuple[Part, ...] = Field(default=(), alias="part")
+    hardware: tuple[Hardware, ...] = ()
+    keepouts: tuple[Keepout, ...] = Field(default=(), alias="keepout")
 
     @model_validator(mode="after")
     def consistent(self):
-        names = [p.name for p in self.parts]
+        shapes = (*self.parts, *self.hardware)
+        names = ["board", *(s.name for s in (*shapes, *self.keepouts))]
         if len(names) != len(set(names)):
-            raise ValueError("Part names must be unique")
-        for part in self.parts:
-            relative(part.module)
+            raise ValueError("Part names must be unique, and none can be called board")
+        for shape in shapes:
+            relative(shape.module)
+        for item in self.hardware:
+            if item.cuts_into.keys() - {p.name for p in self.parts}:
+                raise ValueError(f"{item.name} cuts into something that is no part")
         for fpga in self.fpgas:
             relative(fpga.constraints), relative(fpga.device)
         if self.fpgas and not self.board:

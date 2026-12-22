@@ -13,6 +13,7 @@ from morphe.engineering.pinout import compare_pins
 from morphe.kicad import KiCadCLI
 from morphe.kicad.netlist import Netlist, read_netlist
 from morphe.kicad.reports import interpret
+from morphe.mechanical.interference import check_interference
 from morphe.models import CheckResult, CheckStatus, VerificationReport
 from morphe.models.provenance import canonical_digest, file_digest
 from morphe.project import MANIFEST, Fpga, Project
@@ -106,8 +107,10 @@ def verify_project(root: Path, output: Path) -> VerificationReport:
     results: tuple[CheckResult, ...] = ()
     if project.board:
         results += check_board(project, root, output / "board")
-    if project.parts:
+    if project.parts or project.hardware:
         results += build_parts(project, root, output / "cad")[0]
+    if project.parts and (project.board or project.hardware or len(project.parts) > 1):
+        results += check_interference(project, root, output / "cad")
     if sources(root) != before:
         results += (
             CheckResult(
@@ -154,7 +157,9 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
             if result.exit_code != 0 or result.error:
                 failed.append(f"{name}: {result.error or result.stderr.strip()}")
     if project.parts:
-        shutil.copytree(output / "cad", unfinished / "cad")
+        (unfinished / "cad").mkdir()
+        for part in project.parts:
+            shutil.copy(output / "cad" / f"{part.name}.step", unfinished / "cad")
     if canonical_digest(sources(root)) != report.input_digest:
         failed.append("The project changed during the export")
     export = CheckResult(

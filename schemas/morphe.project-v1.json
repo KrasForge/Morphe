@@ -4,6 +4,14 @@
       "additionalProperties": false,
       "description": "The KiCad design. Both files lie in one directory, as KiCad has it.",
       "properties": {
+        "flat": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Flat",
+          "type": "array"
+        },
         "pcb": {
           "pattern": "\\.kicad_pcb$",
           "title": "Pcb",
@@ -85,9 +93,222 @@
       "title": "Fpga",
       "type": "object"
     },
+    "Hardware": {
+      "additionalProperties": false,
+      "description": "Something the project buys and puts in, such as a screw, once for each place in `at`.",
+      "properties": {
+        "at": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "At",
+          "type": "array"
+        },
+        "cuts_into": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "title": "Cuts Into",
+          "type": "object"
+        },
+        "entrypoint": {
+          "pattern": "^[^:]+\\.py:[A-Za-z_][A-Za-z0-9_]*$",
+          "title": "Entrypoint",
+          "type": "string"
+        },
+        "envelope_mm": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Envelope Mm"
+        },
+        "name": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "rotate": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rotate",
+          "type": "array"
+        },
+        "solids": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Solids",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "entrypoint",
+        "at"
+      ],
+      "title": "Hardware",
+      "type": "object"
+    },
+    "Keepout": {
+      "additionalProperties": false,
+      "description": "Room that has to stay free, for example for the plug of a cable.",
+      "properties": {
+        "allows": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allows",
+          "type": "array"
+        },
+        "high_mm": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "High Mm",
+          "type": "array"
+        },
+        "low_mm": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Low Mm",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "low_mm",
+        "high_mm"
+      ],
+      "title": "Keepout",
+      "type": "object"
+    },
     "Part": {
       "additionalProperties": false,
+      "description": "Something the project makes. `at` and `rotate` put it into the frame of the board.",
       "properties": {
+        "at": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "At",
+          "type": "array"
+        },
         "entrypoint": {
           "pattern": "^[^:]+\\.py:[A-Za-z_][A-Za-z0-9_]*$",
           "title": "Entrypoint",
@@ -149,6 +370,28 @@
         },
         "process": {
           "$ref": "#/$defs/Process"
+        },
+        "rotate": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rotate",
+          "type": "array"
         },
         "solids": {
           "default": 1,
@@ -212,6 +455,22 @@
         "$ref": "#/$defs/Fpga"
       },
       "title": "Fpga",
+      "type": "array"
+    },
+    "hardware": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Hardware"
+      },
+      "title": "Hardware",
+      "type": "array"
+    },
+    "keepout": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Keepout"
+      },
+      "title": "Keepout",
       "type": "array"
     },
     "name": {

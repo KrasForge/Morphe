@@ -26,3 +26,16 @@ entrypoint = "cad/enclosure.py:lid"
 parameters = { wall = 2.0 }
 process = { kind = "FDM", min_wall_mm = 1.2 }
 envelope_mm = [60, 45, 12]
+
+[[hardware]]
+name = "screw"
+entrypoint = "cad/fasteners.py:screw"
+parameters = { length = 16.0 }
+at = [[3.5, -3.5, 11.9], [46.5, -3.5, 11.9], [3.5, -31.5, 11.9], [46.5, -31.5, 11.9]]
+cuts_into = { base = 9.0 }
+
+[[keepout]]
+name = "cable"
+low_mm = [-20, -23.8, 1.6]
+high_mm = [-2, -11.2, 8.6]
+allows = ["J1"]
