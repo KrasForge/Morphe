@@ -7,6 +7,7 @@ from morphe.agents.change_plan import ChangePlan
 from morphe.bom.alternates import Alternate
 from morphe.bom.rollup import Bom
 from morphe.engineering.audio import AudioChain, NoiseBudget, OpAmpEnvelope
+from morphe.engineering.boot import BootWiringRules
 from morphe.engineering.clocks import ClockTree
 from morphe.engineering.fpga_device import DeviceRules
 from morphe.engineering.sequencing import SequencingRules
@@ -20,6 +21,7 @@ SCHEMAS = {
 }
 CHECK_INPUTS = {
     "alternate.schema.json": Alternate,
+    "boot-wiring.schema.json": BootWiringRules,
     "audio-chain.schema.json": AudioChain,
     "change-plan.schema.json": ChangePlan,
     "clock-tree.schema.json": ClockTree,

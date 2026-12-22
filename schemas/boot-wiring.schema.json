@@ -1,0 +1,283 @@
+{
+  "$defs": {
+    "BootLink": {
+      "additionalProperties": false,
+      "description": "One signal between the FPGA and its boot device.",
+      "properties": {
+        "function": {
+          "minLength": 1,
+          "title": "Function",
+          "type": "string"
+        },
+        "fpga_pin": {
+          "minLength": 1,
+          "title": "Fpga Pin",
+          "type": "string"
+        },
+        "flash_pin": {
+          "minLength": 1,
+          "title": "Flash Pin",
+          "type": "string"
+        },
+        "maximum_series_ohm": {
+          "default": 0,
+          "description": "0 allows only a direct net",
+          "minimum": 0,
+          "title": "Maximum Series Ohm",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "function",
+        "fpga_pin",
+        "flash_pin",
+        "evidence"
+      ],
+      "title": "BootLink",
+      "type": "object"
+    },
+    "DatasheetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "manufacturer": {
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "extracted_constraint": {
+          "minLength": 1,
+          "title": "Extracted Constraint",
+          "type": "string"
+        },
+        "source_location": {
+          "minLength": 1,
+          "title": "Source Location",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "document",
+        "manufacturer",
+        "revision",
+        "extracted_constraint",
+        "source_location"
+      ],
+      "title": "DatasheetEvidence",
+      "type": "object"
+    },
+    "FlashDevice": {
+      "additionalProperties": false,
+      "properties": {
+        "mpn": {
+          "minLength": 1,
+          "title": "Mpn",
+          "type": "string"
+        },
+        "supply_pins": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supply Pins",
+          "type": "array"
+        },
+        "ground_pins": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Ground Pins",
+          "type": "array"
+        },
+        "minimum_supply_v": {
+          "exclusiveMinimum": 0,
+          "title": "Minimum Supply V",
+          "type": "number"
+        },
+        "maximum_supply_v": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Supply V",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "mpn",
+        "supply_pins",
+        "ground_pins",
+        "minimum_supply_v",
+        "maximum_supply_v",
+        "evidence"
+      ],
+      "title": "FlashDevice",
+      "type": "object"
+    },
+    "PinLevel": {
+      "additionalProperties": false,
+      "description": "A strap or pull that the device needs on one of its pins.",
+      "properties": {
+        "function": {
+          "minLength": 1,
+          "title": "Function",
+          "type": "string"
+        },
+        "fpga_pin": {
+          "minLength": 1,
+          "title": "Fpga Pin",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "high",
+            "low"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "strap": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name in required_boot_straps",
+          "title": "Strap"
+        },
+        "minimum_ohm": {
+          "description": "0 allows a direct connection",
+          "minimum": 0,
+          "title": "Minimum Ohm",
+          "type": "number"
+        },
+        "maximum_ohm": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Ohm",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "function",
+        "fpga_pin",
+        "level",
+        "minimum_ohm",
+        "maximum_ohm",
+        "evidence"
+      ],
+      "title": "PinLevel",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the data sheets say about one configuration interface of one device.",
+  "properties": {
+    "interface": {
+      "minLength": 1,
+      "title": "Interface",
+      "type": "string"
+    },
+    "flash": {
+      "$ref": "#/$defs/FlashDevice"
+    },
+    "configuration_supply_pins": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Configuration Supply Pins",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/BootLink"
+      },
+      "minItems": 1,
+      "title": "Links",
+      "type": "array"
+    },
+    "levels": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PinLevel"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "header": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {},
+      "description": "Function of the programming header: FPGA pin",
+      "title": "Header",
+      "type": "object"
+    }
+  },
+  "required": [
+    "interface",
+    "flash",
+    "configuration_supply_pins",
+    "links"
+  ],
+  "title": "BootWiringRules",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

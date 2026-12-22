@@ -16,6 +16,7 @@ from morphe.engineering.audits import (
     check_protection,
     check_testpoints,
 )
+from morphe.engineering.boot import BootWiringInput
 from morphe.engineering.clocks import ClockTree
 from morphe.engineering.fpga import FamilyRules, check_banks
 from morphe.engineering.fpga_device import BootPlan, DeviceRules, check_pin_plan
@@ -136,6 +137,11 @@ CHECKS = {
         BootInput,
         lambda x: x.plan.audit(x.rules),
         "Declared configuration/flash/strap expectations",
+    ),
+    "check_fpga_boot_wiring": (
+        BootWiringInput,
+        lambda x: x.audit(),
+        "Cited boot links, straps, pulls, supplies and header against netlist and pin plan",
     ),
     "check_power_sequencing": (
         SequencingInput,

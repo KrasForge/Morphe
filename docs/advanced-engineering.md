@@ -28,6 +28,25 @@ compatibility. It never substitutes parts. See "Timing of an alternate part" bel
 affected objects, checks, risks and rollback artifacts. Explicit-user-intent text must
 come from the trusted harness; a model filling that field cannot authorize itself.
 
+### FPGA boot wiring
+
+`check_fpga_boot` judges what a boot plan declares. `check_fpga_boot_wiring` compares it with the
+schematic: it takes the netlist (`kicad.netlist.read_netlist`), the pin plan, the voltages of the
+rails and cited wiring rules for one interface.
+
+| Result `fpga.boot-wiring.*` | What it compares |
+|---|---|
+| `parts` | MPN of the fitted FPGA and flash with the boot plan and the rules |
+| `link.FUNCTION` | FPGA pin with flash pin, directly or through one allowed series resistor, and the name in the pin plan |
+| `level.FUNCTION` | Side and resistance of each strap and pull. Parts marked "do not populate" do not count |
+| `straps` | Whether the wiring rules cover every strap of the device rules |
+| `supplies` | Voltages at flash and configuration bank with the boot plan and the flash limits |
+| `header` | Each programming function from the FPGA pin to the header pin |
+
+Resistors are parts named R and a number with two pins. A value that cannot be read, a rail without
+a voltage or a missing rule is SKIP. The check does not see other parts that drive a boot net,
+resistors inside a network or another part, translators, or signal quality.
+
 ### Power sequencing
 
 `check_power_sequencing` takes the cited rules of one device and the observed rails. Each rail has
