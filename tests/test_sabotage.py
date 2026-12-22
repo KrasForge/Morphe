@@ -80,12 +80,14 @@ def test_sabotage_blocks_the_export(node, capsys, mutation):
     mutation.apply(node)
     code, results, output = export(node, capsys)
     assert code != 0
-    assert sorted(p.name for p in output.iterdir()) == [
+    # Reports and drawings of the failure, but nothing that could be manufactured.
+    assert {p.name for p in output.iterdir()} <= {
         "board",
         "bom.json",
         "cad",
+        "drawings",
         "verification.json",
-    ]
+    }
     blocked = {r["check_id"] for r in results if r["status"] not in ("PASS", "NOT_APPLICABLE")}
     assert mutation.check in blocked, results
     text = [f"{r['name']} {r['message']}" for r in results if r["status"] != "PASS"]

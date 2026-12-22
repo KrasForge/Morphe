@@ -48,9 +48,13 @@ def test_a_section_shows_the_measures(built, tmp_path):
     _, files = draw(*built, tmp_path / "drawings")
     text = files["section-screws.svg"].decode()
     assert text.count('class="hardware"') == 2  # two of the four screws are at this place
-    box = [float(v) for v in re.search(r'viewBox="([^"]*)"', text)[1].split()]
-    # The enclosure is 56 mm wide, and the cable is not at this place.
-    assert box[2] == pytest.approx(56 + 12, abs=0.1)
+    (base,) = re.findall(r'd="([^"]*)"><title>base<', text)
+    xs = []
+    for start, steps in re.findall(r"M(\S+) \S+l([^Mz]*)", base):
+        xs.append(float(start))
+        for step in re.findall(r"(\S+) \S+", steps):
+            xs.append(xs[-1] + float(step))
+    assert max(xs) - min(xs) == pytest.approx(56, abs=0.05)  # the width of the enclosure
 
 
 def test_a_collision_is_red_and_gets_its_own_section(built, tmp_path):
