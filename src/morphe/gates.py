@@ -117,8 +117,8 @@ def verify_project(root: Path, output: Path) -> VerificationReport:
     (output / "bom.json").write_text(bom.model_dump_json(by_alias=True, indent=2) + "\n")
     if project.parts or project.hardware:
         results += build_parts(project, root, output / "cad")[0]
-    if project.parts and (project.board or project.hardware or len(project.parts) > 1):
-        results += check_interference(project, root, output / "cad")
+    if project.parts:
+        results += check_interference(project, root, output / "cad", output / "drawings")
     if sources(root) != before:
         results += (
             CheckResult(
@@ -166,6 +166,7 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
                 failed.append(f"{name}: {result.error or result.stderr.strip()}")
     shutil.copy(output / "bom.json", unfinished)
     if project.parts:
+        shutil.copytree(output / "drawings", unfinished / "drawings")
         (unfinished / "cad").mkdir()
         for part in project.parts:
             shutil.copy(output / "cad" / f"{part.name}.step", unfinished / "cad")

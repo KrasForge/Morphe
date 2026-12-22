@@ -468,6 +468,38 @@
       ],
       "title": "Process",
       "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "description": "A cut for the drawings, across the axis at the given place in the frame of the board.",
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "number"
+        },
+        "axis": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "axis",
+        "at"
+      ],
+      "title": "Section",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -543,6 +575,14 @@
       "const": "morphe.project-v1",
       "title": "Schema",
       "type": "string"
+    },
+    "section": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Section",
+      "type": "array"
     }
   },
   "required": [

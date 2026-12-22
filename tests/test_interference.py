@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from morphe.mechanical.interference import allowed_mm3, label_bodies, model_file
+from morphe.mechanical.interference import allowances, label_bodies, model_file
 from morphe.project import Project
 
 NODE = Path(__file__).parents[1] / "examples/reference-node"
@@ -54,12 +54,11 @@ def test_library_models_prefer_step_files(tmp_path, monkeypatch):
 
 
 def test_only_declared_overlaps_are_allowed():
-    project = Project.load(NODE)
-    assert allowed_mm3(project, "base", "screw#3") == 9
-    assert allowed_mm3(project, "lid", "screw#3") == 0
-    assert allowed_mm3(project, "J1", "cable") == float("inf")
-    assert allowed_mm3(project, "base", "cable") == 0
-    assert allowed_mm3(project, "C14", "lid") == 0
+    allowed = allowances(Project.load(NODE))
+    assert allowed == {
+        **{frozenset((f"screw#{n}", "base")): 9 for n in range(1, 5)},
+        frozenset(("J1", "cable")): float("inf"),
+    }
 
 
 @pytest.mark.parametrize(

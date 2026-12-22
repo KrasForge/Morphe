@@ -57,6 +57,7 @@ def load(job):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).parent))  # for drawing.py; `python -P` leaves it out
     job = json.loads(Path(sys.argv[1]).read_text())
     solids = []
     for name, group, shape in load(job):
@@ -69,7 +70,8 @@ def main():
             solids.append((name, group, solid.wrapped, bounds(solid.wrapped)))
     if job["board"] and not any(group == "board" for _, group, _, _ in solids):
         raise ValueError("The STEP file has no board body")
-    pairs = {}
+    allowed = {frozenset((a, b)): limit or math.inf for a, b, limit in job["allowed"]}
+    pairs, collisions = {}, []
     compared = 0
     for i, (one, group, shape, box) in enumerate(solids):
         for two, other, second, second_box in solids[i + 1 :]:
@@ -89,10 +91,36 @@ def main():
                 entry = pairs.setdefault((one, two), {"a": one, "b": two, "volume": 0, "boxes": []})
                 entry["volume"] += overlap
                 entry["boxes"].append(corners(bounds(common.Shape())))
+                if overlap > allowed.get(frozenset((one, two)), job["rounding_mm3"]):
+                    collisions.append((one, two, common.Shape()))
     # What the check looked at, so that a report shows what it covers.
     names = sorted({(name, group) for name, group, _, _ in solids})
     result = {"overlaps": list(pairs.values()), "bodies": names, "compared": compared}
     Path(job["result"]).write_text(json.dumps(result, sort_keys=True, allow_nan=False))
+    if job["drawings"]:
+        draw(job, solids, collisions)
+
+
+def draw(job, solids, collisions):
+    from drawing import VIEWS, draw_section, draw_view
+
+    target = Path(job["drawings"])
+    bodies = [(name, group, shape) for name, group, shape, _ in solids]
+    title = job["title"]
+    for name in VIEWS:
+        (target / f"{name}.svg").write_text(draw_view(title, name, bodies, collisions))
+    whole = Bnd_Box()
+    for _, group, _, box in solids:
+        if group != "keepout":
+            whole.Add(box)
+    low, high = corners(whole)
+    cuts = [(f"section-{axis}", axis, (low[i] + high[i]) / 2) for i, axis in enumerate("xy")]
+    cuts += [(f"section-{s['name']}", s["axis"], s["at"]) for s in job["sections"]]
+    for number, (_, _, shape) in enumerate(collisions[:5]):
+        a, b = corners(bounds(shape))
+        cuts.append((f"collision-{number}", "y", (a[1] + b[1]) / 2))
+    for name, axis, at in cuts:
+        (target / f"{name}.svg").write_text(draw_section(title, axis, at, bodies, collisions))
 
 
 if __name__ == "__main__":
