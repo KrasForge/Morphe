@@ -73,7 +73,10 @@ def places(source: Path) -> dict[str, tuple[str | None, str | None]]:
             if isinstance(child, list):
                 visit(child)
 
-    visit(parse_sexpr(source.read_text()))
+    try:
+        visit(parse_sexpr(source.read_text()))
+    except (OSError, ValueError):
+        return {}  # The violation counts, also when its layer and net stay unknown.
     return found
 
 
