@@ -49,8 +49,9 @@ manufacturing; the signed release in [manufacturing-release.md](manufacturing-re
 KiCad's ERC on the schematic, and its DRC on the board including the comparison with the
 schematic. Every violation blocks, also warnings and exclusions, and so does a missing KiCad.
 Each object of a violation has a location: x and y in millimetres, layer, net and severity. A
-violation of the schematic has no layer. KiCad 10.0 writes the positions of an ERC report 100
-times too small; Morphe corrects that.
+violation of the schematic has no layer. KiCad 10.0.6 writes the positions of an ERC report 100
+times too small and 10.0.9 writes them right; Morphe compares them with the drawing and corrects
+them where needed.
 
 **FPGA pins.** Every port in the constraint file has to be on an I/O pin of the device that the
 schematic connects to the net of that name. `led[3]`, `LED_3` and `/io/LED3` count as the same

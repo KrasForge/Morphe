@@ -87,7 +87,7 @@ def test_violations_say_where(node, capsys):
     def place(location):
         return tuple(location[k] for k in ("x_mm", "y_mm", "layer", "net", "severity"))
 
-    # Drawn at (53.34, 63.5): see ERC_SCALE for why this is worth a test.
+    # Drawn at (53.34, 63.5). See erc_scale: versions of KiCad report this differently.
     assert place(found["pin_not_connected"][0]) == (53.34, 63.5, None, None, "error")
     assert [place(x) for x in found["clearance"]] == [
         (21.5, 16.865, "F.Cu,F.Mask,F.Paste", "RX", "error"),

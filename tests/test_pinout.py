@@ -7,6 +7,7 @@ from morphe.engineering.constraints import read_lpf, read_pcf, read_xdc
 from morphe.engineering.fpga import FamilyRules
 from morphe.engineering.pinout import compare_pins
 from morphe.kicad.netlist import parse
+from morphe.kicad.reports import Place, Violation, erc_scale
 
 NODE = Path(__file__).parents[1] / "examples/reference-node"
 RULES = FamilyRules.model_validate(json.loads((NODE / "fpga/device.json").read_text()))
@@ -151,3 +152,12 @@ def test_two_nets_with_one_name_need_the_manifest():
     settings = {"unused": ("/other/TX",)}
     assert "tx could be /TX and /other/TX" in compare(read_lpf(LPF), wires, **settings).message
     assert compare(read_lpf(LPF), wires, nets={"tx": "/TX"}, **settings).status == "PASS"
+
+
+@pytest.mark.parametrize("reported", [0.01, 1])
+def test_erc_positions_follow_the_drawing(reported):
+    known = {"pin": Place(None, None, (63.5, 63.5))}
+    item = {"uuid": "pin", "description": "", "pos": {"x": 53.34 * reported, "y": 63.5 * reported}}
+    violation = Violation(type="t", description="", severity="error", items=[item])
+    assert erc_scale([violation], known, 1.0) * reported == pytest.approx(1)
+    assert erc_scale([violation], {}, 1.0) is None

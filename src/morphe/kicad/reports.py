@@ -1,8 +1,9 @@
 """Strict interpretation of KiCad 10 ERC/DRC JSON, including omitted/excluded checks."""
 
 import json
+import math
 from pathlib import Path
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -52,32 +53,58 @@ class ReportData(BaseModel):
 
 
 MM = {"mm": 1.0, "mils": 0.0254, "in": 25.4}
-# KiCad 10.0 writes the positions of an ERC report 100 times too small, whatever unit it names.
-# tests/test_sabotage.py compares them with the drawing and fails once that is repaired.
-ERC_SCALE = 100.0
 
 
-def places(source: Path) -> dict[str, tuple[str | None, str | None]]:
-    """Layer and net of every object of a board or schematic, by its UUID."""
+class Place(NamedTuple):
+    layer: str | None
+    net: str | None
+    at: tuple[float, float] | None  # of the object, or of the symbol it belongs to
+
+
+def places(source: Path) -> dict[str, Place]:
+    """Every object of a board, or of all sheets next to a schematic, by its UUID."""
     found = {}
 
-    def visit(node: list) -> None:
+    def visit(node: list, at: tuple[float, float] | None) -> None:
         values = {c[0]: c[1:] for c in node if isinstance(c, list) and c and isinstance(c[0], str)}
+        if len(values.get("at", [])) >= 2 and node[0] != "property":
+            at = (float(values["at"][0]), float(values["at"][1]))
         if "uuid" in values:
             layers = values.get("layer") or values.get("layers") or []
             net = next((str(n) for n in values.get("net", [])[-1:]), None)
             if node[0] in {"label", "global_label", "hierarchical_label"}:
                 net = node[1]
-            found[values["uuid"][0]] = (",".join(map(str, layers)) or None, net)
+            found[values["uuid"][0]] = Place(",".join(map(str, layers)) or None, net, at)
         for child in node:
             if isinstance(child, list):
-                visit(child)
+                visit(child, at)
 
-    try:
-        visit(parse_sexpr(source.read_text()))
-    except (OSError, ValueError):
-        return {}  # The violation counts, also when its layer and net stay unknown.
+    sheets = [source]
+    if source.suffix == ".kicad_sch":
+        sheets += [p for p in sorted(source.parent.glob("*.kicad_sch")) if p.name != source.name]
+    for sheet in sheets:
+        try:
+            visit(parse_sexpr(sheet.read_text()), None)
+        except (OSError, ValueError):
+            continue  # The violation counts, also when its layer and net stay unknown.
     return found
+
+
+def erc_scale(violations: list[Violation], known: dict[str, Place], unit: float) -> float | None:
+    """KiCad up to at least 10.0.6 writes the positions of an ERC report 100 times too small, and
+    10.0.9 writes them right. The drawing tells which it is: a pin lies near its symbol.
+    None if no reported object is in the drawing."""
+    pairs = [
+        ((item.pos["x"] * unit, item.pos["y"] * unit), known[item.uuid].at)
+        for violation in violations
+        for item in violation.items
+        if item.uuid in known and known[item.uuid].at
+    ]
+    if not pairs:
+        return None
+    return min(
+        (1.0, 100.0), key=lambda f: sum(math.dist((x * f, y * f), at) for (x, y), at in pairs)
+    )
 
 
 def interpret(
@@ -115,8 +142,9 @@ def interpret(
             violations = [*data.violations, *data.unconnected_items, *data.schematic_parity]
         ignored = {x["key"] for x in data.ignored_checks}
         details = []
-        scale = MM[data.coordinate_units] * (ERC_SCALE if kind == "erc" else 1)
         known = places(source) if violations else {}
+        unit = MM[data.coordinate_units]
+        factor = erc_scale(violations, known, unit) if kind == "erc" else 1.0
         for i, violation in enumerate(violations):
             status = (
                 CheckStatus.WARN
@@ -126,11 +154,13 @@ def interpret(
             severity = CheckSeverity.WARNING if status == CheckStatus.WARN else CheckSeverity.ERROR
             locations = []
             for item in violation.items:
-                layer, net = known.get(item.uuid, (None, None))
+                if factor is None:
+                    continue  # Better no position than a wrong one.
+                layer, net, _ = known.get(item.uuid, (None, None, None))
                 locations.append(
                     Location(
-                        x_mm=round(item.pos["x"] * scale, 6),
-                        y_mm=round(item.pos["y"] * scale, 6),
+                        x_mm=round(item.pos["x"] * unit * factor, 6),
+                        y_mm=round(item.pos["y"] * unit * factor, 6),
                         layer=layer,
                         net=net,
                         severity=severity,
