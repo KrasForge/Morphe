@@ -125,6 +125,47 @@ through each of the first five collisions. Overlaps that block are red. Each lin
 body that its `<title>` names. The same project gives the same bytes. OpenCASCADE draws them, so
 no display is needed.
 
+## Colliders
+
+`build/colliders.glb` holds the parts, the board and the hardware for a spatial twin, as glTF 2.0
+in metres with Y up: the point (x, y, z) of the design becomes (x, z, -y) / 1000. The conversion
+is in the vertices, no node has a scale or a rotation, so a reader has nothing to convert. Under
+`extras` (`morphe.colliders-v1`) stands the exact size of each solid to compare with. The
+triangles lie at most 0.05 mm from the surface.
+
+`[[anchor]]` names a point where the assembly is mounted, in the frame of the board:
+
+```toml
+[[anchor]]
+name = "foot-left"
+part = "base"
+at = [3.5, -17.5, -6.0]
+normal = [0, 0, -1]
+```
+
+It has to lie on a flat face of that part that looks along `normal`, otherwise the check
+`assembly.colliders` fails.
+
+## Receipt and release card
+
+`export-fab` also writes `build/export/receipt.json` (`morphe.receipt-v1`): the digest of the
+sources, the result of each check, the versions of the tools and the digest of
+`fab/manifest.json`, which in turn has that of every file. Without a signature it proves nothing
+about who made it.
+
+```sh
+morphe sign-receipt build/export --key receipt.pem          # Ed25519, closed to others
+morphe verify-receipt build/export --public-key receipt.pub # also compares every file
+morphe release-card build/export --workspace WORKSPACE --key release-a \
+  --previous OLD_EXPORT --public-key receipt.pub
+```
+
+Keep the key where no agent can reach it. `release-card` writes one HTML page (checks, drawings
+with new lines green and removed ones red, changes of the BOM, the receipt) and a proposal for
+Praxis into the workspace of a task. Praxis binds the digest of the page and Modulo's Reviewer
+Inbox shows the proposal. The card asks for a decision and is none: the files are not approved
+for manufacturing.
+
 ## Stress
 
 `[[fea]]` asks for a linear static case: Gmsh makes the mesh, CalculiX solves it, and the yield

@@ -203,6 +203,8 @@ def check_interference(
                 ],
                 "drawings": str(work / "drawings") if drawings else None,
                 "title": f"{project.name}, revision {project.revision}",
+                "colliders": str(work / "colliders.glb"),
+                "anchors": [a.model_dump() for a in project.anchors],
                 "sections": [s.model_dump() for s in project.sections],
             }
             (work / "job.json").write_text(json.dumps(job))
@@ -225,6 +227,7 @@ def check_interference(
                 count = len(list((work / "drawings").iterdir()))
                 if not failed:
                     shutil.copytree(work / "drawings", drawings)
+                    shutil.copyfile(work / "colliders.glb", drawings.with_name("colliders.glb"))
                 drawn = CheckResult(
                     check_id="assembly.drawings",
                     name="Drawings",
@@ -271,4 +274,15 @@ def check_interference(
         head = summary(CheckStatus.FAIL, f"{len(results)} collisions among {count}", bodies)
     else:
         head = summary(CheckStatus.PASS, f"No collision among {count}", bodies)
+    if drawn and "anchors" in data:
+        wrong = data["anchors"]
+        count = len(project.anchors)
+        anchored = CheckResult(
+            check_id="assembly.colliders",
+            name="Colliders and mounting anchors",
+            status=CheckStatus.FAIL if wrong else CheckStatus.PASS,
+            message="; ".join(wrong) or f"glTF in metres, {count} mounting anchors",
+            source="OpenCASCADE tessellation",
+        )
+        return head, *results, drawn, anchored
     return head, *results, *((drawn,) if drawn else ())

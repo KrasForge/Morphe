@@ -111,6 +111,21 @@ class Case(StrictModel):
         return self
 
 
+class Anchor(StrictModel):
+    """Where the assembly is mounted: a point on a flat face of a part, in the board's frame."""
+
+    name: Name
+    part: Name
+    at: Point
+    normal: Point  # points away from the part
+
+    @model_validator(mode="after")
+    def directed(self):
+        if not any(self.normal):
+            raise ValueError(f"{self.name} has no normal")
+        return self
+
+
 class Section(StrictModel):
     """A cut for the drawings, across the axis at the given place in the frame of the board."""
 
@@ -161,6 +176,7 @@ class Project(StrictModel):
     keepouts: tuple[Keepout, ...] = Field(default=(), alias="keepout")
     sections: tuple[Section, ...] = Field(default=(), alias="section")
     fea: tuple[Case, ...] = ()
+    anchors: tuple[Anchor, ...] = Field(default=(), alias="anchor")
 
     @model_validator(mode="after")
     def consistent(self):
@@ -173,6 +189,11 @@ class Project(StrictModel):
             raise ValueError("Section names must be unique; x and y are drawn anyway")
         if len({c.name for c in self.fea}) != len(self.fea):
             raise ValueError("Names of FEA cases must be unique")
+        if len({a.name for a in self.anchors}) != len(self.anchors):
+            raise ValueError("Names of anchors must be unique")
+        for anchor in self.anchors:
+            if anchor.part not in {p.name for p in self.parts}:
+                raise ValueError(f"{anchor.name} is on something that is no part")
         for case in self.fea:
             if case.part not in {p.name for p in self.parts}:
                 raise ValueError(f"{case.name} loads something that is no part")

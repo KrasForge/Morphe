@@ -14,6 +14,7 @@ from morphe.bom.adafruit import Adafruit
 from morphe.bom.importer import import_bom
 from morphe.bom.jlcsearch import JLCSearch
 from morphe.bom.policy import BOMPolicy, audit_bom
+from morphe.card import make_card
 from morphe.config import load_yaml, validate_document
 from morphe.datasheets.registry import Registry, SourcedLimit
 from morphe.engineering.power import PowerTree
@@ -23,6 +24,8 @@ from morphe.models import CheckResult, CheckStatus, VerificationReport
 from morphe.models.engineering import Review
 from morphe.models.provenance import InputIdentity
 from morphe.project import MANIFEST
+from morphe.receipt import sign
+from morphe.receipt import verify as verify_receipt
 from morphe.release import GateConfig, evaluate
 from morphe.release.attestations import Attestation, TrustedSigner
 from morphe.release.coordinator import ReleaseProject, finalize_release, identify, release
@@ -54,6 +57,18 @@ def main(argv: list[str] | None = None) -> int:
     fab = sub.add_parser("export-fab", help="Fabrication files, if every gate passes")
     fab.add_argument("project", type=Path, nargs="?", default=Path("."))
     fab.add_argument("--output", type=Path, help="New directory, default build/export")
+    signing = sub.add_parser("sign-receipt", help="Sign the receipt of an export with your key")
+    signing.add_argument("output", type=Path, help="Directory written by export-fab")
+    signing.add_argument("--key", type=Path, required=True, help="Ed25519 private key, PEM")
+    checking_receipt = sub.add_parser("verify-receipt", help="Check receipt, files and signature")
+    checking_receipt.add_argument("output", type=Path)
+    checking_receipt.add_argument("--public-key", type=Path, required=True, help="Ed25519, PEM")
+    card = sub.add_parser("release-card", help="Ask for approval in Modulo's Reviewer Inbox")
+    card.add_argument("output", type=Path, help="Directory written by export-fab")
+    card.add_argument("--workspace", type=Path, required=True, help="Workspace of the Praxis task")
+    card.add_argument("--key", required=True, help="Name of the proposal")
+    card.add_argument("--previous", type=Path, help="Export to compare with")
+    card.add_argument("--public-key", type=Path, help="Refuse a receipt this key did not sign")
     environment = sub.add_parser("doctor", help="Look for the external tools")
     environment.add_argument("--probe-mcp", action="store_true")
     validate = sub.add_parser("validate")
@@ -166,6 +181,23 @@ def main(argv: list[str] | None = None) -> int:
             report = verify_project(args.project, args.output or args.project / "build" / "verify")
         elif args.command == "export-fab":
             report = export_fab(args.project, args.output or args.project / "build" / "export")
+        elif args.command in {"sign-receipt", "verify-receipt"}:
+            if args.command == "sign-receipt":
+                receipt = sign(args.output, args.key)
+            else:
+                receipt = verify_receipt(args.output, args.public_key)
+            print(json.dumps({"status": "PASS", "key_id": receipt.signature.key_id}))
+            return 0
+        elif args.command == "release-card":
+            proposal = make_card(
+                args.output,
+                args.workspace,
+                args.key,
+                previous=args.previous,
+                public_key=args.public_key,
+            )
+            print(json.dumps({"status": "PASS", "proposal": str(proposal)}))
+            return 0
         elif args.command == "evaluate-gates":
             inputs = (
                 VerificationReport.model_validate_json(args.report.read_text())
