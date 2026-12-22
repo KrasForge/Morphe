@@ -1,0 +1,15 @@
+[[document]]
+id = "plastic"
+title = "Synthetic plastic"
+components = ["plastic"]
+manufacturer = "Morphe test fixture"
+revision = "1"
+local_path = "datasheets/plastic.md"
+sha256 = "5383a8bb0f58031528cc288b3a030239031aac1c680b552c400901fbdc267519"
+
+[[material]]
+name = "plastic"
+yield_mpa = { value = 40, document = "plastic", section = "1", quote = "Yield strength 40 MPa" }
+youngs_modulus_mpa = { value = 2000, document = "plastic", section = "1", quote = "Young's modulus 2000 MPa" }
+poisson_ratio = { value = 0.35, document = "plastic", section = "1", quote = "Poisson's ratio 0.35" }
+thermal_expansion_per_k = { value = 0.0001, document = "plastic", section = "1", quote = "thermal expansion 0.0001 per kelvin" }

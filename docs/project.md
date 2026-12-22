@@ -56,6 +56,17 @@ allows = ["J1"]                         # what may reach into it
 name = "screws"
 axis = "y"                              # x, y or z
 at = -3.5
+
+[[fea]]                                 # stress of one part, in the frame of that part
+name = "tip-load"
+part = "arm"
+required = true                         # default; false lets a missing solver pass as skipped
+target_sf = 2.0                         # yield strength over highest von Mises stress
+mesh_mm = 2.0
+fixed = [[0, -5, -2.5], [0, 5, 2.5]]    # box around the faces that are held
+load = [{ face = [[50, -5, -2.5], [50, 5, 2.5]], force_n = [0, 0, -27] }]
+temperature_c = 60                      # optional, of the whole part
+reference_c = 20                        # temperature without stress, default
 ```
 
 `kind` is `FDM`, `SLA`, `CNC` or `sheet_metal`. The wall limit depends on the shop and the
@@ -113,6 +124,23 @@ hidden lines dashed, sections through the middle across x and y, those of `[[sec
 through each of the first five collisions. Overlaps that block are red. Each line belongs to a
 body that its `<title>` names. The same project gives the same bytes. OpenCASCADE draws them, so
 no display is needed.
+
+## Stress
+
+`[[fea]]` asks for a linear static case: Gmsh makes the mesh, CalculiX solves it, and the yield
+strength divided by the highest von Mises stress at any node has to reach `target_sf`. Yield
+strength, stiffness and thermal expansion have to be cited in the ratings file. A force spreads
+evenly over the faces inside its box; a held face cannot move at all. The gate compares the
+reaction of the support with the applied force before it believes a result.
+
+Without `gmsh` or `ccx` the result is `SKIPPED_MISSING_BINARY`. A required case then fails. With
+`required = false` it is skipped: `verify` and `export-fab` end with exit code 2, the files are
+written, and their `manifest.json` lists the case under `skipped`.
+
+**Limits.** One material without preferred direction, although printed plastic has one. No
+contact, buckling, fatigue, creep or heat flow; a temperature is the same everywhere. A sharp
+inner corner gives a higher stress with every finer mesh, so model the fillet, and compare two
+values of `mesh_mm` before you trust a result.
 
 ## Bill of materials and ratings
 

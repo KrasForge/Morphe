@@ -48,6 +48,113 @@
       "title": "Board",
       "type": "object"
     },
+    "Case": {
+      "additionalProperties": false,
+      "description": "Stress of one part under loads, a temperature, or both.",
+      "properties": {
+        "fixed": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Fixed",
+          "type": "array"
+        },
+        "load": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Load"
+          },
+          "title": "Load",
+          "type": "array"
+        },
+        "mesh_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Mesh Mm",
+          "type": "number"
+        },
+        "name": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "part": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Part",
+          "type": "string"
+        },
+        "reference_c": {
+          "default": 20,
+          "title": "Reference C",
+          "type": "number"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "target_sf": {
+          "exclusiveMinimum": 1,
+          "title": "Target Sf",
+          "type": "number"
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature C"
+        }
+      },
+      "required": [
+        "name",
+        "part",
+        "target_sf",
+        "mesh_mm",
+        "fixed"
+      ],
+      "title": "Case",
+      "type": "object"
+    },
     "Fpga": {
       "additionalProperties": false,
       "description": "An FPGA whose constraint file has to agree with the schematic.",
@@ -305,6 +412,75 @@
       "title": "Keepout",
       "type": "object"
     },
+    "Load": {
+      "additionalProperties": false,
+      "description": "A force spread evenly over the faces that lie in the box, in the frame of the part.",
+      "properties": {
+        "face": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Face",
+          "type": "array"
+        },
+        "force_n": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Force N",
+          "type": "array"
+        }
+      },
+      "required": [
+        "face",
+        "force_n"
+      ],
+      "title": "Load",
+      "type": "object"
+    },
     "Part": {
       "additionalProperties": false,
       "description": "Something the project makes. `at` and `rotate` put it into the frame of the board.",
@@ -514,6 +690,14 @@
         }
       ],
       "default": null
+    },
+    "fea": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Case"
+      },
+      "title": "Fea",
+      "type": "array"
     },
     "fpga": {
       "default": [],
