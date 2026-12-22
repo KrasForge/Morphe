@@ -1,5 +1,27 @@
 {
   "$defs": {
+    "Board": {
+      "additionalProperties": false,
+      "description": "The KiCad design. Both files lie in one directory, as KiCad has it.",
+      "properties": {
+        "pcb": {
+          "pattern": "\\.kicad_pcb$",
+          "title": "Pcb",
+          "type": "string"
+        },
+        "schematic": {
+          "pattern": "\\.kicad_sch$",
+          "title": "Schematic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pcb",
+        "schematic"
+      ],
+      "title": "Board",
+      "type": "object"
+    },
     "Part": {
       "additionalProperties": false,
       "properties": {
@@ -110,6 +132,17 @@
   },
   "additionalProperties": false,
   "properties": {
+    "board": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Board"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
     "name": {
       "maxLength": 64,
       "pattern": "^[a-z0-9][a-z0-9_-]*$",

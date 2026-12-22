@@ -12,6 +12,7 @@ somebody other than the designer.
 uv sync --extra dev --extra geometry
 uv run morphe init my-node            # a project with one part
 uv run morphe verify my-node          # every gate of my-node/morphe.toml
+uv run morphe export-fab my-node      # the fabrication files, if every gate passes
 uv run morphe doctor                  # which external tools are there
 ```
 

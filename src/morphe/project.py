@@ -45,10 +45,27 @@ class Part(StrictModel):
         return self.entrypoint.rpartition(":")[2]
 
 
+class Board(StrictModel):
+    """The KiCad design. Both files lie in one directory, as KiCad has it."""
+
+    pcb: str = Field(pattern=r"\.kicad_pcb$")
+    schematic: str = Field(pattern=r"\.kicad_sch$")
+
+    @model_validator(mode="after")
+    def together(self):
+        if (
+            PurePosixPath(relative(self.pcb)).parent
+            != PurePosixPath(relative(self.schematic)).parent
+        ):
+            raise ValueError("The board and its schematic belong into one directory")
+        return self
+
+
 class Project(StrictModel):
     schema_id: Literal["morphe.project-v1"] = Field(alias="schema")
     name: Name
     revision: str = Field(min_length=1)
+    board: Board | None = None
     parts: tuple[Part, ...] = Field(default=(), alias="part")
 
     @model_validator(mode="after")

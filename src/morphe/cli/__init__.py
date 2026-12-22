@@ -17,7 +17,7 @@ from morphe.bom.policy import BOMPolicy, audit_bom
 from morphe.config import load_yaml, validate_document
 from morphe.datasheets.registry import Registry, SourcedLimit
 from morphe.engineering.power import PowerTree
-from morphe.gates import init_project, verify_project
+from morphe.gates import export_fab, init_project, verify_project
 from morphe.kicad.verification import verify_design
 from morphe.models import CheckResult, CheckStatus, VerificationReport
 from morphe.models.engineering import Review
@@ -51,6 +51,9 @@ def main(argv: list[str] | None = None) -> int:
     project_verify = sub.add_parser("verify", help="Run every gate of a project's morphe.toml")
     project_verify.add_argument("project", type=Path, nargs="?", default=Path("."))
     project_verify.add_argument("--output", type=Path, help="New directory, default build/verify")
+    fab = sub.add_parser("export-fab", help="Fabrication files, if every gate passes")
+    fab.add_argument("project", type=Path, nargs="?", default=Path("."))
+    fab.add_argument("--output", type=Path, help="New directory, default build/export")
     environment = sub.add_parser("doctor", help="Look for the external tools")
     environment.add_argument("--probe-mcp", action="store_true")
     validate = sub.add_parser("validate")
@@ -161,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         elif args.command == "verify":
             report = verify_project(args.project, args.output or args.project / "build" / "verify")
+        elif args.command == "export-fab":
+            report = export_fab(args.project, args.output or args.project / "build" / "export")
         elif args.command == "evaluate-gates":
             inputs = (
                 VerificationReport.model_validate_json(args.report.read_text())

@@ -11,6 +11,10 @@ schema = "morphe.project-v1"
 name = "my-node"
 revision = "A"
 
+[board]                                 # optional
+pcb = "node.kicad_pcb"                  # next to its schematic
+schematic = "node.kicad_sch"
+
 [[part]]
 name = "lid"
 entrypoint = "cad/enclosure.py:lid"     # a function that returns one build123d shape, in mm
@@ -22,6 +26,26 @@ envelope_mm = [70, 50, 20]              # optional largest size
 
 `kind` is `FDM`, `SLA`, `CNC` or `sheet_metal`. The wall limit depends on the shop and the
 material, so Morphe has no default for it.
+
+## Export
+
+`morphe export-fab PROJECT` runs every gate again and writes the fabrication files into
+`build/export/fab` only if all of them passed: Gerbers, drill files, positions, BOM and STEP of
+the board, STEP of the parts, and `manifest.json` with the digest of each file. It takes no
+earlier report and has no option to leave a gate out. The files are not approved for
+manufacturing; the signed release in [manufacturing-release.md](manufacturing-release.md) is.
+
+## Board gates
+
+KiCad's ERC on the schematic, and its DRC on the board including the comparison with the
+schematic. Every violation blocks, also warnings and exclusions, and so does a missing KiCad.
+
+## Reference node
+
+`examples/reference-node` is a small board with an FPGA, a sensor and a two-part enclosure. All
+its parts are made up, so it cannot be built. `tests/sabotage/mutations.py` lists the ways to
+break it, and each one has to block the export and be noticed by the check that is meant for it.
+`tools/make_board.py` and `tools/make_models.py` in the example draw its files.
 
 ## Geometry gate
 

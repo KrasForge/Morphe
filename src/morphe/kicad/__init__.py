@@ -50,7 +50,7 @@ class KiCadCLI:
             if p.is_file()
             and (p.suffix in suffixes or p.name in {"fp-lib-table", "sym-lib-table"})
             and not any(
-                part in {".git", ".venv", "artifacts"}
+                part in {".git", ".venv", "artifacts", "build"}
                 for part in p.relative_to(original_root).parts
             )
         ]
