@@ -50,6 +50,7 @@ class Board(StrictModel):
 
     pcb: str = Field(pattern=r"\.kicad_pcb$")
     schematic: str = Field(pattern=r"\.kicad_sch$")
+    rails: dict[str, Annotated[float, Field(ge=0)]] = Field(default_factory=dict)  # net: volts
 
     @model_validator(mode="after")
     def together(self):
@@ -61,11 +62,23 @@ class Board(StrictModel):
         return self
 
 
+class Fpga(StrictModel):
+    """An FPGA whose constraint file has to agree with the schematic."""
+
+    refdes: str = Field(min_length=1)
+    constraints: str = Field(pattern=r"\.(xdc|lpf|pcf)$")
+    device: str = Field(pattern=r"\.json$")
+    nets: dict[str, str] = Field(default_factory=dict)  # port: net with another name
+    unused: tuple[str, ...] = ()  # nets that the design leaves alone
+    io_standard: str | None = None  # for ports whose constraints name none
+
+
 class Project(StrictModel):
     schema_id: Literal["morphe.project-v1"] = Field(alias="schema")
     name: Name
     revision: str = Field(min_length=1)
     board: Board | None = None
+    fpgas: tuple[Fpga, ...] = Field(default=(), alias="fpga")
     parts: tuple[Part, ...] = Field(default=(), alias="part")
 
     @model_validator(mode="after")
@@ -75,6 +88,12 @@ class Project(StrictModel):
             raise ValueError("Part names must be unique")
         for part in self.parts:
             relative(part.module)
+        for fpga in self.fpgas:
+            relative(fpga.constraints), relative(fpga.device)
+        if self.fpgas and not self.board:
+            raise ValueError("An FPGA needs a board")
+        if len({f.refdes for f in self.fpgas}) != len(self.fpgas):
+            raise ValueError("Each FPGA can be listed once")
         return self
 
     @classmethod

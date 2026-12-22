@@ -6,7 +6,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from morphe.models import CheckResult, CheckSeverity, CheckStatus, VerificationReport
+from morphe.kicad.snapshot import parse_sexpr
+from morphe.models import CheckResult, CheckSeverity, CheckStatus, Location, VerificationReport
 from morphe.models.provenance import file_digest
 from morphe.verification.process import ProcessResult
 
@@ -50,6 +51,32 @@ class ReportData(BaseModel):
     schematic_parity: list[Violation] | None = None
 
 
+MM = {"mm": 1.0, "mils": 0.0254, "in": 25.4}
+# KiCad 10.0 writes the positions of an ERC report 100 times too small, whatever unit it names.
+# tests/test_sabotage.py compares them with the drawing and fails once that is repaired.
+ERC_SCALE = 100.0
+
+
+def places(source: Path) -> dict[str, tuple[str | None, str | None]]:
+    """Layer and net of every object of a board or schematic, by its UUID."""
+    found = {}
+
+    def visit(node: list) -> None:
+        values = {c[0]: c[1:] for c in node if isinstance(c, list) and c and isinstance(c[0], str)}
+        if "uuid" in values:
+            layers = values.get("layer") or values.get("layers") or []
+            net = next((str(n) for n in values.get("net", [])[-1:]), None)
+            if node[0] in {"label", "global_label", "hierarchical_label"}:
+                net = node[1]
+            found[values["uuid"][0]] = (",".join(map(str, layers)) or None, net)
+        for child in node:
+            if isinstance(child, list):
+                visit(child)
+
+    visit(parse_sexpr(source.read_text()))
+    return found
+
+
 def interpret(
     kind: Literal["erc", "drc"],
     process: ProcessResult,
@@ -85,20 +112,35 @@ def interpret(
             violations = [*data.violations, *data.unconnected_items, *data.schematic_parity]
         ignored = {x["key"] for x in data.ignored_checks}
         details = []
+        scale = MM[data.coordinate_units] * (ERC_SCALE if kind == "erc" else 1)
+        known = places(source) if violations else {}
         for i, violation in enumerate(violations):
             status = (
                 CheckStatus.WARN
                 if violation.excluded or violation.severity == "warning"
                 else (CheckStatus.FAIL)
             )
+            severity = CheckSeverity.WARNING if status == CheckStatus.WARN else CheckSeverity.ERROR
+            locations = []
+            for item in violation.items:
+                layer, net = known.get(item.uuid, (None, None))
+                locations.append(
+                    Location(
+                        x_mm=round(item.pos["x"] * scale, 6),
+                        y_mm=round(item.pos["y"] * scale, 6),
+                        layer=layer,
+                        net=net,
+                        severity=severity,
+                        note=item.description,
+                    )
+                )
             details.append(
                 CheckResult(
                     check_id=f"{check_id}.{i}",
                     name=violation.type,
                     status=status,
-                    severity=CheckSeverity.WARNING
-                    if status == CheckStatus.WARN
-                    else (CheckSeverity.ERROR),
+                    severity=severity,
+                    locations=tuple(locations),
                     message=violation.description
                     + (f" [excluded: {violation.comment}]" if violation.excluded else ""),
                     evidence=(str(output), json.dumps(violation.model_dump())),
