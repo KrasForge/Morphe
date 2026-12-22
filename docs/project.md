@@ -10,11 +10,14 @@ the project outside of `build/`.
 schema = "morphe.project-v1"
 name = "my-node"
 revision = "A"
+ratings = "engineering/ratings.toml"    # cited limits, required for a board
 
 [board]                                 # optional
 pcb = "node.kicad_pcb"                  # next to its schematic
 schematic = "node.kicad_sch"
 rails = { "+3V3" = 3.3, GND = 0 }       # voltage of the supply nets
+flat = []                               # components that need no 3D model
+extra_pads = { J1 = ["MP"] }            # pads that have no pin in the symbol
 
 [[fpga]]                                # optional, one per device
 refdes = "U1"
@@ -29,6 +32,7 @@ name = "lid"
 entrypoint = "cad/enclosure.py:lid"     # a function that returns one build123d shape, in mm
 parameters = { width = 60.0 }           # its keyword arguments
 process = { kind = "FDM", min_wall_mm = 1.2 }
+material = "PLA-X"                      # optional, a material of the ratings file
 solids = 1                              # default
 envelope_mm = [70, 50, 20]              # optional largest size
 at = [0, 0, 0]                          # place in the frame of the board, default
@@ -36,6 +40,8 @@ rotate = [0, 0, 0]                      # degrees about x, y and z, default
 
 [[hardware]]                            # bought parts, one for each place in `at`
 name = "screw"
+manufacturer = "..."
+mpn = "..."
 entrypoint = "cad/fasteners.py:screw"
 at = [[3.5, -3.5, 11.9], [46.5, -3.5, 11.9]]
 cuts_into = { base = 9.0 }              # mm3 that each thread may displace
@@ -94,6 +100,54 @@ place. Touching is allowed.
 - **Threads.** The overlap of a thread with its hole has to be declared in `cuts_into`.
 
 The gate finds overlap, not too little distance: it has no check for tolerances yet.
+
+## Bill of materials and ratings
+
+`bom.json` (`morphe.bom-v1`, [schema](../schemas/morphe.bom-v1.json)) lists the components of
+the schematic, the hardware and the parts the project makes. The gates want a part number for
+every component, the same components on board and schematic, and a pad for every pin and the
+other way round. KiCad's "do not populate" and "exclude from BOM" are respected.
+
+The ratings file holds what components and materials withstand. A bare number is refused:
+
+```toml
+[derating]                 # policy of the project
+voltage = 0.8              # share of the rated voltage that may be used
+power = 0.5
+temperature_margin_c = 10
+ambient_c = 40
+
+[[document]]               # has to lie in the project with this digest
+id = "cap"
+title = "..."
+components = ["..."]
+manufacturer = "..."
+revision = "..."
+local_path = "datasheets/cap.pdf"
+sha256 = "..."
+
+[[component]]              # voltage_v and temperature_c; power_w and theta_ja_c_per_w optional
+mpn = "..."
+voltage_v = { value = 10, document = "cap", page = "2", quote = "Rated voltage 10 V" }
+temperature_c = { value = 105, document = "cap", page = "2", quote = "-40 to 105 C" }
+
+[[material]]               # yield_mpa; stiffness, Poisson's ratio, temperature_c optional
+name = "PLA-X"
+yield_mpa = { value = 40, document = "pla", page = "1", quote = "Yield strength 40 MPa" }
+
+[use]                      # what the design asks of each component, and why
+C14 = { power_w = 0, basis = "between supply and ground" }
+R1 = { power_w = 0.0024, voltage_v = 3.3, basis = "line held low" }
+```
+
+The quote has to state the value. In text files (`.md`, `.txt`, `.csv`) it also has to occur
+literally. **In a PDF it is not looked up**; there only the digest of the file is checked, so
+compare the quote yourself. The voltage at a component follows from `board.rails`. If one of its
+nets is not a rail, `use.voltage_v` has to say it, and it never counts for less than the rails
+show. Temperature is `ambient_c` plus power times thermal resistance.
+
+Noesis is not used here: its materials pack excludes design allowables on purpose and has no
+yield strengths.
 
 ## Reference node
 

@@ -11,7 +11,7 @@
 | Design inputs | Design schemas, semantic ranges/references/cycles, migration | Complete physical constraints and vendor device-family datasets |
 | KiCad | Real ERC/DRC, export receipts, snapshots and mutation workflow; narrow external MCP SWIG qualification | Interactive IPC and live autonomous design qualification |
 | Simulation | Real ngspice execution, log-error detection, declarative assertions, ideal power/audio examples | Vendor regulator stability, automatic vendor-model suitability, board-level analog validation |
-| BOM | JSON/CSV import, missing MPN/duplicate/conflict checks, credential-free JLCSearch/Adafruit lookup, sourcing risk | Account-gated official supplier API, qualification of real alternate parts |
+| BOM | One BOM for components, hardware and made parts; pins against pads; voltage, power and temperature derating against cited ratings; JSON/CSV import, missing MPN/duplicate/conflict checks, credential-free JLCSearch/Adafruit lookup, sourcing risk | Account-gated official supplier API, qualification of real alternate parts |
 | Evidence | Content-addressed document registry and cited numeric limits | PDF extraction, authenticity and automatic applicability verification |
 | Electrical checks | Declared device-specific FPGA/boot/sequencing, clock, audio/noise/op-amp, current/thermal, decoupling, protection and test-point audits | Automatic native connectivity/geometry extraction for all audits |
 | Agents/MCP | Lifecycle gates, typed roles, frozen review/remediation, critical-net coverage, quantified placement | Live model API transport; reviewer OS boundary is qualified for standard-library workers |

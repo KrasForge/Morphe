@@ -12,10 +12,19 @@ class Component(StrictModel):
     footprint: str = ""
     fields: dict[str, str] = {}
     pins: dict[str, str] = {}  # pin number: net
+    marks: frozenset[str] = frozenset()  # KiCad's "dnp" and "exclude_from_bom"
 
 
 class Netlist(StrictModel):
     components: dict[str, Component]
+
+    def fitted(self) -> dict[str, Component]:
+        """What has to be bought and put on the board."""
+        return {
+            reference: component
+            for reference, component in self.components.items()
+            if not component.marks & {"dnp", "exclude_from_bom"}
+        }
 
     def ends(self, net: str) -> int:
         return sum(list(c.pins.values()).count(net) for c in self.components.values())
@@ -42,6 +51,8 @@ def parse(text: str) -> Netlist:
             "value": _one(component, "value"),
             "footprint": _one(component, "footprint"),
             "fields": fields,
+            "marks": {_one(p, "name") for p in nodes(component, "property")}
+            & {"dnp", "exclude_from_bom"},
             "pins": {},
         }
     for net in nodes(tree, "net"):

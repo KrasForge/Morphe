@@ -5,6 +5,7 @@ import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from morphe.bom.rollup import audit
 from morphe.cad import build_parts
 from morphe.datasheets import check_document
 from morphe.engineering.constraints import read_constraints
@@ -71,7 +72,9 @@ def check_fpga(fpga: Fpga, root: Path, netlist: Netlist, rails: dict[str, float]
         )
 
 
-def check_board(project: Project, root: Path, output: Path) -> tuple[CheckResult, ...]:
+def check_board(
+    project: Project, root: Path, output: Path
+) -> tuple[tuple[CheckResult, ...], Netlist | None]:
     """KiCad's own rules, that the board follows the schematic, and the pins of the FPGAs."""
     board = project.board
 
@@ -85,18 +88,18 @@ def check_board(project: Project, root: Path, output: Path) -> tuple[CheckResult
         erc = pool.submit(one, "erc", board.schematic)
         drc = pool.submit(one, "drc", board.pcb)
         results = (*erc.result(), *drc.result())
-    if project.fpgas:
-        try:
-            netlist = read_netlist(root / board.schematic, output / "netlist.net")
-        except (OSError, ValueError, KeyError) as exc:
-            return *results, CheckResult(
-                check_id="schematic.netlist",
-                name="Netlist",
-                status=CheckStatus.ERROR,
-                message=str(exc),
-            )
-        results += tuple(check_fpga(f, root, netlist, board.rails) for f in project.fpgas)
-    return results
+    try:
+        netlist = read_netlist(root / board.schematic, output / "netlist.net")
+    except (OSError, ValueError, KeyError) as exc:
+        failed = CheckResult(
+            check_id="schematic.netlist",
+            name="Netlist",
+            status=CheckStatus.ERROR,
+            message=str(exc),
+        )
+        return (*results, failed), None
+    results += tuple(check_fpga(f, root, netlist, board.rails) for f in project.fpgas)
+    return results, netlist
 
 
 def verify_project(root: Path, output: Path) -> VerificationReport:
@@ -105,8 +108,13 @@ def verify_project(root: Path, output: Path) -> VerificationReport:
     project = Project.load(root)
     output = fresh(root, output)
     results: tuple[CheckResult, ...] = ()
+    netlist = None
     if project.board:
-        results += check_board(project, root, output / "board")
+        checked, netlist = check_board(project, root, output / "board")
+        results += checked
+    checked, bom = audit(project, root, netlist)
+    results += checked
+    (output / "bom.json").write_text(bom.model_dump_json(by_alias=True, indent=2) + "\n")
     if project.parts or project.hardware:
         results += build_parts(project, root, output / "cad")[0]
     if project.parts and (project.board or project.hardware or len(project.parts) > 1):
@@ -149,13 +157,14 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
             ("gerbers", "gerbers"),
             ("drill", "drill"),
             ("pos", "positions.csv"),
-            ("bom", "bom.csv"),
+            ("bom", "kicad-bom.csv"),
             ("step", "board.step"),
         ):
             design = project.board.schematic if kind == "bom" else project.board.pcb
             result = KiCadCLI().export(kind, root / design, unfinished / name)
             if result.exit_code != 0 or result.error:
                 failed.append(f"{name}: {result.error or result.stderr.strip()}")
+    shutil.copy(output / "bom.json", unfinished)
     if project.parts:
         (unfinished / "cad").mkdir()
         for part in project.parts:
