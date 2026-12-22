@@ -24,7 +24,7 @@ The 17 tools are:
 | check_connector_protection | Interface protection rules, devices and known references |
 | check_testpoint_coverage | Required signal/rail accessibility and declared test points |
 | check_clock_topology | Cited ClockTree frequency, fanout, termination and domain expectations |
-| check_audio_signal_chain | AudioChain loaded gain, full-scale limits and headroom |
+| check_audio_signal_chain | AudioChain loaded gain and its tolerance, full-scale limits, headroom, interfaces and input voltage range |
 | check_audio_noise | NoiseBudget with explicit bandwidth and independent-source assumption |
 | check_opamp | Cited OpAmpEnvelope operating ranges and known stability constraints |
 | check_manufacturability | Profile, measured features, layer count and board thickness |

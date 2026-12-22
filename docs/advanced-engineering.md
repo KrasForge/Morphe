@@ -5,9 +5,7 @@ physical/electrical model from an arbitrary board. Every reported PASS is limite
 its named check, input assumptions and cited rule set.
 
 `engineering.audio.AudioChain` uses loaded voltage gains and sine-equivalent RMS levels.
-It propagates nominal and maximum signals, checks ADC/DAC and stage full-scale envelopes,
-headroom, and balanced/unbalanced interface declarations. The caller must account for
-loading, DC offsets, frequency dependence and crest factor in the declared limits.
+It follows levels and gain tolerances through the chain; see "Audio signal chain" below.
 `NoiseBudget` computes first-order Johnson, white amplifier and integrated converter noise
 using output gains, equivalent noise bandwidth and root-sum-square combination. Correlated
 sources are rejected; 1/f spectra and frequency-dependent transfer functions are not inferred.
@@ -29,6 +27,29 @@ for pinout, electrical, footprint, timing, thermal, firmware, assembly and lifec
 compatibility. It never substitutes parts. See "Timing of an alternate part" below. `agents.change_plan.ChangePlan` records intended operations,
 affected objects, checks, risks and rollback artifacts. Explicit-user-intent text must
 come from the trusted harness; a model filling that field cannot authorize itself.
+
+### Audio signal chain
+
+`AudioChain.audit()` gives three results for each stage:
+
+| Result | What it compares |
+|---|---|
+| `audio.headroom.STAGE` | The largest input signal with the input, output, ADC and DAC limits, at nominal, lowest and highest gain. The message names the corner and the place |
+| `audio.interface.STAGE` | Balanced or unbalanced output of the stage before with the input |
+| `audio.common-mode.STAGE` | The voltage to ground at the input with `input_limits_v` |
+
+`gain_tolerance_db` has to cover parts, temperature and supply. Tolerances of the stages before
+add up (all stages at their limit at once). A stage without a tolerance makes its own corners and
+those of every later stage unknown.
+
+`coupling` says how the input of a stage is connected. With `ac` the direct voltage is the stage's
+`input_bias_v`; with `dc` it is `output_bias_v` of the stage before, or `source_bias_v` for the
+first stage. An unbalanced input also moves by the peak of the signal at the highest gain, with a
+crest factor of a sine. The common mode of a balanced input does not.
+
+A missing value is SKIP. A failure that is certain without the missing value stays FAIL. The caller
+accounts for loading and frequency dependence in the declared gains, and for a higher crest factor
+in the declared levels. Common-mode rejection and turn-on transients are not checked.
 
 ### Comparing a plan with what changed
 
