@@ -5,7 +5,7 @@
 set -euo pipefail
 image=$1 engine=${ENGINE:-docker}
 root=$(cd "$(dirname "$0")/../.." && pwd)
-work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+work=$(mktemp -d)
 mkdir -p "$work"/{src,out,key,state}
 cp -r "$root/examples/reference-node" "$root/tests/fixtures/fea" "$work/src/"
 openssl genpkey -algorithm ed25519 -out "$work/key/receipt.pem"
@@ -14,6 +14,10 @@ openssl pkey -in "$work/key/receipt.pem" -pubout -out "$work/receipt.pub"
 chmod -R a+rX "$work"; chmod 777 "$work"/{out,state}
 own=(); [[ $engine == podman ]] && own=(--userns=keep-id:uid=1000,gid=1000 --security-opt=label=disable)
 run() { "$engine" run --rm --network=none --read-only --tmpfs /tmp:size=1g --cap-drop=ALL --security-opt=no-new-privileges "${own[@]}" "$@"; }
+
+# What the container wrote belongs to its user, so on some machines only that user can remove it.
+clean() { run -v "$work:/work" "$image" sh -c 'rm -rf /work/out/* /work/state/*' || true; rm -rf "$work"; }
+trap clean EXIT
 
 run "$image" sh -ec '
   ! getent hosts pypi.org
