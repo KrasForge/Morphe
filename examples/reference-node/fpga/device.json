@@ -1,0 +1,58 @@
+{
+  "part": "SYNTHETIC-FPGA16",
+  "package": "SO16",
+  "standards": {
+    "LVCMOS33": {
+      "name": "LVCMOS33",
+      "allowed_vcco_v": [
+        3.3
+      ],
+      "evidence": {
+        "document": "SYNTHETIC-FPGA16",
+        "manufacturer": "Morphe test fixture",
+        "revision": "1",
+        "section": "2",
+        "extracted_constraint": "LVCMOS33 needs a bank supply of 3.3 V",
+        "source_location": "datasheets/synthetic-fpga16.md",
+        "sha256": "5bdc005f722b48b46e139cd6e948592eb130be46a5651735081a1b773ce63ecb"
+      }
+    },
+    "LVCMOS18": {
+      "name": "LVCMOS18",
+      "allowed_vcco_v": [
+        1.8
+      ],
+      "evidence": {
+        "document": "SYNTHETIC-FPGA16",
+        "manufacturer": "Morphe test fixture",
+        "revision": "1",
+        "section": "2",
+        "extracted_constraint": "LVCMOS18 needs a bank supply of 1.8 V",
+        "source_location": "datasheets/synthetic-fpga16.md",
+        "sha256": "5bdc005f722b48b46e139cd6e948592eb130be46a5651735081a1b773ce63ecb"
+      }
+    }
+  },
+  "pin_banks": {
+    "3": "0",
+    "4": "0",
+    "5": "0",
+    "6": "0",
+    "8": "0",
+    "9": "1",
+    "10": "1",
+    "11": "1",
+    "12": "1",
+    "13": "1",
+    "14": "1"
+  },
+  "supply_pins": {
+    "1": "0",
+    "16": "1"
+  },
+  "other_pins": {
+    "2": "ground",
+    "7": "ground",
+    "15": "ground"
+  }
+}

@@ -6,11 +6,16 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from morphe.cad import build_parts
+from morphe.datasheets import check_document
+from morphe.engineering.constraints import read_constraints
+from morphe.engineering.fpga import FamilyRules
+from morphe.engineering.pinout import compare_pins
 from morphe.kicad import KiCadCLI
+from morphe.kicad.netlist import Netlist, read_netlist
 from morphe.kicad.reports import interpret
 from morphe.models import CheckResult, CheckStatus, VerificationReport
 from morphe.models.provenance import canonical_digest, file_digest
-from morphe.project import MANIFEST, Board, Project
+from morphe.project import MANIFEST, Fpga, Project
 
 IGNORED = {".git", ".venv", "__pycache__", "build"}
 SCRATCH = {".kicad_prl", ".lck"}  # KiCad's window state, not part of the design.
@@ -41,8 +46,33 @@ def fresh(root: Path, output: Path) -> Path:
     return output
 
 
-def check_board(board: Board, root: Path, output: Path) -> tuple[CheckResult, ...]:
-    """KiCad's own rules, and that the board follows the schematic."""
+def check_fpga(fpga: Fpga, root: Path, netlist: Netlist, rails: dict[str, float]) -> CheckResult:
+    try:
+        rules = FamilyRules.model_validate_json((root / fpga.device).read_text())
+        for standard in rules.standards.values():
+            check_document(root, standard.evidence)
+        return compare_pins(
+            refdes=fpga.refdes,
+            constraints=read_constraints(root / fpga.constraints),
+            rules=rules,
+            netlist=netlist,
+            rails=rails,
+            nets=fpga.nets,
+            unused=fpga.unused,
+            io_standard=fpga.io_standard,
+        )
+    except (OSError, ValueError) as exc:
+        return CheckResult(
+            check_id=f"fpga.pins.{fpga.refdes}",
+            name=f"Pins of {fpga.refdes}",
+            status=CheckStatus.ERROR,
+            message=str(exc),
+        )
+
+
+def check_board(project: Project, root: Path, output: Path) -> tuple[CheckResult, ...]:
+    """KiCad's own rules, that the board follows the schematic, and the pins of the FPGAs."""
+    board = project.board
 
     def one(kind, name):
         report = output / f"{kind}.json"
@@ -53,7 +83,19 @@ def check_board(board: Board, root: Path, output: Path) -> tuple[CheckResult, ..
     with ThreadPoolExecutor(2) as pool:
         erc = pool.submit(one, "erc", board.schematic)
         drc = pool.submit(one, "drc", board.pcb)
-        return *erc.result(), *drc.result()
+        results = (*erc.result(), *drc.result())
+    if project.fpgas:
+        try:
+            netlist = read_netlist(root / board.schematic, output / "netlist.net")
+        except (OSError, ValueError, KeyError) as exc:
+            return *results, CheckResult(
+                check_id="schematic.netlist",
+                name="Netlist",
+                status=CheckStatus.ERROR,
+                message=str(exc),
+            )
+        results += tuple(check_fpga(f, root, netlist, board.rails) for f in project.fpgas)
+    return results
 
 
 def verify_project(root: Path, output: Path) -> VerificationReport:
@@ -63,7 +105,7 @@ def verify_project(root: Path, output: Path) -> VerificationReport:
     output = fresh(root, output)
     results: tuple[CheckResult, ...] = ()
     if project.board:
-        results += check_board(project.board, root, output / "board")
+        results += check_board(project, root, output / "board")
     if project.parts:
         results += build_parts(project, root, output / "cad")[0]
     if sources(root) != before:

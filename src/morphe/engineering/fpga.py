@@ -24,7 +24,9 @@ class FamilyRules(StrictModel):
     part: str
     package: str
     standards: dict[str, IOStandard]
-    pin_banks: dict[str, str]
+    pin_banks: dict[str, str]  # I/O pins
+    supply_pins: dict[str, str] = {}  # pins that feed a bank
+    other_pins: dict[str, str] = {}  # ground, core supply, configuration, ...
 
 
 def check_banks(plan: dict, rules: FamilyRules) -> VerificationReport:

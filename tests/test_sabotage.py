@@ -41,6 +41,7 @@ def test_the_reference_node_exports(node, capsys):
     assert {r["check_id"]: r["status"] for r in results} == {
         "schematic.erc": "PASS",
         "pcb.drc": "PASS",
+        "fpga.pins.U1": "PASS",
         "cad.geometry.base": "PASS",
         "cad.geometry.lid": "PASS",
         "fab.export": "PASS",
@@ -74,3 +75,21 @@ def test_a_missing_tool_blocks_the_export(node, capsys, monkeypatch):
     assert {r["status"] for r in results if r["check_id"] in ("schematic.erc", "pcb.drc")} == {
         "ERROR"
     }
+
+
+def test_violations_say_where(node, capsys):
+    by_name = {m.name: m for m in MUTATIONS}
+    by_name["open_pin"].apply(node)
+    by_name["trace_too_close"].apply(node)
+    _, results, _ = export(node, capsys)
+    found = {r["name"]: r["locations"] for r in results if r["locations"]}
+
+    def place(location):
+        return tuple(location[k] for k in ("x_mm", "y_mm", "layer", "net", "severity"))
+
+    # Drawn at (53.34, 63.5). See erc_scale: versions of KiCad report this differently.
+    assert place(found["pin_not_connected"][0]) == (53.34, 63.5, None, None, "error")
+    assert [place(x) for x in found["clearance"]] == [
+        (21.5, 16.865, "F.Cu,F.Mask,F.Paste", "RX", "error"),
+        (17.175, 15.595, "F.Cu", "TX", "error"),
+    ]

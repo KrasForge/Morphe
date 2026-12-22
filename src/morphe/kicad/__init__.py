@@ -1,5 +1,7 @@
 """Version-qualified KiCad CLI execution with source identity and fresh artifact capture."""
 
+import os
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -7,6 +9,34 @@ from typing import Literal
 
 from morphe.models.provenance import canonical_digest, file_digest
 from morphe.verification.process import ProcessResult, run
+
+TEMPLATES = Path("/usr/share/kicad/template")
+LIBRARY_USE = re.compile(r'\((?:lib_id|footprint) "([^":]+):|"Footprint" "([^":]+):')
+LIBRARY_NAME = re.compile(r'\(name\s+"?([^\s")]+)')
+
+
+def configuration(directory: Path, project: Path) -> dict[str, str]:
+    """Environment with a KiCad configuration of its own.
+
+    Otherwise the result would depend on the settings and libraries of whoever runs the check.
+    KiCad's own libraries are offered only to a project that uses more than it brings along:
+    loading them takes more than a gigabyte of memory.
+    """
+    directory.mkdir()
+    used, known = set(), set()
+    for path in project.rglob("*"):
+        if path.suffix in {".kicad_pcb", ".kicad_sch"}:
+            found = LIBRARY_USE.findall(path.read_text(errors="replace"))
+            used |= {name for match in found for name in match if name}
+        elif path.name in {"fp-lib-table", "sym-lib-table"}:
+            known |= set(LIBRARY_NAME.findall(path.read_text(errors="replace")))
+    if used - known:
+        version = directory / "10.0"
+        version.mkdir()
+        for name in ("fp-lib-table", "sym-lib-table"):
+            if (TEMPLATES / name).is_file():
+                shutil.copyfile(TEMPLATES / name, version / name)
+    return {**os.environ, "KICAD_CONFIG_HOME": str(directory)}
 
 
 class KiCadCLI:
@@ -63,7 +93,8 @@ class KiCadCLI:
         before = {str(p.relative_to(original_root)): file_digest(p) for p in sources}
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="morphe-kicad-") as temporary:
-            copied_root = Path(temporary)
+            copied_root = Path(temporary) / "project"
+            copied_root.mkdir()
             for source in sources:
                 copied = copied_root / source.relative_to(original_root)
                 copied.parent.mkdir(parents=True, exist_ok=True)
@@ -75,7 +106,8 @@ class KiCadCLI:
                         error="Source changed while copying project",
                     )
             command[-1] = str(copied_root / design.name)
-            result = run(command, timeout=self.timeout)
+            environment = configuration(Path(temporary) / "configuration", copied_root)
+            result = run(command, timeout=self.timeout, env=environment)
         paths = (
             sorted(p for p in output.rglob("*") if p.is_file())
             if output.is_dir()

@@ -26,6 +26,7 @@ CAD, BOARD, SHEET, MANIFEST = (
     "node.kicad_sch",
     "morphe.toml",
 )
+PINS = "fpga/node.lpf"
 LID_END = "HEADROOM + wall, align=LOW)\n    return body"
 
 MUTATIONS = (
@@ -98,5 +99,37 @@ MUTATIONS = (
         "(junction ",
         "schematic.erc",
         "pin_not_connected",
+    ),
+    Mutation(
+        "swapped_pinout",
+        PINS,
+        '"uart_tx" SITE "3";\nLOCATE COMP "uart_rx" SITE "4"',
+        '"uart_tx" SITE "4";\nLOCATE COMP "uart_rx" SITE "3"',
+        "fpga.pins.U1",
+        "uart_tx is on pin 4, which the schematic connects to RX",
+    ),
+    Mutation(
+        "wrong_pin_bank",
+        PINS,
+        '"uart_tx" SITE "3"',
+        '"uart_tx" SITE "9"',
+        "fpga.pins.U1",
+        "uart_tx is on pin 9, which the schematic leaves open",
+    ),
+    Mutation(
+        "wrong_bank_voltage",
+        PINS,
+        'PORT "sda" IO_TYPE=LVCMOS33',
+        'PORT "sda" IO_TYPE=LVCMOS18',
+        "fpga.pins.U1",
+        "sda is LVCMOS18, but bank 1 is fed with 3.3 V",
+    ),
+    Mutation(
+        "changed_data_sheet",
+        "datasheets/synthetic-fpga16.md",
+        "| LVCMOS18 | 1.8 V |",
+        "| LVCMOS18 | 3.3 V |",
+        "fpga.pins.U1",
+        "Cited document has changed",
     ),
 )

@@ -14,6 +14,15 @@ revision = "A"
 [board]                                 # optional
 pcb = "node.kicad_pcb"                  # next to its schematic
 schematic = "node.kicad_sch"
+rails = { "+3V3" = 3.3, GND = 0 }       # voltage of the supply nets
+
+[[fpga]]                                # optional, one per device
+refdes = "U1"
+constraints = "fpga/node.lpf"           # .xdc, .lpf or .pcf
+device = "fpga/device.json"             # banks, supply pins and I/O standards, with citations
+nets = { uart_tx = "TX" }               # ports whose net has another name
+unused = []                             # nets at I/O pins that the design leaves alone
+io_standard = "LVCMOS33"                # only for ports whose constraints name none
 
 [[part]]
 name = "lid"
@@ -39,6 +48,20 @@ manufacturing; the signed release in [manufacturing-release.md](manufacturing-re
 
 KiCad's ERC on the schematic, and its DRC on the board including the comparison with the
 schematic. Every violation blocks, also warnings and exclusions, and so does a missing KiCad.
+Each object of a violation has a location: x and y in millimetres, layer, net and severity. A
+violation of the schematic has no layer. KiCad 10.0.6 writes the positions of an ERC report 100
+times too small and 10.0.9 writes them right; Morphe compares them with the drawing and corrects
+them where needed.
+
+**FPGA pins.** Every port in the constraint file has to be on an I/O pin of the device that the
+schematic connects to the net of that name. `led[3]`, `LED_3` and `/io/LED3` count as the same
+name; any other difference needs an entry in `nets`. The I/O standard of a port has to suit the
+voltage that the schematic feeds its bank with, and a voltage for a bank in the constraint file
+has to be the same. A connected I/O pin that no port uses blocks too, unless it is in `unused`.
+
+The device file is the `FamilyRules` model in `src/morphe/engineering/fpga.py`. It cites the data
+sheet, which has to lie in the project with the digest that the file names. The readers accept
+plain assignments only: a loop or variable in an `.xdc`, or an unknown command, is an error.
 
 ## Reference node
 

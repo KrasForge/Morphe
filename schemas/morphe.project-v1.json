@@ -9,6 +9,14 @@
           "title": "Pcb",
           "type": "string"
         },
+        "rails": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Rails",
+          "type": "object"
+        },
         "schematic": {
           "pattern": "\\.kicad_sch$",
           "title": "Schematic",
@@ -20,6 +28,61 @@
         "schematic"
       ],
       "title": "Board",
+      "type": "object"
+    },
+    "Fpga": {
+      "additionalProperties": false,
+      "description": "An FPGA whose constraint file has to agree with the schematic.",
+      "properties": {
+        "constraints": {
+          "pattern": "\\.(xdc|lpf|pcf)$",
+          "title": "Constraints",
+          "type": "string"
+        },
+        "device": {
+          "pattern": "\\.json$",
+          "title": "Device",
+          "type": "string"
+        },
+        "io_standard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Io Standard"
+        },
+        "nets": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Nets",
+          "type": "object"
+        },
+        "refdes": {
+          "minLength": 1,
+          "title": "Refdes",
+          "type": "string"
+        },
+        "unused": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Unused",
+          "type": "array"
+        }
+      },
+      "required": [
+        "refdes",
+        "constraints",
+        "device"
+      ],
+      "title": "Fpga",
       "type": "object"
     },
     "Part": {
@@ -142,6 +205,14 @@
         }
       ],
       "default": null
+    },
+    "fpga": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Fpga"
+      },
+      "title": "Fpga",
+      "type": "array"
     },
     "name": {
       "maxLength": 64,

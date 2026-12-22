@@ -1,0 +1,13 @@
+# Pins of the reference node.
+BANK 0 VCCIO 3.3 V;
+BANK 1 VCCIO 3.3 V;
+
+LOCATE COMP "uart_tx" SITE "3";
+LOCATE COMP "uart_rx" SITE "4";
+LOCATE COMP "scl" SITE "12";
+LOCATE COMP "sda" SITE "13";
+
+IOBUF PORT "uart_tx" IO_TYPE=LVCMOS33;
+IOBUF PORT "uart_rx" IO_TYPE=LVCMOS33;
+IOBUF PORT "scl" IO_TYPE=LVCMOS33;
+IOBUF PORT "sda" IO_TYPE=LVCMOS33;

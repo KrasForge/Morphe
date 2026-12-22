@@ -5,6 +5,13 @@ revision = "A"
 [board]
 pcb = "node.kicad_pcb"
 schematic = "node.kicad_sch"
+rails = { "+3V3" = 3.3, GND = 0 }
+
+[[fpga]]
+refdes = "U1"
+constraints = "fpga/node.lpf"
+device = "fpga/device.json"
+nets = { uart_tx = "TX", uart_rx = "RX" }
 
 [[part]]
 name = "base"
