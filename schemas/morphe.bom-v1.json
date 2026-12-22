@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "Limit": {
+      "additionalProperties": false,
+      "description": "How much of a cited rating the design uses.",
+      "properties": {
+        "allowed": {
+          "title": "Allowed",
+          "type": "number"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "document_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "voltage_v",
+            "power_w",
+            "temperature_c"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "rated": {
+          "title": "Rated",
+          "type": "number"
+        },
+        "used": {
+          "title": "Used",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "used",
+        "allowed",
+        "rated",
+        "document",
+        "document_sha256",
+        "quote"
+      ],
+      "title": "Limit",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "footprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Footprint"
+        },
+        "kind": {
+          "enum": [
+            "electronic",
+            "hardware",
+            "made"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "limits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Limit"
+          },
+          "title": "Limits",
+          "type": "array"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manufacturer"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "mpn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mpn"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "pins": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pins"
+        },
+        "process": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Process"
+        },
+        "quantity": {
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "references",
+        "quantity",
+        "name"
+      ],
+      "title": "Line",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/Line"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "project": {
+      "title": "Project",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "string"
+    },
+    "schema": {
+      "const": "morphe.bom-v1",
+      "default": "morphe.bom-v1",
+      "title": "Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project",
+    "revision",
+    "lines"
+  ],
+  "title": "Bom",
+  "type": "object"
+}

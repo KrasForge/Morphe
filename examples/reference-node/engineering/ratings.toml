@@ -1,0 +1,65 @@
+# What the parts withstand, and what the design asks of them.
+[derating]
+voltage = 0.95
+power = 0.5
+temperature_margin_c = 10
+ambient_c = 40
+
+[[document]]
+id = "parts"
+title = "Synthetic parts"
+components = ["all"]
+manufacturer = "Morphe test fixture"
+revision = "1"
+local_path = "datasheets/synthetic-parts.md"
+sha256 = "9b16b360cd669dc161fbe9ff82d40cc3ab8798c2bafd1b52ed5a583bbd3346c2"
+
+[[component]]
+mpn = "SYNTHETIC-FPGA16"
+voltage_v = { value = 3.6, document = "parts", section = "1", quote = "supply up to 3.6 V, junction" }
+temperature_c = { value = 85, document = "parts", section = "1", quote = "junction up to 85 C" }
+theta_ja_c_per_w = { value = 60, document = "parts", section = "1", quote = "thermal resistance 60 C/W" }
+
+[[component]]
+mpn = "SYNTHETIC-TEMP"
+voltage_v = { value = 5.5, document = "parts", section = "1", quote = "supply up to 5.5 V" }
+temperature_c = { value = 125, document = "parts", section = "1", quote = "5.5 V, junction up to 125 C" }
+theta_ja_c_per_w = { value = 200, document = "parts", section = "1", quote = "thermal resistance 200 C/W" }
+
+[[component]]
+mpn = "SYNTHETIC-CONN4"
+voltage_v = { value = 50, document = "parts", section = "1", quote = "SYNTHETIC-CONN4: rated 50 V" }
+temperature_c = { value = 105, document = "parts", section = "1", quote = "rated 50 V, up to 105 C" }
+
+[[component]]
+mpn = "SYNTHETIC-100N"
+voltage_v = { value = 16, document = "parts", section = "1", quote = "SYNTHETIC-100N: rated 16 V" }
+temperature_c = { value = 125, document = "parts", section = "1", quote = "rated 16 V, up to 125 C" }
+
+[[component]]
+mpn = "SYNTHETIC-47U"
+voltage_v = { value = 10, document = "parts", section = "1", quote = "SYNTHETIC-47U: rated 10 V" }
+temperature_c = { value = 105, document = "parts", section = "1", quote = "rated 10 V, up to 105 C" }
+
+[[component]]
+mpn = "SYNTHETIC-4K7"
+voltage_v = { value = 100, document = "parts", section = "1", quote = "SYNTHETIC-4K7: rated 100 V" }
+power_w = { value = 0.125, document = "parts", section = "1", quote = "rated 100 V and 0.125 W" }
+temperature_c = { value = 155, document = "parts", section = "1", quote = "0.125 W, up to 155 C" }
+
+[[material]]
+name = "SYNTHETIC-PLASTIC"
+yield_mpa = { value = 40, document = "parts", section = "2", quote = "yield strength 40 MPa" }
+youngs_modulus_mpa = { value = 2000, document = "parts", section = "2", quote = "Young's modulus 2000 MPa" }
+poisson_ratio = { value = 0.35, document = "parts", section = "2", quote = "Poisson's ratio 0.35" }
+temperature_c = { value = 60, document = "parts", section = "2", quote = "in use up to 60 C" }
+
+[use]
+U1 = { power_w = 0.1, voltage_v = 3.3, basis = "assumed for the example" }
+U2 = { power_w = 0.01, voltage_v = 3.3, basis = "assumed for the example" }
+J1 = { power_w = 0, voltage_v = 3.3, basis = "signals stay within the 3.3 V supply" }
+C1 = { power_w = 0, basis = "between supply and ground" }
+C2 = { power_w = 0, basis = "between supply and ground" }
+C14 = { power_w = 0, basis = "between supply and ground" }
+R1 = { power_w = 0.0024, voltage_v = 3.3, basis = "3.3 V squared over 4.7 kOhm, line held low" }
+R2 = { power_w = 0.0024, voltage_v = 3.3, basis = "3.3 V squared over 4.7 kOhm, line held low" }

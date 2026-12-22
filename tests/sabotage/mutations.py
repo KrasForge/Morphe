@@ -27,6 +27,7 @@ CAD, BOARD, SHEET, MANIFEST = (
     "morphe.toml",
 )
 PINS = "fpga/node.lpf"
+RATINGS = "engineering/ratings.toml"
 LID_END = "HEADROOM + wall, align=LOW)\n    return body"
 
 MUTATIONS = (
@@ -174,5 +175,69 @@ MUTATIONS = (
         "models/missing.step",
         "assembly.interference",
         "No STEP file for the 3D model",
+    ),
+    Mutation(
+        "bare_yield_strength",
+        RATINGS,
+        "yield_mpa = {",
+        "yield_mpa = 40 # {",
+        "bom.ratings",
+        "40 is a bare value: cite the document",
+    ),
+    Mutation(
+        "bare_voltage_rating",
+        RATINGS,
+        "voltage_v = { value = 10,",
+        "voltage_v = 10 # {",
+        "bom.ratings",
+        "10 is a bare value: cite the document",
+    ),
+    Mutation(
+        "rating_the_quote_does_not_state",
+        RATINGS,
+        "voltage_v = { value = 3.6,",
+        "voltage_v = { value = 6.3,",
+        "bom.ratings",
+        "does not state 6.3",
+    ),
+    Mutation(
+        "quote_the_document_does_not_have",
+        RATINGS,
+        'quote = "SYNTHETIC-47U: rated 10 V"',
+        'quote = "SYNTHETIC-47U: up to 10 V"',
+        "bom.ratings",
+        "does not say",
+    ),
+    Mutation(
+        "overvoltage",
+        MANIFEST,
+        '"+3V3" = 3.3',
+        '"+3V3" = 9.7',
+        "bom.derating",
+        "C14 sees 9.7 V, 9.5 V allowed of 10 V",
+    ),
+    Mutation(
+        "too_hot",
+        RATINGS,
+        "U1 = { power_w = 0.1",
+        "U1 = { power_w = 0.7",
+        "bom.derating",
+        "U1 sees 82 degrees C, 75 degrees C allowed of 85",
+    ),
+    Mutation(
+        "pads_do_not_match_the_symbol",
+        BOARD,
+        '(pad "3" smd rect\n\t\t\t(at 2 0.635)',
+        '(pad "5" smd rect\n\t\t\t(at 2 0.635)',
+        "bom.pins",
+        "U2 has 4 pins and 4 pads, pins without a partner: 3, pads without a partner: 5",
+    ),
+    Mutation(
+        "no_part_number",
+        SHEET,
+        '(property "MPN" "SYNTHETIC-47U"',
+        '(property "MPN" ""',
+        "bom.integrity",
+        "Missing/ambiguous MPN: C14",
     ),
 )

@@ -1,6 +1,7 @@
 schema = "morphe.project-v1"
 name = "reference-node"
 revision = "A"
+ratings = "engineering/ratings.toml"
 
 [board]
 pcb = "node.kicad_pcb"
@@ -17,6 +18,7 @@ nets = { uart_tx = "TX", uart_rx = "RX" }
 name = "base"
 entrypoint = "cad/enclosure.py:base"
 parameters = { wall = 2.0 }
+material = "SYNTHETIC-PLASTIC"
 process = { kind = "FDM", min_wall_mm = 1.2 }
 envelope_mm = [60, 45, 20]
 
@@ -24,11 +26,14 @@ envelope_mm = [60, 45, 20]
 name = "lid"
 entrypoint = "cad/enclosure.py:lid"
 parameters = { wall = 2.0 }
+material = "SYNTHETIC-PLASTIC"
 process = { kind = "FDM", min_wall_mm = 1.2 }
 envelope_mm = [60, 45, 12]
 
 [[hardware]]
 name = "screw"
+manufacturer = "Morphe test fixture"
+mpn = "SYNTHETIC-M3X16"
 entrypoint = "cad/fasteners.py:screw"
 parameters = { length = 16.0 }
 at = [[3.5, -3.5, 11.9], [46.5, -3.5, 11.9], [3.5, -31.5, 11.9], [46.5, -31.5, 11.9]]

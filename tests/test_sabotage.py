@@ -43,6 +43,12 @@ def test_the_reference_node_exports(node, capsys):
         "schematic.erc": "PASS",
         "pcb.drc": "PASS",
         "fpga.pins.U1": "PASS",
+        "bom.ratings": "PASS",
+        "bom.materials": "PASS",
+        "bom.integrity": "PASS",
+        "bom.parity": "PASS",
+        "bom.pins": "PASS",
+        "bom.derating": "PASS",
         "cad.geometry.base": "PASS",
         "cad.geometry.lid": "PASS",
         "cad.geometry.screw": "PASS",
@@ -51,12 +57,21 @@ def test_the_reference_node_exports(node, capsys):
     }
     manifest = json.loads((output / "fab/manifest.json").read_text())
     assert manifest["verification"] == file_digest(output / "verification.json")
-    assert {"board.step", "bom.csv", "positions.csv", "cad/base.step", "cad/lid.step"} < set(
-        manifest["files"]
-    )
+    assert {
+        "board.step",
+        "bom.json",
+        "kicad-bom.csv",
+        "positions.csv",
+        "cad/base.step",
+        "cad/lid.step",
+    } < set(manifest["files"])
     for name, digest in manifest["files"].items():
         assert file_digest(output / "fab" / name) == digest
-    assert "C14" in (output / "fab/bom.csv").read_text()
+    bom = json.loads((output / "fab/bom.json").read_text())
+    lines = {line["references"][0]: line for line in bom["lines"]}
+    assert lines["screw#1"]["quantity"] == 4 and lines["screw#1"]["kind"] == "hardware"
+    assert lines["base"]["material"] == "SYNTHETIC-PLASTIC"
+    assert lines["C14"]["limits"][0]["used"] == 3.3
 
 
 @pytest.mark.parametrize("mutation", MUTATIONS, ids=lambda m: m.name)
@@ -64,7 +79,12 @@ def test_sabotage_blocks_the_export(node, capsys, mutation):
     mutation.apply(node)
     code, results, output = export(node, capsys)
     assert code != 0
-    assert sorted(p.name for p in output.iterdir()) == ["board", "cad", "verification.json"]
+    assert sorted(p.name for p in output.iterdir()) == [
+        "board",
+        "bom.json",
+        "cad",
+        "verification.json",
+    ]
     blocked = {r["check_id"] for r in results if r["status"] not in ("PASS", "NOT_APPLICABLE")}
     assert mutation.check in blocked, results
     text = [f"{r['name']} {r['message']}" for r in results if r["status"] != "PASS"]

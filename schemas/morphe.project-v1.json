@@ -4,6 +4,16 @@
       "additionalProperties": false,
       "description": "The KiCad design. Both files lie in one directory, as KiCad has it.",
       "properties": {
+        "extra_pads": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Extra Pads",
+          "type": "object"
+        },
         "flat": {
           "default": [],
           "items": {
@@ -159,6 +169,16 @@
           "default": null,
           "title": "Envelope Mm"
         },
+        "manufacturer": {
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "mpn": {
+          "minLength": 1,
+          "title": "Mpn",
+          "type": "string"
+        },
         "name": {
           "maxLength": 64,
           "pattern": "^[a-z0-9][a-z0-9_-]*$",
@@ -217,6 +237,8 @@
       "required": [
         "name",
         "entrypoint",
+        "manufacturer",
+        "mpn",
         "at"
       ],
       "title": "Hardware",
@@ -341,6 +363,18 @@
           ],
           "default": null,
           "title": "Envelope Mm"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
         },
         "name": {
           "maxLength": 64,
@@ -486,6 +520,19 @@
       },
       "title": "Part",
       "type": "array"
+    },
+    "ratings": {
+      "anyOf": [
+        {
+          "pattern": "\\.toml$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ratings"
     },
     "revision": {
       "minLength": 1,

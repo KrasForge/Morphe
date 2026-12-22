@@ -51,6 +51,7 @@ class Part(Shape):
     """Something the project makes. `at` and `rotate` put it into the frame of the board."""
 
     process: Process
+    material: str | None = None  # a name in the ratings file
     at: Point = (0, 0, 0)
     rotate: Point = (0, 0, 0)
 
@@ -58,6 +59,8 @@ class Part(Shape):
 class Hardware(Shape):
     """Something the project buys and puts in, such as a screw, once for each place in `at`."""
 
+    manufacturer: str = Field(min_length=1)
+    mpn: str = Field(min_length=1)
     at: tuple[Point, ...] = Field(min_length=1)
     rotate: Point = (0, 0, 0)
     cuts_into: dict[str, Positive] = Field(default_factory=dict)  # part: mm3 a thread displaces
@@ -85,6 +88,7 @@ class Board(StrictModel):
     schematic: str = Field(pattern=r"\.kicad_sch$")
     rails: dict[str, Annotated[float, Field(ge=0)]] = Field(default_factory=dict)  # net: volts
     flat: tuple[str, ...] = ()  # components without a body worth checking, such as fiducials
+    extra_pads: dict[str, tuple[str, ...]] = Field(default_factory=dict)  # pads without a pin
 
     @model_validator(mode="after")
     def together(self):
@@ -111,6 +115,7 @@ class Project(StrictModel):
     schema_id: Literal["morphe.project-v1"] = Field(alias="schema")
     name: Name
     revision: str = Field(min_length=1)
+    ratings: str | None = Field(default=None, pattern=r"\.toml$")  # cited limits
     board: Board | None = None
     fpgas: tuple[Fpga, ...] = Field(default=(), alias="fpga")
     parts: tuple[Part, ...] = Field(default=(), alias="part")
@@ -123,6 +128,8 @@ class Project(StrictModel):
         names = ["board", *(s.name for s in (*shapes, *self.keepouts))]
         if len(names) != len(set(names)):
             raise ValueError("Part names must be unique, and none can be called board")
+        if self.ratings:
+            relative(self.ratings)
         for shape in shapes:
             relative(shape.module)
         for item in self.hardware:

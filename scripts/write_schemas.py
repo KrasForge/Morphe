@@ -3,9 +3,10 @@
 import json
 from pathlib import Path
 
+from morphe.bom.rollup import Bom
 from morphe.project import Project
 
-SCHEMAS = {"morphe.project-v1.json": Project}
+SCHEMAS = {"morphe.project-v1.json": Project, "morphe.bom-v1.json": Bom}
 DIRECTORY = Path(__file__).parents[1] / "schemas"
 
 
