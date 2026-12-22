@@ -20,6 +20,7 @@ from morphe.engineering.clocks import ClockTree
 from morphe.engineering.fpga import FamilyRules, check_banks
 from morphe.engineering.fpga_device import BootPlan, DeviceRules, check_pin_plan
 from morphe.engineering.power import PowerTree, Regulator, check_regulator
+from morphe.engineering.sequencing import SequencingInput
 from morphe.manufacturing import Feature, ManufacturingProfile, check_dfm
 from morphe.manufacturing.assembly import AssemblyPlan
 from morphe.models import CheckResult, StrictModel, VerificationReport
@@ -135,6 +136,11 @@ CHECKS = {
         BootInput,
         lambda x: x.plan.audit(x.rules),
         "Declared configuration/flash/strap expectations",
+    ),
+    "check_power_sequencing": (
+        SequencingInput,
+        lambda x: x.audit(),
+        "Cited order, ramp, partial-power and discharge rules against observed rails",
     ),
     "check_decoupling": (
         DecouplingInput,

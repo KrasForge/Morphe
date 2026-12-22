@@ -336,7 +336,7 @@ def test_read_only_verifier_stdio_real_transport(tmp_path):
     before = set(tmp_path.iterdir())
     with StdioTransport((sys.executable, "-B", "-m", "morphe.verifier")) as transport:
         tools = transport.request("tools/list", {})["tools"]
-        assert len(tools) == 17 and all(t["annotations"]["readOnlyHint"] for t in tools)
+        assert len(tools) == 18 and all(t["annotations"]["readOnlyHint"] for t in tools)
         result = transport.request("tools/call", {"name": "check_bom", "arguments": {"items": []}})
         assert result["structuredContent"]["results"][0]["status"] == "SKIP"
         bad = transport.request(
