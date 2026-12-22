@@ -1,6 +1,6 @@
 # Read-only PCB verifier MCP
 
-Launch `uv run python -m astra_pcb.verifier` from the repository after installation.
+Launch `uv run python -m morphe.verifier` from the repository after installation.
 The stdio server implements MCP 2025-06-18 initialize, ping, tools/list and tools/call.
 `tools/list` supplies the exact Pydantic input schemas. It advertises only implemented
 checks; an unknown tool is an error. Tool results contain a typed VerificationReport in
@@ -30,7 +30,7 @@ The 17 tools are:
 | check_manufacturability | Profile, measured features, layer count and board thickness |
 
 Run the same bounded checks from a file with
-`astra-pcb check check_bom examples/minimal-board/verifier-bom.json`.
+`morphe check check_bom examples/minimal-board/verifier-bom.json`.
 This deliberately incomplete example fails for its missing MPN. CLI status is 0 for all
 PASS, 2 for WARN/SKIP, and 1 for FAIL/ERROR. Empty reports are not successful.
 

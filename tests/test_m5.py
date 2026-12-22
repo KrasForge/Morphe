@@ -7,19 +7,19 @@ from pathlib import Path
 
 import pytest
 
-from astra_pcb.agents.change_plan import ChangePlan
-from astra_pcb.bom.alternates import Alternate, Compatibility
-from astra_pcb.datasheets import DatasheetEvidence
-from astra_pcb.engineering.audio import (
+from morphe.agents.change_plan import ChangePlan
+from morphe.bom.alternates import Alternate, Compatibility
+from morphe.datasheets import DatasheetEvidence
+from morphe.engineering.audio import (
     AudioChain,
     AudioStage,
     NoiseBudget,
     NoiseSource,
     OpAmpEnvelope,
 )
-from astra_pcb.engineering.clocks import ClockNode, ClockTree
-from astra_pcb.engineering.fpga import FamilyRules, IOStandard
-from astra_pcb.engineering.fpga_device import (
+from morphe.engineering.clocks import ClockNode, ClockTree
+from morphe.engineering.fpga import FamilyRules, IOStandard
+from morphe.engineering.fpga_device import (
     BootPlan,
     DeviceRules,
     Pin,
@@ -28,10 +28,10 @@ from astra_pcb.engineering.fpga_device import (
     check_pin_plan,
     check_sequence,
 )
-from astra_pcb.engineering.power import Sequence
-from astra_pcb.kicad.mcp import StdioTransport
-from astra_pcb.kicad.visual import render_board
-from astra_pcb.mechanical.collision import check_collision
+from morphe.engineering.power import Sequence
+from morphe.kicad.mcp import StdioTransport
+from morphe.kicad.visual import render_board
+from morphe.mechanical.collision import check_collision
 
 
 @pytest.fixture
@@ -329,7 +329,7 @@ def test_change_plan_does_not_self_authorize_sensitive_edits():
 
 def test_read_only_verifier_stdio_real_transport(tmp_path):
     before = set(tmp_path.iterdir())
-    with StdioTransport((sys.executable, "-B", "-m", "astra_pcb.verifier")) as transport:
+    with StdioTransport((sys.executable, "-B", "-m", "morphe.verifier")) as transport:
         tools = transport.request("tools/list", {})["tools"]
         assert len(tools) == 17 and all(t["annotations"]["readOnlyHint"] for t in tools)
         result = transport.request("tools/call", {"name": "check_bom", "arguments": {"items": []}})
@@ -345,10 +345,10 @@ def test_read_only_verifier_stdio_real_transport(tmp_path):
 
 @pytest.mark.integration
 def test_real_step_collision_overlap_clearance_and_separation(tmp_path):
-    pytest.importorskip("OCP", reason="Optional geometry extra unavailable")
-    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
-    from OCP.gp import gp_Pnt
-    from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+    pytest.importorskip("nanocct", reason="Optional geometry extra unavailable")
+    from nanocct.BRepPrimAPI import BRepPrimAPI_MakeBox
+    from nanocct.gp import gp_Pnt
+    from nanocct.STEPControl import STEPControl_AsIs, STEPControl_Writer
 
     files = []
     for name, x in [("left", 0), ("overlap", 5), ("separated", 12)]:
@@ -380,7 +380,7 @@ def test_real_pcb_top_bottom_isometric(tmp_path):
 def test_bounded_check_cli_rejects_incomplete_bom_and_bad_inputs(tmp_path, capsys):
     import json
 
-    from astra_pcb.cli import main
+    from morphe.cli import main
 
     assert main(["check", "check_bom", "examples/minimal-board/verifier-bom.json"]) == 1
     report = json.loads(capsys.readouterr().out)

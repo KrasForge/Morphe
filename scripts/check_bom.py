@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from astra_pcb.bom import BOMItem, check_bom
-from astra_pcb.models import CheckResult, CheckStatus, VerificationReport
+from morphe.bom import BOMItem, check_bom
+from morphe.models import CheckResult, CheckStatus, VerificationReport
 
 
 def main() -> int:

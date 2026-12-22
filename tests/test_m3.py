@@ -5,16 +5,16 @@ from pathlib import Path
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from astra_pcb.agents.critical_nets import Net, NetReview, check_critical_nets
-from astra_pcb.agents.lifecycle import Lifecycle, Stage
-from astra_pcb.agents.review import ReviewPacket, independent_review, reconcile
-from astra_pcb.agents.roles import Role, Roles, RoleTools
-from astra_pcb.config import load_yaml
-from astra_pcb.kicad.snapshot import capture
-from astra_pcb.layout import DistanceRule, Floorplan, check_distances, placements_from_snapshot
-from astra_pcb.models import VerificationReport
-from astra_pcb.models.engineering import Finding
-from astra_pcb.release.attestations import Attestation, TrustedSigner
+from morphe.agents.critical_nets import Net, NetReview, check_critical_nets
+from morphe.agents.lifecycle import Lifecycle, Stage
+from morphe.agents.review import ReviewPacket, independent_review, reconcile
+from morphe.agents.roles import Role, Roles, RoleTools
+from morphe.config import load_yaml
+from morphe.kicad.snapshot import capture
+from morphe.layout import DistanceRule, Floorplan, check_distances, placements_from_snapshot
+from morphe.models import VerificationReport
+from morphe.models.engineering import Finding
+from morphe.release.attestations import Attestation, TrustedSigner
 
 
 def test_reviewer_policy_excludes_live_mutation_and_shell(tmp_path):
@@ -198,8 +198,8 @@ def test_native_anchor_floorplan_and_distance_boundaries(tmp_path):
 
 
 def test_remediation_preserves_findings_and_requires_reverification(tmp_path):
-    from astra_pcb.agents.review import remediate
-    from astra_pcb.models.engineering import Review
+    from morphe.agents.review import remediate
+    from morphe.models.engineering import Review
 
     source = tmp_path / "note.txt"
     source.write_text("before")

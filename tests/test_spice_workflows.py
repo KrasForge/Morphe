@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from astra_pcb.config import load_yaml
-from astra_pcb.simulation import measurements, simulate
-from astra_pcb.simulation.workflow import SimulationJob, run_job
+from morphe.config import load_yaml
+from morphe.simulation import measurements, simulate
+from morphe.simulation.workflow import SimulationJob, run_job
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/simulation"
 

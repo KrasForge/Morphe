@@ -5,15 +5,15 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from astra_pcb.bom import BOMItem, check_bom
-from astra_pcb.cli import main
-from astra_pcb.config import validate_document
-from astra_pcb.datasheets import DatasheetEvidence
-from astra_pcb.kicad import KiCadCLI
-from astra_pcb.models import CheckResult, CheckStatus, VerificationReport
-from astra_pcb.release import GateConfig, ReleaseGate, evaluate
-from astra_pcb.simulation import assert_limit, measurements
-from astra_pcb.verification.process import run
+from morphe.bom import BOMItem, check_bom
+from morphe.cli import main
+from morphe.config import validate_document
+from morphe.datasheets import DatasheetEvidence
+from morphe.kicad import KiCadCLI
+from morphe.models import CheckResult, CheckStatus, VerificationReport
+from morphe.release import GateConfig, ReleaseGate, evaluate
+from morphe.simulation import assert_limit, measurements
+from morphe.verification.process import run
 
 
 @pytest.mark.parametrize("status", list(CheckStatus))
@@ -71,14 +71,14 @@ def test_process_success_failure_timeout_and_missing(tmp_path):
     assert ok.exit_code == 0 and ok.stdout.strip() == "ok"
     bad = run([sys.executable, "-c", 'import sys; sys.stderr.write("bad"); sys.exit(3)'])
     assert bad.exit_code == 3 and bad.stderr == "bad"
-    missing = run(["astra-pcb-nonexistent-executable"])
+    missing = run(["morphe-nonexistent-executable"])
     assert missing.exit_code is None and missing.error
     timeout = run([sys.executable, "-c", "import time; time.sleep(2)"], timeout=0.01)
     assert timeout.exit_code is None and timeout.error
 
 
 def test_kicad_command_is_independent_and_no_overwrite(monkeypatch, tmp_path):
-    from astra_pcb.verification.process import ProcessResult
+    from morphe.verification.process import ProcessResult
 
     commands = []
 
@@ -86,7 +86,7 @@ def test_kicad_command_is_independent_and_no_overwrite(monkeypatch, tmp_path):
         commands.append(command)
         return ProcessResult(command=tuple(command), exit_code=0, stdout="10.0.0")
 
-    monkeypatch.setattr("astra_pcb.kicad.run", fake)
+    monkeypatch.setattr("morphe.kicad.run", fake)
     (tmp_path / "board.kicad_pcb").write_text("fixture")
     output = tmp_path / "drc.json"
     KiCadCLI().check("drc", tmp_path / "board.kicad_pcb", output)
@@ -149,10 +149,10 @@ def test_schemas_examples_and_rejection(tmp_path):
 
 def test_cli_safe_defaults_and_invalid_input(tmp_path, capsys):
     assert main(["validate", "examples/minimal-board/design-spec.yaml"]) == 0
-    assert main(["verify"]) == 1
+    assert main(["evaluate-gates"]) == 1
     assert main(["release"]) == 1
     missing = tmp_path / "missing.json"
-    assert main(["verify", "--report", str(missing)]) == 1
+    assert main(["evaluate-gates", "--report", str(missing)]) == 1
     assert "ERROR" in capsys.readouterr().out
 
 
@@ -188,5 +188,5 @@ def test_process_preserves_timeout_output_and_cwd_artifacts(tmp_path):
 def test_malformed_yaml_is_structured_error(tmp_path, capsys):
     config = tmp_path / "gates.yaml"
     config.write_text("gates: [invalid")
-    assert main(["verify", "--gates", str(config)]) == 1
+    assert main(["evaluate-gates", "--gates", str(config)]) == 1
     assert json.loads(capsys.readouterr().out)["status"] == "ERROR"

@@ -33,7 +33,7 @@ An accepted risk is not itself a release waiver. JSON Schemas are generated from
 
 ## Signed independent approvals and waivers
 
-`astra-pcb verify --report report.json --identity identity.json --root project/`
+`morphe evaluate-gates --report report.json --identity identity.json --root project/`
 can additionally read `--attestations attestations.json --trusted-signers trusted.json`.
 Attestations are a JSON array; trusted signers map an issuer name to
 `public_key_base64` (raw 32-byte Ed25519 public key) and roles (`reviewer`, `human`).
@@ -53,7 +53,7 @@ not whether an electrical claim is true. M4 must bind this engine to trusted exe
 
 ## Environment diagnostics
 
-`astra-pcb environment` discovers Python >=3.12, Git >=2, KiCad major 10, ngspice >=42,
+`morphe doctor` discovers Python >=3.12, Git >=2, KiCad major 10, ngspice >=42,
 and optional FreeCAD >=1. Missing optional tools are SKIP; present but unsupported tools
 FAIL, and process errors ERROR. These ranges describe adapter qualification targets.
 

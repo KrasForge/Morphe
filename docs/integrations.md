@@ -1,9 +1,9 @@
 # Selected integrations and qualification boundaries
 
-Kanon selects [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)
+Morphe selects [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server)
 2.7.0, commit `ac716d1a8bfad325b4aa93a398222645b3f78fd7`, as the initial external
 Designer MCP. It is MIT licensed, provides schematic and PCB editing, and can use
-SWIG or an experimental IPC backend. Kanon's successful local qualification covers
+SWIG or an experimental IPC backend. Morphe's successful local qualification covers
 only SWIG board open/read, trace creation, save and backend identification on KiCad
 10.0.0. Schematic editing, interactive IPC and all other server tools need separate
 qualification. The server's own success and DRC claims are not release evidence.
@@ -22,7 +22,7 @@ also reports zero findings. The Python runtime lock excludes pip (installation u
 ## Reproduce the installation
 
 Install Node.js and the Python that can import the installed KiCad `pcbnew` module.
-For Fedora this is system Python, not necessarily Kanon's uv Python.
+For Fedora this is system Python, not necessarily Morphe's uv Python.
 Clone the repository into an external installation directory and detach at the commit
 above. Copy `config/integrations/kicad-mcp-package.json` over its package.json and
 `config/integrations/kicad-mcp-package-lock.json` over its package-lock.json,
@@ -31,16 +31,16 @@ Create its `venv` with `python3 -m venv --system-site-packages venv` and install
 `config/integrations/kicad-mcp-requirements.txt` using `uv pip install --python venv/bin/python`.
 Check the runtime dependency audit again when installing.
 
-Set `KANON_KICAD_MCP_ROOT` to the checkout. The launch command is:
+Set `MORPHE_KICAD_MCP_ROOT` to the checkout. The launch command is:
 
 ```sh
 KICAD_BACKEND=swig KICAD_AUTO_LAUNCH=false KICAD_MCP_LOG_LEVEL=error \
-  node "$KANON_KICAD_MCP_ROOT/dist/index.js"
+  node "$MORPHE_KICAD_MCP_ROOT/dist/index.js"
 ```
 
 The host installation is `/home/ik/.local/share/kanon/integrations/kicad-mcp`.
 Do not commit host-specific configuration or credentials. `config/integrations/kicad-mcp.json`
-is a Kanon capability profile; `${KANON_KICAD_MCP_ROOT}` must be expanded by the launcher.
+is a Morphe capability profile; `${MORPHE_KICAD_MCP_ROOT}` must be expanded by the launcher.
 The MCP tool inventory must match the pinned digest. Only the five listed operations
 are exposed by DesignerTools; all other server tools remain unavailable through that facade.
 Raw transport access belongs to the trusted harness, never the Reviewer.
@@ -54,7 +54,7 @@ Reviewer receives frozen snapshot tools only and never launches this server.
 ## Sourcing
 
 The default credential-free source is [JLCSearch](https://github.com/tscircuit/jlcsearch),
-a public JLCPCB catalog mirror based on jlcparts. `astra-pcb source-part C21190
+a public JLCPCB catalog mirror based on jlcparts. `morphe source-part C21190
 --expected-mpn 0603WAF1001T5E` performs an exact supplier-code lookup and refuses a
 mismatched MPN. It exposes reported stock, package and Basic/Extended classification.
 Raw price tiers are retained as unqualified evidence because this endpoint omits
@@ -64,14 +64,14 @@ therefore returns WARN (exit 2), never manufacturing sourcing approval.
 
 Use the actual supplier before procurement. The [official LCSC API](https://www.lcsc.com/docs/openapi/index.html)
 requires an account key and signed requests. No account key is configured here;
-Kanon does not pretend this account-gated path was exercised. A normalized supplier
+Morphe does not pretend this account-gated path was exercised. A normalized supplier
 MCP adapter remains available behind the same canonical record boundary. Credentials
 must be supplied through environment variables in an external launcher. Neither
 adapter orders components, uploads designs or silently substitutes alternates.
 
 ## Independent credential-free alternative: Adafruit
 
-`astra-pcb source-part 2821 --provider adafruit --expected-mpn ADA2821` uses the
+`morphe source-part 2821 --provider adafruit --expected-mpn ADA2821` uses the
 [public product API](https://www.adafruit.com/api/products/2821) without an account, token
 or API key. Adafruit documents public catalog access in its
 [product viewer guide](https://learn.adafruit.com/pyportal-new-new-new-product-viewer?view=all).

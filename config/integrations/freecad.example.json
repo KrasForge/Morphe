@@ -2,7 +2,7 @@
   "provider": "https://github.com/neka-nat/freecad-mcp",
   "status": "QUALIFIED_LOCAL_DESIGNER_SUBSET",
   "launch": {
-    "command": "${KANON_FREECAD_MCP_ROOT}/.venv/bin/freecad-mcp",
+    "command": "${MORPHE_FREECAD_MCP_ROOT}/.venv/bin/freecad-mcp",
     "args": [
       "--host",
       "127.0.0.1"

@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from astra_pcb.bom.adafruit import Adafruit
-from astra_pcb.bom.sourcing import SourcingRecord
-from astra_pcb.cli import main
+from morphe.bom.adafruit import Adafruit
+from morphe.bom.sourcing import SourcingRecord
+from morphe.cli import main
 
 
 @pytest.fixture
@@ -72,7 +72,7 @@ def test_invalid_identifier_and_offline():
 
 
 def test_cli_selects_explicit_supplier(row, monkeypatch, capsys):
-    monkeypatch.setattr("astra_pcb.cli.Adafruit", lambda: Adafruit(fetch=lambda _: row))
+    monkeypatch.setattr("morphe.cli.Adafruit", lambda: Adafruit(fetch=lambda _: row))
     assert main(["source-part", "2821", "--provider", "adafruit", "--expected-mpn", "ADA2821"]) == 2
     result = json.loads(capsys.readouterr().out)
     assert result["results"][0]["source"] == "Adafruit public product API"

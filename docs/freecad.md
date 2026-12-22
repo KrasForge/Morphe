@@ -49,7 +49,7 @@ synthetic solid. No provider prompt is imported as project policy.
 Reproduce with the audited checkout and installed FreeCAD/Xvfb:
 
 ```sh
-uv run python scripts/qualify_freecad_mcp.py "$KANON_FREECAD_MCP_ROOT" /tmp/new-freecad-probe
+uv run python scripts/qualify_freecad_mcp.py "$MORPHE_FREECAD_MCP_ROOT" /tmp/new-freecad-probe
 ```
 
 This script refuses an occupied RPC port, uses a fresh GUI/configuration, binds only

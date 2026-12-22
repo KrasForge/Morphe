@@ -6,8 +6,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from astra_pcb.verification.environment import PROTOCOL, diagnose, probe_endpoint
-from astra_pcb.verification.process import ProcessResult
+from morphe.verification.environment import PROTOCOL, diagnose, probe_endpoint
+from morphe.verification.process import ProcessResult
 
 
 @pytest.fixture
@@ -70,9 +70,9 @@ def test_probe_errors_do_not_leak_credentials(monkeypatch):
 
 
 def test_unsupported_kicad_version(monkeypatch):
-    monkeypatch.setattr("astra_pcb.verification.environment.shutil.which", lambda _: "/bin/tool")
+    monkeypatch.setattr("morphe.verification.environment.shutil.which", lambda _: "/bin/tool")
     monkeypatch.setattr(
-        "astra_pcb.verification.environment.run",
+        "morphe.verification.environment.run",
         lambda *a, **k: ProcessResult(command=("fixture",), exit_code=0, stdout="9.0.0"),
     )
     report = diagnose()

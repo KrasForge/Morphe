@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from astra_pcb.agents.history import ReviewHistory
-from astra_pcb.agents.review import ReviewPacket, isolated_review, remediate
-from astra_pcb.kicad.snapshot import capture
-from astra_pcb.layout import Floorplan, MechanicalAnchor, Placement, Point, Region
-from astra_pcb.models import VerificationReport
-from astra_pcb.models.engineering import Finding, Review
+from morphe.agents.history import ReviewHistory
+from morphe.agents.review import ReviewPacket, isolated_review, remediate
+from morphe.kicad.snapshot import capture
+from morphe.layout import Floorplan, MechanicalAnchor, Placement, Point, Region
+from morphe.models import VerificationReport
+from morphe.models.engineering import Finding, Review
 
 
 def review_fixture(tmp_path):
@@ -109,7 +109,7 @@ def test_soft_floorplan_and_hard_mechanical_anchor():
 @pytest.mark.integration
 def test_isolated_review_returns_findings_not_approval(tmp_path):
     if not shutil.which("bwrap"):
-        if os.getenv("KANON_REQUIRE_REVIEWER_ISOLATION") == "1":
+        if os.getenv("MORPHE_REQUIRE_REVIEWER_ISOLATION") == "1":
             pytest.fail("Mandatory OS isolation unavailable")
         pytest.skip("Required isolation runtime unavailable")
     snapshot, expected = review_fixture(tmp_path)
@@ -129,10 +129,10 @@ def test_isolated_review_returns_findings_not_approval(tmp_path):
     try:
         review, check = isolated_review(packet, "independent", worker)
     except RuntimeError:
-        if os.getenv("KANON_REQUIRE_REVIEWER_ISOLATION") == "1":
+        if os.getenv("MORPHE_REQUIRE_REVIEWER_ISOLATION") == "1":
             raise
         # Platform absence is checked by the dedicated mandatory OS integration job.
-        from astra_pcb.agents.sandbox import isolated_call
+        from morphe.agents.sandbox import isolated_call
 
         probe = isolated_call(worker, {})
         if "No permissions to create a new namespace" in probe.stderr:

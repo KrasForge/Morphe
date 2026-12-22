@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from astra_pcb.kicad import KiCadCLI
-from astra_pcb.simulation import assert_limit, measurements, simulate
-from astra_pcb.verification.process import run
+from morphe.kicad import KiCadCLI
+from morphe.simulation import assert_limit, measurements, simulate
+from morphe.verification.process import run
 
 
 @pytest.mark.integration

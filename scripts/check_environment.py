@@ -2,6 +2,6 @@
 
 import sys
 
-from astra_pcb.cli import main
+from morphe.cli import main
 
-raise SystemExit(main(["environment", *sys.argv[1:]]))
+raise SystemExit(main(["doctor", *sys.argv[1:]]))

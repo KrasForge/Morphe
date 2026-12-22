@@ -18,7 +18,7 @@ issues, with no ignored checks. The generator used the native SWIG PCB API plus 
 local schematic symbol library; no external MCP schematic construction is claimed.
 
 ```sh
-uv run astra-pcb validate examples/populated-fixture/design-spec.yaml
+uv run morphe validate examples/populated-fixture/design-spec.yaml
 uv run pytest tests/test_populated_release.py -v
 ```
 

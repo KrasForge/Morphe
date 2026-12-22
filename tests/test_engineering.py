@@ -6,13 +6,13 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from astra_pcb.bom import check_bom
-from astra_pcb.bom.importer import import_bom
-from astra_pcb.bom.jlcsearch import JLCSearch
-from astra_pcb.bom.sourcing import SupplierAdapter, sourcing_risk
-from astra_pcb.datasheets import DatasheetEvidence
-from astra_pcb.datasheets.registry import Document, Registry, SourcedLimit
-from astra_pcb.engineering.audits import (
+from morphe.bom import check_bom
+from morphe.bom.importer import import_bom
+from morphe.bom.jlcsearch import JLCSearch
+from morphe.bom.sourcing import SupplierAdapter, sourcing_risk
+from morphe.datasheets import DatasheetEvidence
+from morphe.datasheets.registry import Document, Registry, SourcedLimit
+from morphe.engineering.audits import (
     Capacitor,
     ConnectorRule,
     DecouplingRule,
@@ -22,9 +22,9 @@ from astra_pcb.engineering.audits import (
     check_protection,
     check_testpoints,
 )
-from astra_pcb.engineering.fpga import FamilyRules, IOStandard, check_banks
-from astra_pcb.engineering.power import PowerTree, Regulator, check_regulator
-from astra_pcb.models.provenance import file_digest
+from morphe.engineering.fpga import FamilyRules, IOStandard, check_banks
+from morphe.engineering.power import PowerTree, Regulator, check_regulator
+from morphe.models.provenance import file_digest
 
 
 @pytest.fixture

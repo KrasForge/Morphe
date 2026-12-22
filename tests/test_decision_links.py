@@ -1,7 +1,7 @@
-from astra_pcb.datasheets.registry import Document, Registry
-from astra_pcb.models.decision_links import validate_links
-from astra_pcb.models.engineering import Decision
-from astra_pcb.models.provenance import file_digest
+from morphe.datasheets.registry import Document, Registry
+from morphe.models.decision_links import validate_links
+from morphe.models.engineering import Decision
+from morphe.models.provenance import file_digest
 
 
 def test_decision_links_detect_stale_missing_and_escape(tmp_path):

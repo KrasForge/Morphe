@@ -9,7 +9,7 @@
       "milestone": "M0 \u2013 Foundation",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/config/__init__.py",
+        "src/morphe/config/__init__.py",
         "tests/test_m0.py"
       ],
       "reason": "Versioned structural and semantic specification validation with migration and invalid cross-reference/range fixtures."
@@ -20,7 +20,7 @@
       "milestone": "M0 \u2013 Foundation",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/models/__init__.py",
+        "src/morphe/models/__init__.py",
         "tests/test_m0.py"
       ],
       "reason": "Typed statuses, severity, source/evidence, report identity and legacy/future serialization checks."
@@ -31,7 +31,7 @@
       "milestone": "M0 \u2013 Foundation",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/release/__init__.py",
+        "src/morphe/release/__init__.py",
         "tests/test_m0.py"
       ],
       "reason": "Mandatory gate aggregation, current input identity, independent Ed25519 approvals and policy-gated human waivers."
@@ -42,7 +42,7 @@
       "milestone": "M0 \u2013 Foundation",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/verification/environment.py",
+        "src/morphe/verification/environment.py",
         "tests/test_environment.py"
       ],
       "reason": "Version diagnostics and opt-in MCP handshake distinguish missing, configured and reachable tools without leaking credentials."
@@ -54,7 +54,7 @@
       "assessment": "implemented",
       "reason": "Decision citations resolve against exact registered document identity and SHA-256; local calculation links are checked for missing files and path escape. Markdown round trips preserve links and failures have structured reports.",
       "evidence": [
-        "src/astra_pcb/models/decision_links.py",
+        "src/morphe/models/decision_links.py",
         "tests/test_decision_links.py"
       ]
     },
@@ -64,7 +64,7 @@
       "milestone": "M0 \u2013 Foundation",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/models/engineering.py",
+        "src/morphe/models/engineering.py",
         "tests/test_m0.py"
       ],
       "reason": "Versioned findings, stable identities, legal resolution transitions and preserved review limitations."
@@ -75,7 +75,7 @@
       "milestone": "M1 \u2013 KiCad Closed Loop",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/kicad/__init__.py",
+        "src/morphe/kicad/__init__.py",
         "tests/test_m1.py"
       ],
       "reason": "KiCad 10 process execution, timeout diagnostics, fresh outputs and hashed source/tool/artifact receipts, exercised with actual KiCad."
@@ -86,7 +86,7 @@
       "milestone": "M1 \u2013 KiCad Closed Loop",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/kicad/reports.py",
+        "src/morphe/kicad/reports.py",
         "tests/test_m1.py"
       ],
       "reason": "Independent ERC JSON parsing distinguishes actual violations, exclusions, warnings and malformed or changed reports."
@@ -97,7 +97,7 @@
       "milestone": "M1 \u2013 KiCad Closed Loop",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/kicad/verification.py",
+        "src/morphe/kicad/verification.py",
         "tests/test_m1.py"
       ],
       "reason": "Persisted-board DRC and unconnected/parity reporting are independent of MCP; verification does not save/fill source zones."
@@ -108,7 +108,7 @@
       "milestone": "M1 \u2013 KiCad Closed Loop",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/kicad/__init__.py",
+        "src/morphe/kicad/__init__.py",
         "tests/test_m1.py"
       ],
       "reason": "Fresh Gerber, drill and STEP exports retain source identity, process output and artifact hashes; actual native export tests pass."
@@ -119,7 +119,7 @@
       "milestone": "M1 \u2013 KiCad Closed Loop",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/kicad/mcp.py",
+        "src/morphe/kicad/mcp.py",
         "tests/test_m1.py"
       ],
       "reason": "Selectable stdio adapter configuration, explicit read/write mappings and denied unknown tools; IPC remains optional."
@@ -131,7 +131,7 @@
       "assessment": "implemented",
       "reason": "Linux bubblewrap and libseccomp runtime enforces read-only frozen evidence, no host credentials/network or child execution; actual adversarial OS tests and dedicated CI cover the boundary, with no unsandboxed fallback.",
       "evidence": [
-        "src/astra_pcb/agents/sandbox.py",
+        "src/morphe/agents/sandbox.py",
         "tests/test_sandbox.py"
       ]
     },
@@ -141,7 +141,7 @@
       "milestone": "M1 \u2013 KiCad Closed Loop",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/kicad/snapshot.py",
+        "src/morphe/kicad/snapshot.py",
         "tests/test_m1.py"
       ],
       "reason": "Lossless saved native S-expression snapshots retain all native objects, content identity and stable diffs; normalized electrical extraction is separate."
@@ -153,7 +153,7 @@
       "assessment": "implemented",
       "reason": "Deleted or malformed persisted native state now emits a structured failure report and preserves the before snapshot while invalidating prior approvals; valid readback still invokes independent checks.",
       "evidence": [
-        "src/astra_pcb/kicad/workflow.py",
+        "src/morphe/kicad/workflow.py",
         "tests/test_sandbox.py"
       ]
     },
@@ -163,7 +163,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/bom/importer.py",
+        "src/morphe/bom/importer.py",
         "tests/test_engineering.py"
       ],
       "reason": "Canonical per-reference BOM plus JSON/CSV grouped-reference import and explicit column mappings preserve unknown metadata."
@@ -175,7 +175,7 @@
       "assessment": "implemented",
       "reason": "Explicit evidence-backed ordering suffix rules and policy-controlled unfitted/mechanical exclusions augment MPN completeness without guessing ordering codes.",
       "evidence": [
-        "src/astra_pcb/bom/policy.py",
+        "src/morphe/bom/policy.py",
         "tests/test_remaining_bom.py"
       ]
     },
@@ -186,7 +186,7 @@
       "assessment": "implemented",
       "reason": "Canonical manufacturer alias policy retains MPN case, detects supplier identity conflicts and inconsistent normalized metadata, and rejects duplicate references including exclusions.",
       "evidence": [
-        "src/astra_pcb/bom/policy.py",
+        "src/morphe/bom/policy.py",
         "tests/test_remaining_bom.py"
       ]
     },
@@ -196,7 +196,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/bom/jlcsearch.py",
+        "src/morphe/bom/jlcsearch.py",
         "tests/test_engineering.py"
       ],
       "reason": "Working optional normalized supplier and public JLCSearch adapters expose available sourcing fields and explicit offline/unknown results; live mirror lookup qualified."
@@ -207,7 +207,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/bom/sourcing.py",
+        "src/morphe/bom/sourcing.py",
         "tests/test_engineering.py"
       ],
       "reason": "Explicit lifecycle, stock age/quantity and source-diversity risks retain provenance without inventing missing supplier facts."
@@ -225,7 +225,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/fpga.py",
+        "src/morphe/engineering/fpga.py",
         "tests/test_engineering.py"
       ],
       "reason": "Device/package-specific bank rules reject incompatible standards, duplicate pins and voltage conflicts; unknown standards remain unresolved."
@@ -236,7 +236,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/power.py",
+        "src/morphe/engineering/power.py",
         "tests/test_engineering.py"
       ],
       "reason": "Rail/load/source and sequencing graph validates references/cycles and propagates declared expected/peak current budgets."
@@ -247,7 +247,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/power.py",
+        "src/morphe/engineering/power.py",
         "tests/test_engineering.py"
       ],
       "reason": "Declared voltage/load/dissipation and cited thermal calculations report missing package parameters instead of inventing them."
@@ -258,7 +258,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/audits.py",
+        "src/morphe/engineering/audits.py",
         "tests/test_engineering.py"
       ],
       "reason": "Evidence-backed per-power-pin/rail capacitor rules check count/effective capacitance and distinguish unknown geometry."
@@ -269,7 +269,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/audits.py",
+        "src/morphe/engineering/audits.py",
         "tests/test_engineering.py"
       ],
       "reason": "Declared connector protection feature/net coverage identifies missing or unsupported protection coverage."
@@ -280,7 +280,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/audits.py",
+        "src/morphe/engineering/audits.py",
         "tests/test_engineering.py"
       ],
       "reason": "Required signal/rail test points are checked against declared accessibility and probe constraints."
@@ -291,7 +291,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/clocks.py",
+        "src/morphe/engineering/clocks.py",
         "tests/test_m5.py"
       ],
       "reason": "Cited clock graph checks cover frequencies, ratios, fanout, termination, jitter and declared domains without claiming signal-integrity analysis."
@@ -303,7 +303,7 @@
       "assessment": "implemented",
       "reason": "Approved local include/library sections resolve with hashes, bounded recursion and cycle/path checks before real ngspice execution; sources are rechecked afterward.",
       "evidence": [
-        "src/astra_pcb/simulation/models.py",
+        "src/morphe/simulation/models.py",
         "tests/test_simulation_models.py"
       ]
     },
@@ -314,7 +314,7 @@
       "assessment": "implemented",
       "reason": "Assertions declare measurement/limit units, reject dimension mismatch and convert compatible units; report identity includes the complete job and model inputs.",
       "evidence": [
-        "src/astra_pcb/simulation/workflow.py",
+        "src/morphe/simulation/workflow.py",
         "tests/test_simulation_models.py"
       ]
     },
@@ -325,7 +325,7 @@
       "assessment": "implemented",
       "reason": "Loaded passive RC anti-alias/reconstruction workflow measures gain/cutoff across explicit source/load/R/C corners, with 16 actual ngspice combinations and stated physical limits.",
       "evidence": [
-        "src/astra_pcb/simulation/corners.py",
+        "src/morphe/simulation/corners.py",
         "tests/test_simulation_models.py"
       ]
     },
@@ -336,7 +336,7 @@
       "assessment": "implemented",
       "reason": "Power source startup/load/recovery workflow uses hashed approved library sections and eight actual voltage/R/C corners; arbitrary vendor jobs use the same qualified include/assertion infrastructure without assuming RC/regulator equivalence.",
       "evidence": [
-        "src/astra_pcb/simulation/corners.py",
+        "src/morphe/simulation/corners.py",
         "tests/test_simulation_models.py"
       ]
     },
@@ -346,7 +346,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/datasheets/__init__.py",
+        "src/morphe/datasheets/__init__.py",
         "tests/test_engineering.py"
       ],
       "reason": "Document revision, exact locator, extracted constraint and optional content digest serialize through the typed evidence model; verified limits require a digest."
@@ -357,7 +357,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/datasheets/registry.py",
+        "src/morphe/datasheets/registry.py",
         "tests/test_engineering.py"
       ],
       "reason": "Content-addressed registry detects missing/changed documents and identity collisions and preserves source/redistribution metadata."
@@ -368,7 +368,7 @@
       "milestone": "M2 \u2013 Engineering Verification",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/datasheets/registry.py",
+        "src/morphe/datasheets/registry.py",
         "tests/test_engineering.py"
       ],
       "reason": "Numeric limits carry units, applicability and exact registered document evidence; stale documents and mismatched units error."
@@ -386,7 +386,7 @@
       "milestone": "M3 \u2013 Agentic PCB Designer",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/agents/lifecycle.py",
+        "src/morphe/agents/lifecycle.py",
         "tests/test_m3.py"
       ],
       "reason": "Ordered lifecycle transitions require current gates and signed evidence; changed inputs invalidate the prior lifecycle state."
@@ -397,7 +397,7 @@
       "milestone": "M3 \u2013 Agentic PCB Designer",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/agents/roles.py",
+        "src/morphe/agents/roles.py",
         "tests/test_m3.py"
       ],
       "reason": "Machine-readable roles are loaded and validated against actual tool facades; deterministic release has no model authority. OS isolation remains separately open in #12."
@@ -409,7 +409,7 @@
       "assessment": "implemented",
       "reason": "Frozen review packets execute in a required Linux namespace/seccomp boundary; structured independent findings remain separate from signed approval. Deterministic worker qualified, no live-model transport claim.",
       "evidence": [
-        "src/astra_pcb/agents/review.py",
+        "src/morphe/agents/review.py",
         "tests/test_remaining_review.py",
         "docs/review-enforcement.md"
       ]
@@ -421,7 +421,7 @@
       "assessment": "implemented",
       "reason": "Persistent locked review history preserves finding identities across iterations and stops before further mutations after repeated unresolved blockers.",
       "evidence": [
-        "src/astra_pcb/agents/history.py",
+        "src/morphe/agents/history.py",
         "tests/test_remaining_review.py"
       ]
     },
@@ -431,7 +431,7 @@
       "milestone": "M3 \u2013 Agentic PCB Designer",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/agents/critical_nets.py",
+        "src/morphe/agents/critical_nets.py",
         "tests/test_m3.py"
       ],
       "reason": "All requested critical-net classes, explicit rationale and class-specific review topics are represented. Release wiring remains #41."
@@ -443,7 +443,7 @@
       "assessment": "implemented",
       "reason": "Mandatory native net inventory/class-specific coverage gate checks current independent evidence and cryptographically binds supplied review payload to its reviewers approval.",
       "evidence": [
-        "src/astra_pcb/release/coordinator.py",
+        "src/morphe/release/coordinator.py",
         "tests/test_m4.py",
         "docs/review-enforcement.md"
       ]
@@ -462,7 +462,7 @@
       "assessment": "implemented",
       "reason": "Hard/soft functional regions and hard mechanical position/orientation anchors have explicit quantified findings and negative controls.",
       "evidence": [
-        "src/astra_pcb/layout/__init__.py",
+        "src/morphe/layout/__init__.py",
         "tests/test_remaining_review.py"
       ]
     },
@@ -472,7 +472,7 @@
       "milestone": "M3 \u2013 Agentic PCB Designer",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/layout/__init__.py",
+        "src/morphe/layout/__init__.py",
         "tests/test_m3.py"
       ],
       "reason": "Quantified native footprint-anchor distance/region and rectangular edge checks retain geometric evidence and explicitly limit unsupported geometry."
@@ -498,7 +498,7 @@
       "assessment": "implemented",
       "reason": "STEP receipts require current hashes, millimetre length units and explicit board origin; release separately checks native model assignments, hidden/missing files and explicit per-reference exemptions. Actual populated export qualified.",
       "evidence": [
-        "src/astra_pcb/mechanical/models.py",
+        "src/morphe/mechanical/models.py",
         "tests/test_remaining_manufacturing.py",
         "tests/test_populated_release.py"
       ]
@@ -522,7 +522,7 @@
       "milestone": "M4 \u2013 Manufacturing Release",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/mechanical/__init__.py",
+        "src/morphe/mechanical/__init__.py",
         "tests/test_m4.py"
       ],
       "reason": "Mechanical model represents outline/keepouts/holes/connectors/height/enclosure hashes, coordinate frame and declared tolerances."
@@ -533,7 +533,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/mechanical/collision.py",
+        "src/morphe/mechanical/collision.py",
         "tests/test_m5.py"
       ],
       "reason": "Actual optional OpenCascade solid intersections and minimum clearances are checked in an evidenced shared frame; missing/invalid geometry cannot pass."
@@ -544,7 +544,7 @@
       "milestone": "M4 \u2013 Manufacturing Release",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/manufacturing/__init__.py",
+        "src/morphe/manufacturing/__init__.py",
         "tests/test_m4.py"
       ],
       "reason": "Typed manufacturing profile validates board/fabrication/assembly fields and requires current dated capability evidence for qualification."
@@ -555,7 +555,7 @@
       "milestone": "M4 \u2013 Manufacturing Release",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/release/artifacts.py",
+        "src/morphe/release/artifacts.py",
         "tests/test_m4.py"
       ],
       "reason": "Release manifest carries required artifact roles, hashes, sizes, source identity and Git revision; stale/changed artifacts are rejected."
@@ -566,7 +566,7 @@
       "milestone": "M4 \u2013 Manufacturing Release",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/release/coordinator.py",
+        "src/morphe/release/coordinator.py",
         "tests/test_m4.py"
       ],
       "reason": "Two-phase release runs mandatory gates, stops failed preparation, exports a candidate and requires exact artifact approval before finalization; no ordering."
@@ -578,7 +578,7 @@
       "assessment": "implemented",
       "reason": "Manufacturability API combines measured fabrication minima with evidence-backed package/BGA/0402, sidedness, courtyard, fiducial, polarity and rotation declarations. Unknown measurements remain SKIP.",
       "evidence": [
-        "src/astra_pcb/manufacturing/assembly.py",
+        "src/morphe/manufacturing/assembly.py",
         "tests/test_remaining_manufacturing.py"
       ]
     },
@@ -589,7 +589,7 @@
       "assessment": "implemented",
       "reason": "Exact Gerber and drill inventories reject extra/duplicate layers, missing plating categories and plating-header contradictions; source/current-invocation hashes and real native exports are tested.",
       "evidence": [
-        "src/astra_pcb/release/artifacts.py",
+        "src/morphe/release/artifacts.py",
         "tests/test_remaining_manufacturing.py",
         "tests/test_populated_release.py"
       ]
@@ -600,7 +600,7 @@
       "milestone": "M4 \u2013 Manufacturing Release",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/manufacturing/visual.py",
+        "src/morphe/manufacturing/visual.py",
         "tests/test_m4.py"
       ],
       "reason": "Actual Gerbonara layer rendering plus separate signed artifact-review gates supplement DRC and output consistency."
@@ -611,7 +611,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/audio.py",
+        "src/morphe/engineering/audio.py",
         "tests/test_m5.py"
       ],
       "reason": "Declared RMS-level convention, nominal/max levels, loaded gains, impedances/coupling/filtering and ADC/DAC full scale are modeled with evidence."
@@ -629,7 +629,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/audio.py",
+        "src/morphe/engineering/audio.py",
         "tests/test_m5.py"
       ],
       "reason": "First-order Johnson, white amplifier and converter noise uses explicit bandwidth/output gains and independent-source assumptions, with reference-calculation tests."
@@ -640,7 +640,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/audio.py",
+        "src/morphe/engineering/audio.py",
         "tests/test_m5.py"
       ],
       "reason": "Cited op-amp operating-envelope checks cover supply, common mode, swing, GBW and known stable-gain/capacitive-load limits; unknown stability is unresolved."
@@ -651,7 +651,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/fpga_device.py",
+        "src/morphe/engineering/fpga_device.py",
         "tests/test_m5.py"
       ],
       "reason": "Package-specific device adapters validate dedicated/reserved/configuration/clock pins, reciprocal differential pairs and VREF requirements. Vendor datasets are not bundled."
@@ -676,7 +676,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/engineering/fpga_device.py",
+        "src/morphe/engineering/fpga_device.py",
         "tests/test_m5.py"
       ],
       "reason": "Exact part/package device decoupling rules carry cited rail/pin requirements and placement limits; absent or mismatched rules do not pass."
@@ -708,7 +708,7 @@
       "milestone": "M5 \u2013 Advanced Engineering",
       "assessment": "implemented",
       "evidence": [
-        "src/astra_pcb/verifier/__main__.py",
+        "src/morphe/verifier/__main__.py",
         "tests/test_m5.py"
       ],
       "reason": "Working stdio MCP exposes 17 implemented pure-data checks in bounded workers and denies source-file/mutation operations; broader proposed API design remains #67."

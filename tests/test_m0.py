@@ -9,13 +9,13 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from pydantic import ValidationError
 
-from astra_pcb.config import load_yaml
-from astra_pcb.config.specification import migrate_spec, validate_spec
-from astra_pcb.models import CheckResult, VerificationReport
-from astra_pcb.models.engineering import Decision, Finding, Review
-from astra_pcb.models.provenance import InputIdentity, file_digest
-from astra_pcb.release import GateConfig, ReleaseGate, evaluate
-from astra_pcb.release.attestations import Attestation, TrustedSigner
+from morphe.config import load_yaml
+from morphe.config.specification import migrate_spec, validate_spec
+from morphe.models import CheckResult, VerificationReport
+from morphe.models.engineering import Decision, Finding, Review
+from morphe.models.provenance import InputIdentity, file_digest
+from morphe.release import GateConfig, ReleaseGate, evaluate
+from morphe.release.attestations import Attestation, TrustedSigner
 
 
 def test_spec_semantics_and_migration():

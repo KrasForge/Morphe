@@ -14,14 +14,14 @@ import pytest
 import yaml
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from astra_pcb.agents.critical_nets import TOPICS, NetClass, NetReview
-from astra_pcb.config import load_yaml, validate_document
-from astra_pcb.models.engineering import Review
-from astra_pcb.models.provenance import canonical_digest
-from astra_pcb.release import GateConfig
-from astra_pcb.release.artifacts import Manifest
-from astra_pcb.release.attestations import Attestation, TrustedSigner
-from astra_pcb.release.coordinator import ReleaseProject, finalize_release, identify, release
+from morphe.agents.critical_nets import TOPICS, NetClass, NetReview
+from morphe.config import load_yaml, validate_document
+from morphe.models.engineering import Review
+from morphe.models.provenance import canonical_digest
+from morphe.release import GateConfig
+from morphe.release.artifacts import Manifest
+from morphe.release.attestations import Attestation, TrustedSigner
+from morphe.release.coordinator import ReleaseProject, finalize_release, identify, release
 
 ROOT = Path(__file__).resolve().parents[1]
 

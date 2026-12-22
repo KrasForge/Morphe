@@ -2,6 +2,6 @@
 
 import sys
 
-from astra_pcb.cli import main
+from morphe.cli import main
 
 raise SystemExit(main(["release", *sys.argv[1:]]))

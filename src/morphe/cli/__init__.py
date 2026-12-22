@@ -1,0 +1,253 @@
+"""The `morphe` command: project gates, single checks and the two-phase release."""
+
+import argparse
+import json
+from pathlib import Path
+
+from jsonschema.exceptions import ValidationError as SchemaError
+from pydantic import ValidationError
+from yaml import YAMLError
+
+from morphe.agents.critical_nets import NetReview
+from morphe.bom import check_bom
+from morphe.bom.adafruit import Adafruit
+from morphe.bom.importer import import_bom
+from morphe.bom.jlcsearch import JLCSearch
+from morphe.bom.policy import BOMPolicy, audit_bom
+from morphe.config import load_yaml, validate_document
+from morphe.datasheets.registry import Registry, SourcedLimit
+from morphe.engineering.power import PowerTree
+from morphe.gates import init_project, verify_project
+from morphe.kicad.verification import verify_design
+from morphe.models import CheckResult, CheckStatus, VerificationReport
+from morphe.models.engineering import Review
+from morphe.models.provenance import InputIdentity
+from morphe.project import MANIFEST
+from morphe.release import GateConfig, evaluate
+from morphe.release.attestations import Attestation, TrustedSigner
+from morphe.release.coordinator import ReleaseProject, finalize_release, identify, release
+from morphe.simulation.corners import AudioFilterSweep, PowerSweep
+from morphe.simulation.workflow import SimulationJob, run_job
+from morphe.verification.environment import diagnose
+from morphe.verifier.__main__ import check as bounded_check
+from morphe.verifier.catalog import CHECKS
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="morphe")
+    sub = parser.add_subparsers(dest="command", required=True)
+    checking = sub.add_parser(
+        "check", help="Run an implemented pure-data check in a bounded worker"
+    )
+    checking.add_argument("tool", choices=sorted(CHECKS))
+    checking.add_argument("document", type=Path)
+    limits = sub.add_parser("check-datasheet-limits")
+    limits.add_argument("document", type=Path)
+    limits.add_argument("--registry", type=Path, required=True)
+    limits.add_argument("--root", type=Path, required=True)
+    initialize = sub.add_parser("init", help="Start a project")
+    initialize.add_argument("project", type=Path)
+    initialize.add_argument("--name")
+    project_verify = sub.add_parser("verify", help="Run every gate of a project's morphe.toml")
+    project_verify.add_argument("project", type=Path, nargs="?", default=Path("."))
+    project_verify.add_argument("--output", type=Path, help="New directory, default build/verify")
+    environment = sub.add_parser("doctor", help="Look for the external tools")
+    environment.add_argument("--probe-mcp", action="store_true")
+    validate = sub.add_parser("validate")
+    validate.add_argument("document", type=Path)
+    validate.add_argument("--schema", type=Path, default=Path("schemas/design-spec.schema.json"))
+    verify = sub.add_parser("evaluate-gates", help="Apply a gate policy to a report")
+    verify.add_argument("--report", type=Path)
+    verify.add_argument("--gates", type=Path, default=Path("config/release-gates.yaml"))
+    verify.add_argument("--identity", type=Path)
+    verify.add_argument("--root", type=Path, default=Path.cwd())
+    verify.add_argument("--attestations", type=Path)
+    verify.add_argument("--trusted-signers", type=Path)
+    kicad = sub.add_parser("check-kicad")
+    kicad.add_argument("--schematic", type=Path)
+    kicad.add_argument("--board", type=Path)
+    kicad.add_argument("--output", type=Path, required=True)
+    kicad.add_argument("--parity", action="store_true")
+    corners = sub.add_parser("simulate-corners")
+    corners.add_argument("kind", choices=("audio-filter", "power-source"))
+    corners.add_argument("document", type=Path)
+    corners.add_argument("--output", type=Path, required=True)
+    simulate = sub.add_parser("simulate")
+    simulate.add_argument("job", type=Path)
+    simulate.add_argument("--output", type=Path, required=True)
+    bom = sub.add_parser("check-bom")
+    bom.add_argument("document", type=Path)
+    bom.add_argument("--policy", type=Path)
+    power = sub.add_parser("check-power")
+    power.add_argument("document", type=Path)
+    sourcing = sub.add_parser("source-part")
+    sourcing.add_argument("part_number")
+    sourcing.add_argument("--provider", choices=("jlcsearch", "adafruit"), default="jlcsearch")
+    sourcing.add_argument("--expected-mpn")
+    releasing = sub.add_parser("release")
+    releasing.add_argument("--project", type=Path)
+    releasing.add_argument("--root", type=Path, default=Path.cwd())
+    releasing.add_argument("--gates", type=Path, default=Path("config/release-gates.yaml"))
+    releasing.add_argument("--output", type=Path)
+    releasing.add_argument("--reviews", type=Path)
+    releasing.add_argument("--critical-net-reviews", type=Path)
+    releasing.add_argument("--attestations", type=Path)
+    releasing.add_argument("--trusted-signers", type=Path)
+    releasing.add_argument("--identity-only", action="store_true")
+    releasing.add_argument("--finalize", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "check":
+            report = VerificationReport.model_validate(
+                bounded_check(args.tool, load_yaml(args.document))["structuredContent"]
+            )
+        elif args.command == "check-datasheet-limits":
+            registry = Registry.load(args.root, args.registry)
+            observations = load_yaml(args.document)
+            if not isinstance(observations, list):
+                raise ValueError("Expected a list of limit/value/unit observations")
+            report = VerificationReport(
+                results=tuple(
+                    SourcedLimit.model_validate(item["limit"]).check(
+                        float(item["value"]), item["unit"], registry
+                    )
+                    for item in observations
+                )
+            )
+        elif args.command == "simulate-corners":
+            model = AudioFilterSweep if args.kind == "audio-filter" else PowerSweep
+            report = model.model_validate(load_yaml(args.document)).run(args.output)
+        elif args.command == "simulate":
+            report = run_job(
+                SimulationJob.model_validate(load_yaml(args.job)), args.job.parent, args.output
+            )
+        elif args.command == "check-bom":
+            items = import_bom(args.document)
+            report = (
+                audit_bom(items, BOMPolicy.model_validate(load_yaml(args.policy)))
+                if args.policy
+                else VerificationReport(results=check_bom(items))
+            )
+        elif args.command == "check-power":
+            report = PowerTree.model_validate(load_yaml(args.document)).audit()
+        elif args.command == "source-part":
+            provider = Adafruit() if args.provider == "adafruit" else JLCSearch()
+            _, check = provider.lookup(args.part_number, expected_mpn=args.expected_mpn)
+            report = VerificationReport(results=(check,))
+        elif args.command == "doctor":
+            report = diagnose(probe_mcp=args.probe_mcp)
+        elif args.command == "validate":
+            validate_document(args.document, args.schema)
+            report = VerificationReport(
+                results=(
+                    CheckResult(
+                        check_id="spec.schema",
+                        name="Schema validation",
+                        status=CheckStatus.PASS,
+                        message=(
+                            "Structure and declared semantics valid; "
+                            "engineering completeness not established"
+                        ),
+                    ),
+                )
+            )
+        elif args.command == "check-kicad":
+            report = verify_design(
+                schematic=args.schematic, board=args.board, output=args.output, parity=args.parity
+            )
+        elif args.command == "init":
+            init_project(args.project, args.name or args.project.resolve().name)
+            print(json.dumps({"status": "PASS", "message": f"Created {args.project / MANIFEST}"}))
+            return 0
+        elif args.command == "verify":
+            report = verify_project(args.project, args.output or args.project / "build" / "verify")
+        elif args.command == "evaluate-gates":
+            inputs = (
+                VerificationReport.model_validate_json(args.report.read_text())
+                if (args.report)
+                else VerificationReport(results=())
+            )
+            identity = (
+                InputIdentity.model_validate_json(args.identity.read_text())
+                if (args.identity)
+                else None
+            )
+            if identity:
+                identity.verify(args.root)
+            attestations = tuple(
+                Attestation.model_validate(x)
+                for x in (json.loads(args.attestations.read_text()) if args.attestations else [])
+            )
+            trusted = {
+                k: TrustedSigner.model_validate(v)
+                for k, v in (
+                    json.loads(args.trusted_signers.read_text()) if args.trusted_signers else {}
+                ).items()
+            }
+            report = evaluate(
+                GateConfig.model_validate(load_yaml(args.gates)),
+                inputs,
+                expected_digest=identity.digest if identity else None,
+                attestations=attestations,
+                trusted=trusted,
+            )
+        else:
+            if args.finalize and not args.output:
+                raise ValueError("Finalization requires an existing candidate output directory")
+            trusted = {
+                k: TrustedSigner.model_validate(v)
+                for k, v in (
+                    json.loads(args.trusted_signers.read_text()) if args.trusted_signers else {}
+                ).items()
+            }
+            attestations = tuple(
+                Attestation.model_validate(a)
+                for a in (json.loads(args.attestations.read_text()) if args.attestations else [])
+            )
+            if args.finalize:
+                report = finalize_release(args.root, args.output, attestations, trusted)
+            else:
+                if not args.project:
+                    raise ValueError("Release requires --project; no design is implicitly released")
+                project = ReleaseProject.model_validate(load_yaml(args.project))
+                identity = identify(args.root, project, args.project, args.gates)
+                if args.identity_only:
+                    print(identity.model_dump_json(indent=2))
+                    return 0
+                if not args.output:
+                    raise ValueError("Release preparation requires a fresh --output directory")
+                reviews = tuple(
+                    Review.model_validate(r)
+                    for r in (json.loads(args.reviews.read_text()) if args.reviews else [])
+                )
+                report = release(
+                    args.root,
+                    project,
+                    identity,
+                    GateConfig.model_validate(load_yaml(args.gates)),
+                    reviews,
+                    attestations,
+                    trusted,
+                    args.output,
+                    net_reviews=tuple(
+                        NetReview.model_validate(r)
+                        for r in (
+                            load_yaml(args.critical_net_reviews)
+                            if args.critical_net_reviews
+                            else []
+                        )
+                    ),
+                )
+        print(report.model_dump_json(indent=2))
+        return report.exit_code
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        ValueError,
+        ValidationError,
+        SchemaError,
+        YAMLError,
+    ) as exc:
+        print(json.dumps({"status": "ERROR", "message": str(exc)}))
+        return 1

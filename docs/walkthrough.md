@@ -2,24 +2,24 @@
 
 This walkthrough separates working tooling from the engineering work a Designer and
 independent Reviewer must supply. The populated software fixture is not a fabrication-ready product.
-The Codex-compatible harness supplies model invocation; Kanon provides policy, state,
+The Codex-compatible harness supplies model invocation; Morphe provides policy, state,
 verification and evidence APIs. Loading model configuration does not run GPT-6 Astra.
 
 1. Copy `templates/design-spec.yaml`, extract requirements and resolve unknown interfaces,
    voltage domains, power/clock/reset/boot/debug and mechanical/manufacturing constraints.
-   Run `astra-pcb validate path/to/spec.yaml`. Validation checks declared structure/semantics;
+   Run `morphe validate path/to/spec.yaml`. Validation checks declared structure/semantics;
    independent requirements approval establishes completeness for the intended product.
 2. Use `skills/electronics-architect/SKILL.md` to build the architecture, rail/load model,
    clock/reset tree, risks and decisions. Register source documents with `datasheets.Registry`
    and cite pages/sections. Record calculations and what would invalidate each decision.
    Advance `agents.Lifecycle` only with the required current signed gate evidence.
 3. Select manufacturer parts, packages and explicit compatible alternates. Import/check the
-   canonical BOM and inspect sourcing risk. `astra-pcb source-part C21190` demonstrates a
+   canonical BOM and inspect sourcing risk. `morphe source-part C21190` demonstrates a
    real mirror lookup, not approval of that part for a circuit. Unknown stock age and
    manufacturer/currency information remain explicit; do not silently substitute parts.
 4. The Designer constructs the schematic in KiCad or through a separately qualified MCP
    schematic path. The selected server's schematic tools are not yet qualified/exposed by
-   the narrow default Kanon profile. Use `astra-pcb check-kicad --schematic board.kicad_sch
+   the narrow default Morphe profile. Use `morphe check-kicad --schematic board.kicad_sch
    --output artifacts/erc-1` for independent ERC. Build a frozen review packet with native
    state, BOM, decisions, documents and relevant simulations. Reviewer seeks counterexamples
    and returns structured findings; passing ERC never auto-approves the schematic.

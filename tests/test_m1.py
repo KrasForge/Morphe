@@ -7,19 +7,19 @@ from pathlib import Path
 
 import pytest
 
-from astra_pcb.kicad import KiCadCLI
-from astra_pcb.kicad.mcp import (
+from morphe.kicad import KiCadCLI
+from morphe.kicad.mcp import (
     DesignerTools,
     MCPProfile,
     ReviewerTools,
     StdioTransport,
     ToolMapping,
 )
-from astra_pcb.kicad.reports import interpret
-from astra_pcb.kicad.snapshot import capture, parse_sexpr
-from astra_pcb.kicad.workflow import mutate_verify
-from astra_pcb.models.provenance import file_digest
-from astra_pcb.verification.process import ProcessResult
+from morphe.kicad.reports import interpret
+from morphe.kicad.snapshot import capture, parse_sexpr
+from morphe.kicad.workflow import mutate_verify
+from morphe.models.provenance import file_digest
+from morphe.verification.process import ProcessResult
 
 FIXTURES = Path("tests/fixtures/kicad")
 
@@ -188,7 +188,7 @@ def test_report_tampering_is_rejected(tmp_path):
 
 
 def test_snapshot_tampering_is_rejected(tmp_path):
-    from astra_pcb.kicad.snapshot import Snapshot
+    from morphe.kicad.snapshot import Snapshot
 
     path = tmp_path / "board.kicad_pcb"
     path.write_text("(kicad_pcb)")
@@ -199,8 +199,8 @@ def test_snapshot_tampering_is_rejected(tmp_path):
 
 
 def test_inventory_pinning_limits_exposed_operations():
-    from astra_pcb.kicad.mcp import DesignerTools, MCPProfile
-    from astra_pcb.models.provenance import canonical_digest
+    from morphe.kicad.mcp import DesignerTools, MCPProfile
+    from morphe.models.provenance import canonical_digest
 
     listing = {"tools": [{"name": "read"}, {"name": "write"}]}
 
