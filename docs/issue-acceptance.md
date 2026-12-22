@@ -1,7 +1,7 @@
 # Issue acceptance audit
 
 Acceptance is based on source, tests and qualification, not the presence of milestone scaffolding.
-Current audit: 65 implemented leaf issues; 11 partial.
+Current audit: 66 implemented leaf issues; 10 partial.
 
 Issue comments retain the exact acceptance evidence and remaining work. OS, electrical and manufacturing guarantees are limited to each documented check scope.
 
@@ -28,6 +28,7 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#17](https://github.com/KrasForge/Morphe/issues/17) | Canonical manufacturer alias policy retains MPN case, detects supplier identity conflicts and inconsistent normalized metadata, and rejects duplicate references including exclusions. [src/morphe/bom/policy.py](../src/morphe/bom/policy.py) [tests/test_remaining_bom.py](../tests/test_remaining_bom.py) |
 | [#18](https://github.com/KrasForge/Morphe/issues/18) | Working optional normalized supplier and public JLCSearch adapters expose available sourcing fields and explicit offline/unknown results; live mirror lookup qualified. [src/morphe/bom/jlcsearch.py](../src/morphe/bom/jlcsearch.py) [tests/test_engineering.py](../tests/test_engineering.py) |
 | [#19](https://github.com/KrasForge/Morphe/issues/19) | Explicit lifecycle, stock age/quantity and source-diversity risks retain provenance without inventing missing supplier facts. [src/morphe/bom/sourcing.py](../src/morphe/bom/sourcing.py) [tests/test_engineering.py](../tests/test_engineering.py) |
+| [#20](https://github.com/KrasForge/Morphe/issues/20) | Eight criteria including timing; delivered and required times of both parts are compared with the design's budget, a violation outweighs a written assessment, and missing ranges or sources stay unresolved. [src/morphe/bom/alternates.py](../src/morphe/bom/alternates.py) [tests/test_alternates.py](../tests/test_alternates.py) |
 | [#21](https://github.com/KrasForge/Morphe/issues/21) | Device/package-specific bank rules reject incompatible standards, duplicate pins and voltage conflicts; unknown standards remain unresolved. [src/morphe/engineering/fpga.py](../src/morphe/engineering/fpga.py) [tests/test_engineering.py](../tests/test_engineering.py) |
 | [#22](https://github.com/KrasForge/Morphe/issues/22) | Rail/load/source and sequencing graph validates references/cycles and propagates declared expected/peak current budgets. [src/morphe/engineering/power.py](../src/morphe/engineering/power.py) [tests/test_engineering.py](../tests/test_engineering.py) |
 | [#23](https://github.com/KrasForge/Morphe/issues/23) | Declared voltage/load/dissipation and cited thermal calculations report missing package parameters instead of inventing them. [src/morphe/engineering/power.py](../src/morphe/engineering/power.py) [tests/test_engineering.py](../tests/test_engineering.py) |
@@ -79,7 +80,6 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 
 | Issue | Evidence / remaining work |
 |---|---|
-| [#20](https://github.com/KrasForge/Morphe/issues/20) | Compatibility evidence exists for seven criteria; explicit timing compatibility/differences and timing-specific qualification checks are absent. |
 | [#35](https://github.com/KrasForge/Morphe/issues/35) | One native-text datasheet table probe and recommendations exist; annotated multi-document/scanned/revision corpus and extraction-accuracy evaluation are absent. |
 | [#42](https://github.com/KrasForge/Morphe/issues/42) | Plans bind starting identity and record affected objects/checks/rollback; comparison of actual mutations against planned scope is absent. |
 | [#45](https://github.com/KrasForge/Morphe/issues/45) | Grid counterexamples and a literature discussion exist; evaluation of reference transitions and frequency-dependent geometric methods against real board/plane data remains. |

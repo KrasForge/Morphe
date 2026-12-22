@@ -8,6 +8,7 @@
             "pinout",
             "electrical",
             "footprint",
+            "timing",
             "thermal",
             "firmware",
             "assembly",
@@ -125,6 +126,123 @@
       ],
       "title": "DatasheetEvidence",
       "type": "object"
+    },
+    "TimeRange": {
+      "additionalProperties": false,
+      "description": "Seconds. A missing end is not specified, which is not the same as unlimited.",
+      "properties": {
+        "minimum_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum S"
+        },
+        "maximum_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum S"
+        }
+      },
+      "title": "TimeRange",
+      "type": "object"
+    },
+    "TimingParameter": {
+      "additionalProperties": false,
+      "description": "One time of both parts, next to what the design does with it.\n\n`delivers`: the part produces the time (propagation delay, start-up time) and the design\naccepts the range in `design`. `requires`: the part needs the time (setup, reset pulse) and\nthe design provides the range in `design`.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "delivers",
+            "requires"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "original": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "design": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conditions": {
+          "minLength": 1,
+          "title": "Conditions",
+          "type": "string"
+        },
+        "original_evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        },
+        "candidate_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasheetEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "design_evidence": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Design Evidence"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "original",
+        "conditions",
+        "original_evidence"
+      ],
+      "title": "TimingParameter",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -155,6 +273,27 @@
       },
       "title": "Assessments",
       "type": "array"
+    },
+    "timing": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TimingParameter"
+      },
+      "title": "Timing",
+      "type": "array"
+    },
+    "no_timing_reason": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "No Timing Reason"
     },
     "design_context": {
       "minLength": 1,

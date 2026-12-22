@@ -153,6 +153,22 @@
           },
           "title": "Pin Banks",
           "type": "object"
+        },
+        "supply_pins": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Supply Pins",
+          "type": "object"
+        },
+        "other_pins": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Other Pins",
+          "type": "object"
         }
       },
       "required": [
