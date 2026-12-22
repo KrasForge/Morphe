@@ -1,5 +1,65 @@
 {
   "$defs": {
+    "Anchor": {
+      "additionalProperties": false,
+      "description": "Where the assembly is mounted: a point on a flat face of a part, in the board's frame.",
+      "properties": {
+        "at": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "At",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "normal": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Normal",
+          "type": "array"
+        },
+        "part": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Part",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "part",
+        "at",
+        "normal"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
     "Board": {
       "additionalProperties": false,
       "description": "The KiCad design. Both files lie in one directory, as KiCad has it.",
@@ -680,6 +740,14 @@
   },
   "additionalProperties": false,
   "properties": {
+    "anchor": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Anchor"
+      },
+      "title": "Anchor",
+      "type": "array"
+    },
     "board": {
       "anyOf": [
         {

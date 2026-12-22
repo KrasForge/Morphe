@@ -169,7 +169,7 @@ def verify_and_pack_fabrication(store: Store, project: str, candidate: str) -> d
             pack(output / "fab", Path(temporary) / "fab.zip")
             files = [
                 store.keep(Path(temporary) / "fab.zip", "fab.zip"),
-                store.keep(output / "fab/manifest.json", "manifest.json"),
+                store.keep(output / "receipt.json", "receipt.json"),
             ]
     return answer(
         store, report.results, files, candidate=candidate, packed=bool(files), approved=False

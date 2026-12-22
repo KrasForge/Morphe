@@ -44,3 +44,15 @@ name = "cable"
 low_mm = [-20, -23.8, 1.6]
 high_mm = [-2, -11.2, 8.6]
 allows = ["J1"]
+
+[[anchor]]
+name = "foot-left"
+part = "base"
+at = [3.5, -17.5, -6.0]
+normal = [0, 0, -1]
+
+[[anchor]]
+name = "foot-right"
+part = "base"
+at = [46.5, -17.5, -6.0]
+normal = [0, 0, -1]

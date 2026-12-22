@@ -9,6 +9,7 @@
 | Drawings | Deterministic SVG views and sections with hidden lines and collisions in red | Dimensions, tolerances and drawing standards |
 | Stress | Linear static and thermal stress with Gmsh and CalculiX against a cited yield strength; checked against hand calculation of a beam | Contact, buckling, fatigue, creep, heat flow, anisotropic prints |
 | Fabrication export | `export-fab` for KiCad board and CAD parts, blocked by any gate; reference node with sabotage suite | Approval for manufacturing, which stays with the signed release |
+| Handoff | Colliders in metres with mounting anchors; Ed25519-signed receipt over sources, checks and files; release card as a Praxis proposal | Import into Chora, which does not exist yet; a card decided on in a running Modulo |
 | Release gates | Mandatory YAML gates, signed independent approvals/human waivers | Deployment trust/key provisioning |
 | Design inputs | Design schemas, semantic ranges/references/cycles, migration | Complete physical constraints and vendor device-family datasets |
 | KiCad | Real ERC/DRC, export receipts, snapshots and mutation workflow; narrow external MCP SWIG qualification | Interactive IPC and live autonomous design qualification |

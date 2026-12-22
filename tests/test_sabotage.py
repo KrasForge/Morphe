@@ -54,6 +54,7 @@ def test_the_reference_node_exports(node, capsys):
         "cad.geometry.screw": "PASS",
         "assembly.interference": "PASS",
         "assembly.drawings": "PASS",
+        "assembly.colliders": "PASS",
         "fab.export": "PASS",
     }
     manifest = json.loads((output / "fab/manifest.json").read_text())
@@ -85,6 +86,7 @@ def test_sabotage_blocks_the_export(node, capsys, mutation):
         "board",
         "bom.json",
         "cad",
+        "colliders.glb",
         "drawings",
         "verification.json",
     }

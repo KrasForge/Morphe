@@ -99,6 +99,22 @@ def main():
     Path(job["result"]).write_text(json.dumps(result, sort_keys=True, allow_nan=False))
     if job["drawings"]:
         draw(job, solids, collisions)
+        export_colliders(job, solids, result)
+        Path(job["result"]).write_text(json.dumps(result, sort_keys=True, allow_nan=False))
+
+
+def export_colliders(job, solids, result):
+    from colliders import check_anchor, glb
+
+    bodies, whole = {}, Bnd_Box()
+    for name, group, shape, box in solids:
+        if group in ("part", "hardware"):
+            bodies.setdefault(name, []).append(shape)
+            whole.Add(box)
+    wrong = [check_anchor(a, bodies[a["part"]]) for a in job["anchors"]]
+    result["anchors"] = [text for text in wrong if text]
+    data = glb(job["title"], bodies, job["anchors"], corners(whole))
+    Path(job["colliders"]).write_bytes(data)
 
 
 def draw(job, solids, collisions):

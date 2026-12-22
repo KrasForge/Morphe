@@ -19,6 +19,7 @@ from morphe.mechanical.interference import check_interference
 from morphe.models import CheckResult, CheckStatus, VerificationReport
 from morphe.models.provenance import canonical_digest, file_digest
 from morphe.project import MANIFEST, Fpga, Project
+from morphe.receipt import make_receipt
 
 IGNORED = {".git", ".venv", "__pycache__", "build"}
 SCRATCH = {".kicad_prl", ".lck"}  # KiCad's window state, not part of the design.
@@ -188,6 +189,7 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
     shutil.copy(output / "bom.json", unfinished)
     if project.parts:
         shutil.copytree(output / "drawings", unfinished / "drawings")
+        shutil.copy(output / "colliders.glb", unfinished)
         (unfinished / "cad").mkdir()
         for part in project.parts:
             shutil.copy(output / "cad" / f"{part.name}.step", unfinished / "cad")
@@ -219,6 +221,7 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
         }
         (unfinished / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         unfinished.rename(output / "fab")
+        make_receipt(project, report, output, left_out).write(output)
     return report
 
 
