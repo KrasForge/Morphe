@@ -2,9 +2,9 @@
 requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 [project]
-name = "astra-pcb"
+name = "morphe"
 version = "0.1.0"
-description = "Evidence-driven agentic PCB engineering foundation"
+description = "Verification and fabrication gates for parametric CAD and KiCad designs"
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
@@ -14,14 +14,18 @@ dependencies = [
     "cryptography>=50,<51",
 ]
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
-geometry = ["cadquery-ocp==8.0.1.0.0"]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+geometry = ["build123d==0.15.0"]
 visual = ["gerbonara==1.6.3"]
 science = ["numpy>=2,<3", "scipy>=1.14,<2"]
 [project.scripts]
-astra-pcb = "astra_pcb.cli:main"
+morphe = "morphe.cli:main"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["integration: requires external engineering tools"]
 [tool.ruff]
 target-version = "py312"

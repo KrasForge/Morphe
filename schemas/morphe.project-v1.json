@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "Part": {
+      "additionalProperties": false,
+      "properties": {
+        "entrypoint": {
+          "pattern": "^[^:]+\\.py:[A-Za-z_][A-Za-z0-9_]*$",
+          "title": "Entrypoint",
+          "type": "string"
+        },
+        "envelope_mm": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Envelope Mm"
+        },
+        "name": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "process": {
+          "$ref": "#/$defs/Process"
+        },
+        "solids": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Solids",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "entrypoint",
+        "process"
+      ],
+      "title": "Part",
+      "type": "object"
+    },
+    "Process": {
+      "additionalProperties": false,
+      "description": "How a part is made. The limits are the shop's, so the project has to state them.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "FDM",
+            "SLA",
+            "CNC",
+            "sheet_metal"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "min_wall_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Min Wall Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "min_wall_mm"
+      ],
+      "title": "Process",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "title": "Name",
+      "type": "string"
+    },
+    "part": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Part"
+      },
+      "title": "Part",
+      "type": "array"
+    },
+    "revision": {
+      "minLength": 1,
+      "title": "Revision",
+      "type": "string"
+    },
+    "schema": {
+      "const": "morphe.project-v1",
+      "title": "Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "name",
+    "revision"
+  ],
+  "title": "Project",
+  "type": "object"
+}

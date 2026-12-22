@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-from astra_pcb.models import VerificationReport
-from astra_pcb.release import GateConfig, ReleaseGate, evaluate
+from morphe.models import VerificationReport
+from morphe.release import GateConfig, ReleaseGate, evaluate
 
 
 def test_golden_all_statuses():

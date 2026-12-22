@@ -11,19 +11,19 @@ import pytest
 import yaml
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from astra_pcb.bom import BOMItem, check_board_bom
-from astra_pcb.config import load_yaml
-from astra_pcb.kicad import KiCadCLI
-from astra_pcb.manufacturing import Feature, ManufacturingProfile, check_dfm
-from astra_pcb.mechanical import check_step
-from astra_pcb.models import CheckResult, VerificationReport
-from astra_pcb.models.engineering import Review
-from astra_pcb.models.provenance import canonical_digest, file_digest
-from astra_pcb.release import GateConfig
-from astra_pcb.release.artifacts import Manifest, check_export
-from astra_pcb.release.attestations import Attestation, TrustedSigner
-from astra_pcb.release.coordinator import ReleaseProject, finalize_release, identify, release
-from astra_pcb.verification.process import ProcessResult
+from morphe.bom import BOMItem, check_board_bom
+from morphe.config import load_yaml
+from morphe.kicad import KiCadCLI
+from morphe.manufacturing import Feature, ManufacturingProfile, check_dfm
+from morphe.mechanical import check_step
+from morphe.models import CheckResult, VerificationReport
+from morphe.models.engineering import Review
+from morphe.models.provenance import canonical_digest, file_digest
+from morphe.release import GateConfig
+from morphe.release.artifacts import Manifest, check_export
+from morphe.release.attestations import Attestation, TrustedSigner
+from morphe.release.coordinator import ReleaseProject, finalize_release, identify, release
+from morphe.verification.process import ProcessResult
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -171,7 +171,7 @@ def package(tmp_path, monkeypatch):
         sign(private, g.check_id, identity.digest) for g in gates.gates if g.mode == "MANUAL"
     )
     monkeypatch.setattr(
-        "astra_pcb.release.coordinator.interpret",
+        "morphe.release.coordinator.interpret",
         lambda kind, *args: VerificationReport(
             results=(
                 CheckResult(
@@ -237,7 +237,7 @@ def test_changed_artifact_rejects_signed_approval(package):
 
 def test_failed_gate_stops_exports(package, monkeypatch):
     monkeypatch.setattr(
-        "astra_pcb.release.coordinator.interpret",
+        "morphe.release.coordinator.interpret",
         lambda kind, *args: VerificationReport(
             results=(
                 CheckResult(
@@ -311,7 +311,7 @@ def test_actual_gerber_layer_render(tmp_path):
     pytest.importorskip("gerbonara", reason="Optional visual extra unavailable")
     if not shutil.which("kicad-cli"):
         pytest.skip("KiCad CLI unavailable")
-    from astra_pcb.manufacturing.visual import render_layers
+    from morphe.manufacturing.visual import render_layers
 
     board = ROOT / "tests/fixtures/kicad/outline.kicad_pcb"
     KiCadCLI().export("gerbers", board, tmp_path / "gerbers", layers=("F.Cu", "B.Cu", "Edge.Cuts"))
@@ -325,7 +325,7 @@ def test_actual_gerber_layer_render(tmp_path):
 
 
 def test_minimal_spec_to_blocked_release_cli(tmp_path, capsys):
-    from astra_pcb.cli import main
+    from morphe.cli import main
 
     assert main(["validate", str(ROOT / "examples/minimal-board/design-spec.yaml")]) == 0
     validation = json.loads(capsys.readouterr().out)
@@ -369,7 +369,7 @@ def test_release_rejects_missing_native_net_classification(package):
 
 
 def test_critical_net_review_signature_binds_payload(package, tmp_path):
-    from astra_pcb.agents.critical_nets import NetReview
+    from morphe.agents.critical_nets import NetReview
 
     root, project, identity, gates, reviews, approvals, trusted, private = package
     net_review = NetReview(

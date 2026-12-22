@@ -1,4 +1,4 @@
-"""Run with FreeCADCmd, writing only to a new KANON_FREECAD_SMOKE_ROOT directory."""
+"""Run with FreeCADCmd, writing only to a new MORPHE_FREECAD_SMOKE_ROOT directory."""
 
 import json
 import os
@@ -9,9 +9,9 @@ def main():
     import FreeCAD
     import Part
 
-    root = Path(os.environ["KANON_FREECAD_SMOKE_ROOT"])
+    root = Path(os.environ["MORPHE_FREECAD_SMOKE_ROOT"])
     root.mkdir(parents=True, exist_ok=False)
-    document = FreeCAD.newDocument("KanonQualification")
+    document = FreeCAD.newDocument("MorpheQualification")
     feature = document.addObject("PartDesign::Feature", "BoardEnvelope")
     feature.Shape = Part.makeBox(10, 10, 1.6)
     document.recompute()

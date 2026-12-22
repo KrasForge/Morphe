@@ -58,7 +58,7 @@ report statuses, ignored/excluded checks, unknown tools and forbidden reviewer m
 A real local stdio fixture exercises protocol transport without depending on a particular
 third-party KiCad MCP installation. No live editing server is configured on this checkout.
 
-Use `astra-pcb check-kicad --schematic design.kicad_sch --board design.kicad_pcb
+Use `morphe check-kicad --schematic design.kicad_sch --board design.kicad_pcb
 --output artifacts/new-invocation` for fresh checks and structured execution receipts.
 Add `--parity` for schematic/PCB parity. Output directories must not already exist. The
 aggregate report intentionally lacks a complete project identity until all referenced

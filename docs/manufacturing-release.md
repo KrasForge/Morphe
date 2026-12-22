@@ -14,7 +14,7 @@ environment or outside-project model references block release. Include datasheet
 simulation results, decisions and mechanical evidence in `additional_inputs` when they
 underlie the review. Keep generated artifacts outside these input directories.
 
-`astra-pcb release --project project/release.yaml --identity-only` prints the exact Git
+`morphe release --project project/release.yaml --identity-only` prints the exact Git
 revision and SHA-256 input map for independent review/approval. Dirty inputs are bound
 by their actual bytes, not assumed equal to HEAD. A change to any bound input invalidates
 its approvals. Trust policy, verifier code and signing keys belong to the trusted harness;
@@ -40,7 +40,7 @@ mechanical suitability still require cited independent review.
 ## Prepare, inspect, finalize
 
 ```sh
-astra-pcb release --project project/release.yaml --root . \
+morphe release --project project/release.yaml --root . \
   --gates config/release-gates.yaml --reviews reviews.json \
   --attestations input-approvals.json --trusted-signers trusted-public-keys.json \
   --output artifacts/release-candidate
@@ -67,7 +67,7 @@ approval identity is `canonical_digest(candidate.model_dump(mode="json"))` using
 `review.final-artifacts` against that identity, then:
 
 ```sh
-astra-pcb release --finalize --root . --output artifacts/release-candidate \
+morphe release --finalize --root . --output artifacts/release-candidate \
   --attestations artifact-approvals.json --trusted-signers trusted-public-keys.json
 ```
 

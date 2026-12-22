@@ -7,7 +7,7 @@ input models against the frozen native design and manufacturer documents.
 
 ## BOM and supplier records
 
-`astra-pcb check-bom bom.csv` imports canonical JSON or explicitly mapped CSV columns.
+`morphe check-bom bom.csv` imports canonical JSON or explicitly mapped CSV columns.
 Grouped reference lists expand to individual rows; conflicting quantities, column
 ambiguity, missing MPNs, duplicate references and contradictory value/package metadata
 fail validation. Whitespace is normalized; part numbers are not rewritten or substituted.
@@ -47,8 +47,8 @@ establish switching-loop inductance, ESD effectiveness or real return-path quali
 ## Simulation
 
 ```sh
-astra-pcb simulate examples/simulation/rc-filter.yaml --output artifacts/filter.log
-astra-pcb simulate examples/simulation/power-transient.yaml --output artifacts/power.log
+morphe simulate examples/simulation/rc-filter.yaml --output artifacts/filter.log
+morphe simulate examples/simulation/power-transient.yaml --output artifacts/power.log
 ```
 
 Output paths must be fresh. ngspice runs in a disposable directory with startup files
@@ -69,7 +69,7 @@ Run `pytest -m integration` on a host with KiCad and ngspice. CI's Fedora integr
 job supplies both. Offline unit tests exercise contract failures; live supplier lookup
 is opt-in through the CLI and never required by CI.
 
-BOM policies are available through `astra-pcb check-bom bom.json --policy policy.yaml`.
+BOM policies are available through `morphe check-bom bom.json --policy policy.yaml`.
 They define manufacturer aliases (no chains/cycles), evidence-backed ordering suffix sets,
 and explicit unfitted/mechanical reference exclusions with reasons. MPN case is retained.
 Conflicting identities for one supplier part number fail, as do duplicate references even

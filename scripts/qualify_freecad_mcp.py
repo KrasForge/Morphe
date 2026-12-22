@@ -12,8 +12,8 @@ import subprocess
 import time
 from pathlib import Path
 
-from astra_pcb.kicad.mcp import StdioTransport
-from astra_pcb.models.provenance import canonical_digest, file_digest
+from morphe.kicad.mcp import StdioTransport
+from morphe.models.provenance import canonical_digest, file_digest
 
 PIN = "5dbfe2c80b53c3102bff0723951676e16edf2d84"
 

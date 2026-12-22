@@ -3,15 +3,15 @@ from pathlib import Path
 
 import pytest
 
-from astra_pcb.config import load_yaml
-from astra_pcb.manufacturing import ManufacturingProfile
-from astra_pcb.manufacturing.assembly import AssemblyPart, AssemblyPlan
-from astra_pcb.mechanical import check_step
-from astra_pcb.mechanical.mcp import FreeCADTools
-from astra_pcb.mechanical.models import model_inventory
-from astra_pcb.models.provenance import file_digest
-from astra_pcb.release.artifacts import check_export
-from astra_pcb.verification.process import ProcessResult
+from morphe.config import load_yaml
+from morphe.manufacturing import ManufacturingProfile
+from morphe.manufacturing.assembly import AssemblyPart, AssemblyPlan
+from morphe.mechanical import check_step
+from morphe.mechanical.mcp import FreeCADTools
+from morphe.mechanical.models import model_inventory
+from morphe.models.provenance import file_digest
+from morphe.release.artifacts import check_export
+from morphe.verification.process import ProcessResult
 
 
 def receipt(*paths, command=("fixture",)):

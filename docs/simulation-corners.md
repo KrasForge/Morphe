@@ -15,13 +15,13 @@ or automatic model approval. Unsafe control commands remain denied after flatten
 Some vendor dialects may require an explicit reviewed conversion; unsupported syntax is
 an error, not a reason to skip source validation or silently substitute a primitive.
 
-`astra-pcb simulate-corners audio-filter plan.yaml --output new-directory` runs every
+`morphe simulate-corners audio-filter plan.yaml --output new-directory` runs every
 specified R/C/source/load combination. Each circuit includes source/load impedances and
 measures passband gain and cutoff relative to that corner's loaded DC gain. The plan
 supplies gain and cutoff acceptance bounds and cited assumptions. Supported plans use the
 AudioFilterSweep model; the integration test exercises 16 actual ngspice corners.
 
-`astra-pcb simulate-corners power-source plan.yaml --output new-directory` runs declared
+`morphe simulate-corners power-source plan.yaml --output new-directory` runs declared
 voltage/source-resistance/capacitance combinations with an approved local library section.
 It measures 90% startup time, loaded rail level and recovery. This workflow qualifies a
 linear source-impedance model, not every regulator topology; its settling-time envelope is

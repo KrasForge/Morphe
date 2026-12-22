@@ -1,15 +1,15 @@
 # Complete initialization backlog
 
-Published to KrasForge/Kanon: 76 leaf issues and six milestone trackers. All remain open and unassigned. Native sub-issue/dependency relationships were read back and verified. Initial implementations do not satisfy every issue acceptance criterion.
+Published to KrasForge/Morphe: 76 leaf issues and six milestone trackers. All remain open and unassigned. Native sub-issue/dependency relationships were read back and verified. Initial implementations do not satisfy every issue acceptance criterion.
 
-- **M0 – Foundation** — tracker [#77](https://github.com/KrasForge/Kanon/issues/77); #1, #2, #3, #4, #5, #6, #69, #74, #75
-- **M1 – KiCad Closed Loop** — tracker [#78](https://github.com/KrasForge/Kanon/issues/78); #7, #8, #9, #10, #11, #12, #13, #14, #70
-- **M2 – Engineering Verification** — tracker [#79](https://github.com/KrasForge/Kanon/issues/79); #15, #16, #17, #18, #19, #21, #22, #23, #24, #25, #26, #28, #29, #30, #31, #32, #33, #34, #71, #72
-- **M3 – Agentic PCB Designer** — tracker [#80](https://github.com/KrasForge/Kanon/issues/80); #36, #37, #38, #39, #40, #41, #43, #44
-- **M4 – Manufacturing Release** — tracker [#81](https://github.com/KrasForge/Kanon/issues/81); #47, #48, #49, #51, #52, #53, #54, #55, #56, #73, #76
-- **M5 – Advanced Engineering** — tracker [#82](https://github.com/KrasForge/Kanon/issues/82); #20, #27, #35, #42, #45, #46, #50, #57, #58, #59, #60, #61, #62, #63, #64, #65, #66, #67, #68
+- **M0 – Foundation** — tracker [#77](https://github.com/KrasForge/Morphe/issues/77); #1, #2, #3, #4, #5, #6, #69, #74, #75
+- **M1 – KiCad Closed Loop** — tracker [#78](https://github.com/KrasForge/Morphe/issues/78); #7, #8, #9, #10, #11, #12, #13, #14, #70
+- **M2 – Engineering Verification** — tracker [#79](https://github.com/KrasForge/Morphe/issues/79); #15, #16, #17, #18, #19, #21, #22, #23, #24, #25, #26, #28, #29, #30, #31, #32, #33, #34, #71, #72
+- **M3 – Agentic PCB Designer** — tracker [#80](https://github.com/KrasForge/Morphe/issues/80); #36, #37, #38, #39, #40, #41, #43, #44
+- **M4 – Manufacturing Release** — tracker [#81](https://github.com/KrasForge/Morphe/issues/81); #47, #48, #49, #51, #52, #53, #54, #55, #56, #73, #76
+- **M5 – Advanced Engineering** — tracker [#82](https://github.com/KrasForge/Morphe/issues/82); #20, #27, #35, #42, #45, #46, #50, #57, #58, #59, #60, #61, #62, #63, #64, #65, #66, #67, #68
 
-## [#1: P0 — Define canonical PCB design specification schema](https://github.com/KrasForge/Kanon/issues/1)
+## [#1: P0 — Define canonical PCB design specification schema](https://github.com/KrasForge/Morphe/issues/1)
 
 Milestone: M0 – Foundation
 
@@ -44,7 +44,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#2: P0 — Implement verification result and report model](https://github.com/KrasForge/Kanon/issues/2)
+## [#2: P0 — Implement verification result and report model](https://github.com/KrasForge/Morphe/issues/2)
 
 Milestone: M0 – Foundation
 
@@ -79,7 +79,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#3: P0 — Implement configurable release-gate engine](https://github.com/KrasForge/Kanon/issues/3)
+## [#3: P0 — Implement configurable release-gate engine](https://github.com/KrasForge/Morphe/issues/3)
 
 Milestone: M0 – Foundation
 
@@ -114,7 +114,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#4: P0 — Implement environment diagnostics](https://github.com/KrasForge/Kanon/issues/4)
+## [#4: P0 — Implement environment diagnostics](https://github.com/KrasForge/Morphe/issues/4)
 
 Milestone: M0 – Foundation
 
@@ -149,7 +149,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#5: P1 — Define engineering decision record model](https://github.com/KrasForge/Kanon/issues/5)
+## [#5: P1 — Define engineering decision record model](https://github.com/KrasForge/Morphe/issues/5)
 
 Milestone: M0 – Foundation
 
@@ -184,7 +184,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#6: P1 — Define structured engineering review/finding schema](https://github.com/KrasForge/Kanon/issues/6)
+## [#6: P1 — Define structured engineering review/finding schema](https://github.com/KrasForge/Morphe/issues/6)
 
 Milestone: M0 – Foundation
 
@@ -219,7 +219,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#7: P0 — Implement robust `kicad-cli` adapter](https://github.com/KrasForge/Kanon/issues/7)
+## [#7: P0 — Implement robust `kicad-cli` adapter](https://github.com/KrasForge/Morphe/issues/7)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -255,7 +255,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#8: P0 — Implement schematic ERC verification](https://github.com/KrasForge/Kanon/issues/8)
+## [#8: P0 — Implement schematic ERC verification](https://github.com/KrasForge/Morphe/issues/8)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -291,7 +291,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#9: P0 — Implement PCB DRC verification](https://github.com/KrasForge/Kanon/issues/9)
+## [#9: P0 — Implement PCB DRC verification](https://github.com/KrasForge/Morphe/issues/9)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -327,7 +327,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#10: P0 — Implement deterministic manufacturing exports](https://github.com/KrasForge/Kanon/issues/10)
+## [#10: P0 — Implement deterministic manufacturing exports](https://github.com/KrasForge/Morphe/issues/10)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -362,7 +362,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#11: P0 — Define KiCad MCP abstraction boundary](https://github.com/KrasForge/Kanon/issues/11)
+## [#11: P0 — Define KiCad MCP abstraction boundary](https://github.com/KrasForge/Morphe/issues/11)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -397,7 +397,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#12: P0 — Enforce read-only reviewer tool policy](https://github.com/KrasForge/Kanon/issues/12)
+## [#12: P0 — Enforce read-only reviewer tool policy](https://github.com/KrasForge/Morphe/issues/12)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -432,7 +432,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#13: P1 — Implement board/schematic state snapshot abstraction](https://github.com/KrasForge/Kanon/issues/13)
+## [#13: P1 — Implement board/schematic state snapshot abstraction](https://github.com/KrasForge/Morphe/issues/13)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -468,7 +468,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#14: P1 — Add design mutation → verify workflow](https://github.com/KrasForge/Kanon/issues/14)
+## [#14: P1 — Add design mutation → verify workflow](https://github.com/KrasForge/Morphe/issues/14)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -505,7 +505,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#15: P0 — Implement canonical BOM model and importer](https://github.com/KrasForge/Kanon/issues/15)
+## [#15: P0 — Implement canonical BOM model and importer](https://github.com/KrasForge/Morphe/issues/15)
 
 Milestone: M2 – Engineering Verification
 
@@ -540,7 +540,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#16: P0 — Validate manufacturer part-number completeness](https://github.com/KrasForge/Kanon/issues/16)
+## [#16: P0 — Validate manufacturer part-number completeness](https://github.com/KrasForge/Morphe/issues/16)
 
 Milestone: M2 – Engineering Verification
 
@@ -576,7 +576,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#17: P1 — Implement BOM normalization and inconsistency checks](https://github.com/KrasForge/Kanon/issues/17)
+## [#17: P1 — Implement BOM normalization and inconsistency checks](https://github.com/KrasForge/Morphe/issues/17)
 
 Milestone: M2 – Engineering Verification
 
@@ -611,7 +611,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#18: P1 — Add JLCPCB/LCSC sourcing adapter](https://github.com/KrasForge/Kanon/issues/18)
+## [#18: P1 — Add JLCPCB/LCSC sourcing adapter](https://github.com/KrasForge/Morphe/issues/18)
 
 Milestone: M2 – Engineering Verification
 
@@ -647,7 +647,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#19: P1 — Add part lifecycle and sourcing-risk model](https://github.com/KrasForge/Kanon/issues/19)
+## [#19: P1 — Add part lifecycle and sourcing-risk model](https://github.com/KrasForge/Morphe/issues/19)
 
 Milestone: M2 – Engineering Verification
 
@@ -683,7 +683,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#20: P2 — Implement alternate-part compatibility representation](https://github.com/KrasForge/Kanon/issues/20)
+## [#20: P2 — Implement alternate-part compatibility representation](https://github.com/KrasForge/Morphe/issues/20)
 
 Milestone: M5 – Advanced Engineering
 
@@ -719,7 +719,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#21: P0 — Implement FPGA bank-voltage validator](https://github.com/KrasForge/Kanon/issues/21)
+## [#21: P0 — Implement FPGA bank-voltage validator](https://github.com/KrasForge/Morphe/issues/21)
 
 Milestone: M2 – Engineering Verification
 
@@ -755,7 +755,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#22: P0 — Implement power-tree model](https://github.com/KrasForge/Kanon/issues/22)
+## [#22: P0 — Implement power-tree model](https://github.com/KrasForge/Morphe/issues/22)
 
 Milestone: M2 – Engineering Verification
 
@@ -790,7 +790,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#23: P1 — Implement regulator power/thermal calculation checks](https://github.com/KrasForge/Kanon/issues/23)
+## [#23: P1 — Implement regulator power/thermal calculation checks](https://github.com/KrasForge/Morphe/issues/23)
 
 Milestone: M2 – Engineering Verification
 
@@ -826,7 +826,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#24: P1 — Implement decoupling audit framework](https://github.com/KrasForge/Kanon/issues/24)
+## [#24: P1 — Implement decoupling audit framework](https://github.com/KrasForge/Morphe/issues/24)
 
 Milestone: M2 – Engineering Verification
 
@@ -862,7 +862,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#25: P1 — Implement connector protection audit](https://github.com/KrasForge/Kanon/issues/25)
+## [#25: P1 — Implement connector protection audit](https://github.com/KrasForge/Morphe/issues/25)
 
 Milestone: M2 – Engineering Verification
 
@@ -899,7 +899,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#26: P1 — Implement test-point coverage audit](https://github.com/KrasForge/Kanon/issues/26)
+## [#26: P1 — Implement test-point coverage audit](https://github.com/KrasForge/Morphe/issues/26)
 
 Milestone: M2 – Engineering Verification
 
@@ -935,7 +935,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#27: P2 — Implement clock-topology checker](https://github.com/KrasForge/Kanon/issues/27)
+## [#27: P2 — Implement clock-topology checker](https://github.com/KrasForge/Morphe/issues/27)
 
 Milestone: M5 – Advanced Engineering
 
@@ -972,7 +972,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#28: P0 — Implement ngspice process adapter](https://github.com/KrasForge/Kanon/issues/28)
+## [#28: P0 — Implement ngspice process adapter](https://github.com/KrasForge/Morphe/issues/28)
 
 Milestone: M2 – Engineering Verification
 
@@ -1008,7 +1008,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#29: P1 — Add declarative simulation assertions](https://github.com/KrasForge/Kanon/issues/29)
+## [#29: P1 — Add declarative simulation assertions](https://github.com/KrasForge/Morphe/issues/29)
 
 Milestone: M2 – Engineering Verification
 
@@ -1044,7 +1044,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#30: P1 — Add audio filter simulation workflow](https://github.com/KrasForge/Kanon/issues/30)
+## [#30: P1 — Add audio filter simulation workflow](https://github.com/KrasForge/Morphe/issues/30)
 
 Milestone: M2 – Engineering Verification
 
@@ -1080,7 +1080,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#31: P1 — Add power-circuit simulation workflow](https://github.com/KrasForge/Kanon/issues/31)
+## [#31: P1 — Add power-circuit simulation workflow](https://github.com/KrasForge/Morphe/issues/31)
 
 Milestone: M2 – Engineering Verification
 
@@ -1117,7 +1117,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#32: P0 — Implement datasheet evidence model](https://github.com/KrasForge/Kanon/issues/32)
+## [#32: P0 — Implement datasheet evidence model](https://github.com/KrasForge/Morphe/issues/32)
 
 Milestone: M2 – Engineering Verification
 
@@ -1152,7 +1152,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#33: P1 — Build local datasheet registry](https://github.com/KrasForge/Kanon/issues/33)
+## [#33: P1 — Build local datasheet registry](https://github.com/KrasForge/Morphe/issues/33)
 
 Milestone: M2 – Engineering Verification
 
@@ -1187,7 +1187,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#34: P1 — Associate verified constraints with evidence](https://github.com/KrasForge/Kanon/issues/34)
+## [#34: P1 — Associate verified constraints with evidence](https://github.com/KrasForge/Morphe/issues/34)
 
 Milestone: M2 – Engineering Verification
 
@@ -1223,7 +1223,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#35: P2 — Research reliable datasheet ingestion/extraction pipeline](https://github.com/KrasForge/Kanon/issues/35)
+## [#35: P2 — Research reliable datasheet ingestion/extraction pipeline](https://github.com/KrasForge/Morphe/issues/35)
 
 Milestone: M5 – Advanced Engineering
 
@@ -1258,7 +1258,7 @@ No production integration is implied by research results.
 Milestone tracker: #82
 
 
-## [#36: P0 — Implement design lifecycle state machine](https://github.com/KrasForge/Kanon/issues/36)
+## [#36: P0 — Implement design lifecycle state machine](https://github.com/KrasForge/Morphe/issues/36)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1294,7 +1294,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#37: P0 — Implement Architect/Designer/Reviewer role definitions](https://github.com/KrasForge/Kanon/issues/37)
+## [#37: P0 — Implement Architect/Designer/Reviewer role definitions](https://github.com/KrasForge/Morphe/issues/37)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1330,7 +1330,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#38: P0 — Implement independent reviewer workflow](https://github.com/KrasForge/Kanon/issues/38)
+## [#38: P0 — Implement independent reviewer workflow](https://github.com/KrasForge/Morphe/issues/38)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1368,7 +1368,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#39: P1 — Implement review → remediation loop](https://github.com/KrasForge/Kanon/issues/39)
+## [#39: P1 — Implement review → remediation loop](https://github.com/KrasForge/Morphe/issues/39)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1404,7 +1404,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#40: P1 — Add critical-net classification](https://github.com/KrasForge/Kanon/issues/40)
+## [#40: P1 — Add critical-net classification](https://github.com/KrasForge/Morphe/issues/40)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1440,7 +1440,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#41: P1 — Enforce critical-net review before release](https://github.com/KrasForge/Kanon/issues/41)
+## [#41: P1 — Enforce critical-net review before release](https://github.com/KrasForge/Morphe/issues/41)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1477,7 +1477,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#42: P2 — Add engineering change-plan representation](https://github.com/KrasForge/Kanon/issues/42)
+## [#42: P2 — Add engineering change-plan representation](https://github.com/KrasForge/Morphe/issues/42)
 
 Milestone: M5 – Advanced Engineering
 
@@ -1513,7 +1513,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#43: P1 — Define PCB floorplanning model](https://github.com/KrasForge/Kanon/issues/43)
+## [#43: P1 — Define PCB floorplanning model](https://github.com/KrasForge/Morphe/issues/43)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1549,7 +1549,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#44: P1 — Implement placement-rule checks](https://github.com/KrasForge/Kanon/issues/44)
+## [#44: P1 — Implement placement-rule checks](https://github.com/KrasForge/Morphe/issues/44)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -1586,7 +1586,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #80
 
 
-## [#45: P2 — Research return-path analysis](https://github.com/KrasForge/Kanon/issues/45)
+## [#45: P2 — Research return-path analysis](https://github.com/KrasForge/Morphe/issues/45)
 
 Milestone: M5 – Advanced Engineering
 
@@ -1622,7 +1622,7 @@ No production integration is implied by research results.
 Milestone tracker: #82
 
 
-## [#46: P2 — Research automatic critical-net routing strategies](https://github.com/KrasForge/Kanon/issues/46)
+## [#46: P2 — Research automatic critical-net routing strategies](https://github.com/KrasForge/Morphe/issues/46)
 
 Milestone: M5 – Advanced Engineering
 
@@ -1659,7 +1659,7 @@ No production integration is implied by research results.
 Milestone tracker: #82
 
 
-## [#47: P1 — Implement STEP-export verification pipeline](https://github.com/KrasForge/Kanon/issues/47)
+## [#47: P1 — Implement STEP-export verification pipeline](https://github.com/KrasForge/Morphe/issues/47)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1695,7 +1695,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#48: P1 — Add FreeCAD MCP integration profile](https://github.com/KrasForge/Kanon/issues/48)
+## [#48: P1 — Add FreeCAD MCP integration profile](https://github.com/KrasForge/Morphe/issues/48)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1731,7 +1731,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#49: P1 — Implement mechanical constraint representation](https://github.com/KrasForge/Kanon/issues/49)
+## [#49: P1 — Implement mechanical constraint representation](https://github.com/KrasForge/Morphe/issues/49)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1766,7 +1766,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#50: P2 — Implement mechanical collision review](https://github.com/KrasForge/Kanon/issues/50)
+## [#50: P2 — Implement mechanical collision review](https://github.com/KrasForge/Morphe/issues/50)
 
 Milestone: M5 – Advanced Engineering
 
@@ -1803,7 +1803,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#51: P0 — Implement manufacturing profile schema](https://github.com/KrasForge/Kanon/issues/51)
+## [#51: P0 — Implement manufacturing profile schema](https://github.com/KrasForge/Morphe/issues/51)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1839,7 +1839,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#52: P0 — Build release artifact manifest](https://github.com/KrasForge/Kanon/issues/52)
+## [#52: P0 — Build release artifact manifest](https://github.com/KrasForge/Morphe/issues/52)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1876,7 +1876,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#53: P0 — Implement release command](https://github.com/KrasForge/Kanon/issues/53)
+## [#53: P0 — Implement release command](https://github.com/KrasForge/Morphe/issues/53)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1918,7 +1918,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#54: P1 — Implement configurable DFM rules](https://github.com/KrasForge/Kanon/issues/54)
+## [#54: P1 — Implement configurable DFM rules](https://github.com/KrasForge/Morphe/issues/54)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1954,7 +1954,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#55: P1 — Add fabrication-output consistency tests](https://github.com/KrasForge/Kanon/issues/55)
+## [#55: P1 — Add fabrication-output consistency tests](https://github.com/KrasForge/Morphe/issues/55)
 
 Milestone: M4 – Manufacturing Release
 
@@ -1990,7 +1990,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#56: P1 — Add visual Gerber review workflow](https://github.com/KrasForge/Kanon/issues/56)
+## [#56: P1 — Add visual Gerber review workflow](https://github.com/KrasForge/Morphe/issues/56)
 
 Milestone: M4 – Manufacturing Release
 
@@ -2027,7 +2027,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#57: P1 — Implement audio signal-chain specification model](https://github.com/KrasForge/Kanon/issues/57)
+## [#57: P1 — Implement audio signal-chain specification model](https://github.com/KrasForge/Morphe/issues/57)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2063,7 +2063,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#58: P1 — Implement gain/headroom audit](https://github.com/KrasForge/Kanon/issues/58)
+## [#58: P1 — Implement gain/headroom audit](https://github.com/KrasForge/Morphe/issues/58)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2099,7 +2099,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#59: P2 — Implement audio noise-budget model](https://github.com/KrasForge/Kanon/issues/59)
+## [#59: P2 — Implement audio noise-budget model](https://github.com/KrasForge/Morphe/issues/59)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2135,7 +2135,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#60: P2 — Implement op-amp configuration checks](https://github.com/KrasForge/Kanon/issues/60)
+## [#60: P2 — Implement op-amp configuration checks](https://github.com/KrasForge/Morphe/issues/60)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2171,7 +2171,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#61: P0 — Complete FPGA pin-plan validator](https://github.com/KrasForge/Kanon/issues/61)
+## [#61: P0 — Complete FPGA pin-plan validator](https://github.com/KrasForge/Morphe/issues/61)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2207,7 +2207,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#62: P1 — Add FPGA power-sequencing representation](https://github.com/KrasForge/Kanon/issues/62)
+## [#62: P1 — Add FPGA power-sequencing representation](https://github.com/KrasForge/Morphe/issues/62)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2243,7 +2243,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#63: P1 — Add FPGA configuration/boot audit](https://github.com/KrasForge/Kanon/issues/63)
+## [#63: P1 — Add FPGA configuration/boot audit](https://github.com/KrasForge/Morphe/issues/63)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2279,7 +2279,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#64: P1 — Add FPGA decoupling-rule framework](https://github.com/KrasForge/Kanon/issues/64)
+## [#64: P1 — Add FPGA decoupling-rule framework](https://github.com/KrasForge/Morphe/issues/64)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2316,7 +2316,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#65: P2 — Build PCB visual-review artifact pipeline](https://github.com/KrasForge/Kanon/issues/65)
+## [#65: P2 — Build PCB visual-review artifact pipeline](https://github.com/KrasForge/Morphe/issues/65)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2352,7 +2352,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#66: P2 — Define visual PCB review rubric](https://github.com/KrasForge/Kanon/issues/66)
+## [#66: P2 — Define visual PCB review rubric](https://github.com/KrasForge/Morphe/issues/66)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2388,7 +2388,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#67: P1 — Design read-only `pcb-verifier` MCP API](https://github.com/KrasForge/Kanon/issues/67)
+## [#67: P1 — Design read-only `pcb-verifier` MCP API](https://github.com/KrasForge/Morphe/issues/67)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2425,7 +2425,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#68: P1 — Implement initial `pcb-verifier` MCP server](https://github.com/KrasForge/Kanon/issues/68)
+## [#68: P1 — Implement initial `pcb-verifier` MCP server](https://github.com/KrasForge/Morphe/issues/68)
 
 Milestone: M5 – Advanced Engineering
 
@@ -2462,7 +2462,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #82
 
 
-## [#69: P0 — Add unit-test and Ruff CI](https://github.com/KrasForge/Kanon/issues/69)
+## [#69: P0 — Add unit-test and Ruff CI](https://github.com/KrasForge/Morphe/issues/69)
 
 Milestone: M0 – Foundation
 
@@ -2497,7 +2497,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#70: P1 — Add KiCad integration-test job](https://github.com/KrasForge/Kanon/issues/70)
+## [#70: P1 — Add KiCad integration-test job](https://github.com/KrasForge/Morphe/issues/70)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -2536,7 +2536,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #78
 
 
-## [#71: P1 — Add ngspice integration tests](https://github.com/KrasForge/Kanon/issues/71)
+## [#71: P1 — Add ngspice integration tests](https://github.com/KrasForge/Morphe/issues/71)
 
 Milestone: M2 – Engineering Verification
 
@@ -2573,7 +2573,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#72: P1 — Add golden verification-report tests](https://github.com/KrasForge/Kanon/issues/72)
+## [#72: P1 — Add golden verification-report tests](https://github.com/KrasForge/Morphe/issues/72)
 
 Milestone: M2 – Engineering Verification
 
@@ -2610,7 +2610,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #79
 
 
-## [#73: P1 — Add end-to-end minimal-board test](https://github.com/KrasForge/Kanon/issues/73)
+## [#73: P1 — Add end-to-end minimal-board test](https://github.com/KrasForge/Morphe/issues/73)
 
 Milestone: M4 – Manufacturing Release
 
@@ -2647,7 +2647,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#74: P0 — Write architecture documentation](https://github.com/KrasForge/Kanon/issues/74)
+## [#74: P0 — Write architecture documentation](https://github.com/KrasForge/Morphe/issues/74)
 
 Milestone: M0 – Foundation
 
@@ -2683,7 +2683,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#75: P0 — Document local development setup](https://github.com/KrasForge/Kanon/issues/75)
+## [#75: P0 — Document local development setup](https://github.com/KrasForge/Morphe/issues/75)
 
 Milestone: M0 – Foundation
 
@@ -2719,7 +2719,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #77
 
 
-## [#76: P1 — Write “Design a board with Astra” walkthrough](https://github.com/KrasForge/Kanon/issues/76)
+## [#76: P1 — Write “Design a board with Astra” walkthrough](https://github.com/KrasForge/Morphe/issues/76)
 
 Milestone: M4 – Manufacturing Release
 
@@ -2757,7 +2757,7 @@ No fabrication ordering, silent design changes, or success responses for unimple
 Milestone tracker: #81
 
 
-## [#77: M0 tracking — Foundation](https://github.com/KrasForge/Kanon/issues/77)
+## [#77: M0 tracking — Foundation](https://github.com/KrasForge/Morphe/issues/77)
 
 Milestone: M0 – Foundation
 
@@ -2792,7 +2792,7 @@ Review child test evidence and run milestone integration checks. No child may be
 
 This tracker does not override child dependencies or approve manufacturing.
 
-## [#78: M1 tracking — KiCad Closed Loop](https://github.com/KrasForge/Kanon/issues/78)
+## [#78: M1 tracking — KiCad Closed Loop](https://github.com/KrasForge/Morphe/issues/78)
 
 Milestone: M1 – KiCad Closed Loop
 
@@ -2827,7 +2827,7 @@ Review child test evidence and run milestone integration checks. No child may be
 
 This tracker does not override child dependencies or approve manufacturing.
 
-## [#79: M2 tracking — Engineering Verification](https://github.com/KrasForge/Kanon/issues/79)
+## [#79: M2 tracking — Engineering Verification](https://github.com/KrasForge/Morphe/issues/79)
 
 Milestone: M2 – Engineering Verification
 
@@ -2873,7 +2873,7 @@ Review child test evidence and run milestone integration checks. No child may be
 
 This tracker does not override child dependencies or approve manufacturing.
 
-## [#80: M3 tracking — Agentic PCB Designer](https://github.com/KrasForge/Kanon/issues/80)
+## [#80: M3 tracking — Agentic PCB Designer](https://github.com/KrasForge/Morphe/issues/80)
 
 Milestone: M3 – Agentic PCB Designer
 
@@ -2907,7 +2907,7 @@ Review child test evidence and run milestone integration checks. No child may be
 
 This tracker does not override child dependencies or approve manufacturing.
 
-## [#81: M4 tracking — Manufacturing Release](https://github.com/KrasForge/Kanon/issues/81)
+## [#81: M4 tracking — Manufacturing Release](https://github.com/KrasForge/Morphe/issues/81)
 
 Milestone: M4 – Manufacturing Release
 
@@ -2944,7 +2944,7 @@ Review child test evidence and run milestone integration checks. No child may be
 
 This tracker does not override child dependencies or approve manufacturing.
 
-## [#82: M5 tracking — Advanced Engineering](https://github.com/KrasForge/Kanon/issues/82)
+## [#82: M5 tracking — Advanced Engineering](https://github.com/KrasForge/Morphe/issues/82)
 
 Milestone: M5 – Advanced Engineering
 

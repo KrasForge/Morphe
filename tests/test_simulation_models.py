@@ -2,11 +2,11 @@ import shutil
 
 import pytest
 
-from astra_pcb.datasheets import DatasheetEvidence
-from astra_pcb.models.provenance import file_digest
-from astra_pcb.simulation.corners import AudioFilterSweep, PowerSweep
-from astra_pcb.simulation.models import ModelFile, flatten
-from astra_pcb.simulation.workflow import SimulationJob
+from morphe.datasheets import DatasheetEvidence
+from morphe.models.provenance import file_digest
+from morphe.simulation.corners import AudioFilterSweep, PowerSweep
+from morphe.simulation.models import ModelFile, flatten
+from morphe.simulation.workflow import SimulationJob
 
 
 @pytest.fixture

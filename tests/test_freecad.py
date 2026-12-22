@@ -26,7 +26,7 @@ def test_actual_freecad_native_and_step_roundtrip(tmp_path):
             str(tmp_path / "system.cfg"),
             str(script),
         ],
-        env={**os.environ, "KANON_FREECAD_SMOKE_ROOT": str(output)},
+        env={**os.environ, "MORPHE_FREECAD_SMOKE_ROOT": str(output)},
         capture_output=True,
         text=True,
         timeout=60,
@@ -44,7 +44,7 @@ def test_actual_freecad_native_and_step_roundtrip(tmp_path):
 def test_actual_optional_freecad_mcp(tmp_path):
     provider = Path(
         os.environ.get(
-            "KANON_FREECAD_MCP_ROOT",
+            "MORPHE_FREECAD_MCP_ROOT",
             str(Path.home() / ".local/share/kanon/integrations/freecad-mcp"),
         )
     )

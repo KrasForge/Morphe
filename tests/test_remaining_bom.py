@@ -1,8 +1,8 @@
 import pytest
 
-from astra_pcb.bom import BOMItem
-from astra_pcb.bom.policy import BOMPolicy, OrderingRule, audit_bom
-from astra_pcb.datasheets import DatasheetEvidence
+from morphe.bom import BOMItem
+from morphe.bom.policy import BOMPolicy, OrderingRule, audit_bom
+from morphe.datasheets import DatasheetEvidence
 
 
 def test_bom_policy_suffix_exclusion_alias_and_supplier_conflict():

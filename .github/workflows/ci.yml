@@ -17,4 +17,4 @@ jobs:
       - run: uv sync --locked --extra dev
       - run: uv run pytest -ra
       - run: uv run ruff check .
-      - run: uv run python -m astra_pcb.cli validate examples/minimal-board/design-spec.yaml
+      - run: uv run python -m morphe.cli validate examples/minimal-board/design-spec.yaml

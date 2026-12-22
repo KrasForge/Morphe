@@ -1,7 +1,7 @@
-"""Compatibility entry point for verify."""
+"""Compatibility entry point for evaluate-gates."""
 
 import sys
 
-from astra_pcb.cli import main
+from morphe.cli import main
 
-raise SystemExit(main(["verify", *sys.argv[1:]]))
+raise SystemExit(main(["evaluate-gates", *sys.argv[1:]]))

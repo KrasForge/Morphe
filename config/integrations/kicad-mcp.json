@@ -1,7 +1,7 @@
 {
   "command": [
     "node",
-    "${KANON_KICAD_MCP_ROOT}/dist/index.js"
+    "${MORPHE_KICAD_MCP_ROOT}/dist/index.js"
   ],
   "inventory_digest": "b76297d92c6844557e89e59dcfdf11e3cfa4997d2d3d1b77792f4a13a49de975",
   "tools": [
