@@ -4,7 +4,7 @@
   "version": "2.7.0",
   "license": "MIT",
   "backend": "swig",
-  "kicad_cli": "10.0.0",
+  "kicad_cli": "10.0.6",
   "python": "3.14.6",
   "inventory_digest": "b76297d92c6844557e89e59dcfdf11e3cfa4997d2d3d1b77792f4a13a49de975",
   "qualified_tools": [
@@ -18,14 +18,14 @@
     "board_open": "PASS",
     "board_information": "PASS",
     "trace_save_readback": "PASS",
-    "independent_drc": "WARN: intentional dangling track; ignored KiCad rules reported",
+    "independent_drc": "WARN: intentional track with an unconnected end; ignored KiCad rules reported",
     "ipc": "NOT QUALIFIED",
     "schematic_mutation": "NOT QUALIFIED",
     "other_tools": "NOT QUALIFIED"
   },
-  "dependency_changes": "Compatible runtime security updates; deployment manifest retains only runtime and TypeScript build dependencies. npm audit: zero findings.",
-  "npm_lock_sha256": "da588dd8a167f910221df64a91e4e02aba6cb44b983ac3d0bcac5b410ea1d4a0",
-  "python_requirements_sha256": "36634cd52a80b0a871a83377de6e2784583be8b5873f23cfd9c04c4ba46f6efc",
+  "dependency_changes": "Compatible runtime security updates; deployment manifest retains only runtime and TypeScript build dependencies. npm audit on 2026-12-23: one finding, zod GHSA-mrhx-c7xc-m3w5, fixed only in zod 4, while the server declares zod 3. Pillow GHSA-rr9w-vmjp-9cg9 has no fixed release; the server does not use the affected ImageMath.",
+  "npm_lock_sha256": "35ba537cbd126a74e7b1b27c3ed2b962102b38f5a1d2c62f09133a98a89cc80a",
+  "python_requirements_sha256": "dde79a92815d4bc12ddb187a7a9ac41b8e2dc84d1456f2ffb5a26e266d8f8aee",
   "source_lookup": {
     "endpoint": "https://jlcsearch.tscircuit.com/components/list.json",
     "implementation_revision": "ba23a0a53a615ecd23ebe6eb8e6140c716f75302",

@@ -220,3 +220,16 @@ def test_inventory_pinning_limits_exposed_operations():
     listing["tools"].append({"name": "new-tool"})
     with pytest.raises(ValueError, match="inventory changed"):
         DesignerTools(profile, FakeTransport())
+
+
+def test_the_qualified_kicad_mcp_dependencies_are_the_recorded_ones():
+    from morphe.models.provenance import file_digest
+
+    config = Path(__file__).resolve().parents[1] / "config/integrations"
+    recorded = json.loads((config / "qualification.json").read_text())
+    for key, name in {
+        "npm_lock_sha256": "kicad-mcp-package-lock.json",
+        "npm_manifest_sha256": "kicad-mcp-package.json",
+        "python_requirements_sha256": "kicad-mcp-requirements.txt",
+    }.items():
+        assert recorded[key] == file_digest(config / name), f"qualify {name} again"
