@@ -4,6 +4,7 @@
 |---|---|---|
 | Verification | Versioned reports, content identity, exit codes, golden status tests | Trusted automated execution provenance across distributed agents |
 | Parametric CAD | `morphe.toml`, build123d parts in separate processes, closed solids, self-intersection, walls, envelope, with coordinates | Overhangs, draft angles, tool access; containment of hostile CAD code |
+| Fabrication export | `export-fab` for KiCad board and CAD parts, blocked by any gate; reference node with sabotage suite | Approval for manufacturing, which stays with the signed release |
 | Release gates | Mandatory YAML gates, signed independent approvals/human waivers | Deployment trust/key provisioning |
 | Design inputs | Design schemas, semantic ranges/references/cycles, migration | Complete physical constraints and vendor device-family datasets |
 | KiCad | Real ERC/DRC, export receipts, snapshots and mutation workflow; narrow external MCP SWIG qualification | Interactive IPC and live autonomous design qualification |

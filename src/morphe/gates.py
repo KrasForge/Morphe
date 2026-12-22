@@ -1,13 +1,19 @@
 """Runs the gates that a project's manifest asks for. Everything has to pass."""
 
+import json
+import shutil
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from morphe.cad import build_parts
+from morphe.kicad import KiCadCLI
+from morphe.kicad.reports import interpret
 from morphe.models import CheckResult, CheckStatus, VerificationReport
 from morphe.models.provenance import canonical_digest, file_digest
-from morphe.project import MANIFEST, Project
+from morphe.project import MANIFEST, Board, Project
 
 IGNORED = {".git", ".venv", "__pycache__", "build"}
+SCRATCH = {".kicad_prl", ".lck"}  # KiCad's window state, not part of the design.
 
 
 def sources(root: Path) -> dict[str, str]:
@@ -15,7 +21,7 @@ def sources(root: Path) -> dict[str, str]:
     found = {}
     for path in sorted(root.rglob("*")):
         name = path.relative_to(root)
-        if IGNORED & set(name.parts):
+        if IGNORED & set(name.parts) or path.suffix in SCRATCH or name.name == "fp-info-cache":
             continue
         if path.is_symlink():
             raise ValueError(f"Symbolic links are not allowed in a project: {name}")
@@ -35,12 +41,31 @@ def fresh(root: Path, output: Path) -> Path:
     return output
 
 
+def check_board(board: Board, root: Path, output: Path) -> tuple[CheckResult, ...]:
+    """KiCad's own rules, and that the board follows the schematic."""
+
+    def one(kind, name):
+        report = output / f"{kind}.json"
+        execution = KiCadCLI().check(kind, root / name, report, parity=kind == "drc")
+        return interpret(kind, execution, report, root / name).results
+
+    output.mkdir()
+    with ThreadPoolExecutor(2) as pool:
+        erc = pool.submit(one, "erc", board.schematic)
+        drc = pool.submit(one, "drc", board.pcb)
+        return *erc.result(), *drc.result()
+
+
 def verify_project(root: Path, output: Path) -> VerificationReport:
     root = root.resolve()
     before = sources(root)
     project = Project.load(root)
     output = fresh(root, output)
-    results, _ = build_parts(project, root, output / "cad")
+    results: tuple[CheckResult, ...] = ()
+    if project.board:
+        results += check_board(project.board, root, output / "board")
+    if project.parts:
+        results += build_parts(project, root, output / "cad")[0]
     if sources(root) != before:
         results += (
             CheckResult(
@@ -52,6 +77,69 @@ def verify_project(root: Path, output: Path) -> VerificationReport:
         )
     report = VerificationReport(input_digest=canonical_digest(before), results=results)
     (output / "verification.json").write_text(report.model_dump_json(indent=2))
+    return report
+
+
+NOTICE = (
+    "Every automatic gate passed for exactly these sources. Nobody has approved them for "
+    "manufacturing: that takes the signed release in docs/manufacturing-release.md."
+)
+
+
+def export_fab(root: Path, output: Path) -> VerificationReport:
+    """Checks the project and writes the fabrication files, but only if every gate passed.
+
+    There is no way to pass in an older report or to leave a gate out.
+    """
+    root, output = root.resolve(), output.resolve()
+    report = verify_project(root, output)
+    if report.exit_code != 0:
+        return report
+    project = Project.load(root)
+    unfinished = output / "fab.unfinished"
+    unfinished.mkdir()
+    failed = []
+    if project.board:
+        for kind, name in (
+            ("gerbers", "gerbers"),
+            ("drill", "drill"),
+            ("pos", "positions.csv"),
+            ("bom", "bom.csv"),
+            ("step", "board.step"),
+        ):
+            design = project.board.schematic if kind == "bom" else project.board.pcb
+            result = KiCadCLI().export(kind, root / design, unfinished / name)
+            if result.exit_code != 0 or result.error:
+                failed.append(f"{name}: {result.error or result.stderr.strip()}")
+    if project.parts:
+        shutil.copytree(output / "cad", unfinished / "cad")
+    if canonical_digest(sources(root)) != report.input_digest:
+        failed.append("The project changed during the export")
+    export = CheckResult(
+        check_id="fab.export",
+        name="Fabrication files",
+        status=CheckStatus.ERROR if failed else CheckStatus.PASS,
+        message="; ".join(failed) or "Written to fab/",
+    )
+    report = report.model_copy(update={"results": (*report.results, export)})
+    (output / "verification.json").write_text(report.model_dump_json(indent=2))
+    if not failed:
+        files = {
+            p.relative_to(unfinished).as_posix(): file_digest(p)
+            for p in sorted(unfinished.rglob("*"))
+            if p.is_file()
+        }
+        manifest = {
+            "schema": "morphe.fab-v1",
+            "project": project.name,
+            "revision": project.revision,
+            "input_digest": report.input_digest,
+            "verification": file_digest(output / "verification.json"),
+            "notice": NOTICE,
+            "files": files,
+        }
+        (unfinished / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        unfinished.rename(output / "fab")
     return report
 
 

@@ -1,0 +1,21 @@
+schema = "morphe.project-v1"
+name = "reference-node"
+revision = "A"
+
+[board]
+pcb = "node.kicad_pcb"
+schematic = "node.kicad_sch"
+
+[[part]]
+name = "base"
+entrypoint = "cad/enclosure.py:base"
+parameters = { wall = 2.0 }
+process = { kind = "FDM", min_wall_mm = 1.2 }
+envelope_mm = [60, 45, 20]
+
+[[part]]
+name = "lid"
+entrypoint = "cad/enclosure.py:lid"
+parameters = { wall = 2.0 }
+process = { kind = "FDM", min_wall_mm = 1.2 }
+envelope_mm = [60, 45, 12]
