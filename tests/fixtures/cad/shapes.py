@@ -1,6 +1,6 @@
 """Sound and broken parts for the tests of the geometry gate."""
 
-import time
+import secrets
 
 from build123d import (
     Align,
@@ -87,7 +87,7 @@ def with_loose_face():
 
 
 def unstable():
-    return Box(10, 10, 10 + time.time_ns() % 1000 / 1000)
+    return Box(10, 10, 10 + secrets.randbelow(10**6) / 10**6)
 
 
 def nothing():
