@@ -53,6 +53,7 @@ def test_the_reference_node_exports(node, capsys):
         "cad.geometry.lid": "PASS",
         "cad.geometry.screw": "PASS",
         "assembly.interference": "PASS",
+        "assembly.drawings": "PASS",
         "fab.export": "PASS",
     }
     manifest = json.loads((output / "fab/manifest.json").read_text())
@@ -79,12 +80,14 @@ def test_sabotage_blocks_the_export(node, capsys, mutation):
     mutation.apply(node)
     code, results, output = export(node, capsys)
     assert code != 0
-    assert sorted(p.name for p in output.iterdir()) == [
+    # Reports and drawings of the failure, but nothing that could be manufactured.
+    assert {p.name for p in output.iterdir()} <= {
         "board",
         "bom.json",
         "cad",
+        "drawings",
         "verification.json",
-    ]
+    }
     blocked = {r["check_id"] for r in results if r["status"] not in ("PASS", "NOT_APPLICABLE")}
     assert mutation.check in blocked, results
     text = [f"{r['name']} {r['message']}" for r in results if r["status"] != "PASS"]
@@ -120,7 +123,9 @@ def test_violations_say_where(node, capsys):
 
 def test_the_collision_is_measured(node, capsys):
     next(m for m in MUTATIONS if m.name == "capacitor_hits_lid").apply(node)
-    _, results, _ = export(node, capsys)
+    _, results, output = export(node, capsys)
+    drawn = (output / "drawings/collision-0.svg").read_text()
+    assert "<title>C14 and lid</title>" in drawn and 'class="collision"' in drawn
     (collision,) = [r for r in results if r["name"] == "Collision"]
     assert collision["affected_objects"] == ["C14", "lid"]
     measured = json.loads(collision["evidence"][0])

@@ -51,6 +51,11 @@ name = "cable"
 low_mm = [-20, -23.8, 1.6]
 high_mm = [-2, -11.2, 8.6]
 allows = ["J1"]                         # what may reach into it
+
+[[section]]                             # further cut for the drawings
+name = "screws"
+axis = "y"                              # x, y or z
+at = -3.5
 ```
 
 `kind` is `FDM`, `SLA`, `CNC` or `sheet_metal`. The wall limit depends on the shop and the
@@ -100,6 +105,14 @@ place. Touching is allowed.
 - **Threads.** The overlap of a thread with its hole has to be declared in `cuts_into`.
 
 The gate finds overlap, not too little distance: it has no check for tolerances yet.
+
+## Drawings
+
+`drawings/` holds SVG line drawings of the assembly: `front`, `top`, `right` and `iso` with
+hidden lines dashed, sections through the middle across x and y, those of `[[section]]`, and one
+through each of the first five collisions. Overlaps that block are red. Each line belongs to a
+body that its `<title>` names. The same project gives the same bytes. OpenCASCADE draws them, so
+no display is needed.
 
 ## Bill of materials and ratings
 

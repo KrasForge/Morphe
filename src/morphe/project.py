@@ -81,6 +81,14 @@ class Keepout(StrictModel):
         return self
 
 
+class Section(StrictModel):
+    """A cut for the drawings, across the axis at the given place in the frame of the board."""
+
+    name: Name
+    axis: Literal["x", "y", "z"]
+    at: float
+
+
 class Board(StrictModel):
     """The KiCad design. Both files lie in one directory, as KiCad has it."""
 
@@ -121,6 +129,7 @@ class Project(StrictModel):
     parts: tuple[Part, ...] = Field(default=(), alias="part")
     hardware: tuple[Hardware, ...] = ()
     keepouts: tuple[Keepout, ...] = Field(default=(), alias="keepout")
+    sections: tuple[Section, ...] = Field(default=(), alias="section")
 
     @model_validator(mode="after")
     def consistent(self):
@@ -128,6 +137,9 @@ class Project(StrictModel):
         names = ["board", *(s.name for s in (*shapes, *self.keepouts))]
         if len(names) != len(set(names)):
             raise ValueError("Part names must be unique, and none can be called board")
+        cuts = [s.name for s in self.sections]
+        if len(cuts) != len(set(cuts)) or {"x", "y"} & set(cuts):
+            raise ValueError("Section names must be unique; x and y are drawn anyway")
         if self.ratings:
             relative(self.ratings)
         for shape in shapes:

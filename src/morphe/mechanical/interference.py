@@ -1,6 +1,7 @@
 """Checks that the populated board, the parts and the fasteners fit into each other."""
 
 import json
+import math
 import os
 import re
 import shutil
@@ -149,20 +150,27 @@ def _job(project: Project, root: Path, cad: Path, work: Path) -> dict:
     return {"board": board, "items": items, "keepouts": keepouts}
 
 
-def allowed_mm3(project: Project, a: str, b: str) -> float:
-    """Threads displace material and a plug sits in its connector. Both are declared."""
-    for one, two in ((a, b), (b, a)):
-        for item in project.hardware:
-            if one.rpartition("#")[0] == item.name:
-                return item.cuts_into.get(two, 0.0)
-        for keepout in project.keepouts:
-            if one == keepout.name and two in keepout.allows:
-                return float("inf")
-    return 0.0
+def allowances(project: Project) -> dict[frozenset[str], float]:
+    """Threads displace material and a plug sits in its connector. Both are declared, in mm3."""
+    allowed = {
+        frozenset((f"{item.name}#{number}", part)): volume
+        for item in project.hardware
+        for number in range(1, len(item.at) + 1)
+        for part, volume in item.cuts_into.items()
+    }
+    for keepout in project.keepouts:
+        allowed |= {frozenset((keepout.name, other)): math.inf for other in keepout.allows}
+    return allowed
 
 
 def check_interference(
-    project: Project, root: Path, cad: Path, *, python: str = sys.executable, timeout: float = 600
+    project: Project,
+    root: Path,
+    cad: Path,
+    drawings: Path | None = None,
+    *,
+    python: str = sys.executable,
+    timeout: float = 600,
 ) -> tuple[CheckResult, ...]:
     def summary(status: CheckStatus, message: str, *evidence: str) -> CheckResult:
         return CheckResult(
@@ -174,6 +182,8 @@ def check_interference(
             source="OpenCASCADE boolean intersection",
         )
 
+    allowed = allowances(project)
+    drawn = None
     shapes = (*project.parts, *project.hardware)
     unbuilt = [s.name for s in shapes if not (cad / f"{s.name}.step").is_file()]
     if unbuilt:
@@ -181,7 +191,20 @@ def check_interference(
     try:
         with tempfile.TemporaryDirectory(prefix="morphe-assembly-") as temporary:
             work = Path(temporary)
-            job = _job(project, root, cad, work) | {"result": str(work / "result.json")}
+            if drawings:
+                (work / "drawings").mkdir()
+            job = _job(project, root, cad, work) | {
+                "result": str(work / "result.json"),
+                "rounding_mm3": ROUNDING_MM3,
+                # JSON knows no infinity: null stands for any volume.
+                "allowed": [
+                    [*sorted(pair), None if volume == math.inf else volume]
+                    for pair, volume in allowed.items()
+                ],
+                "drawings": str(work / "drawings") if drawings else None,
+                "title": f"{project.name}, revision {project.revision}",
+                "sections": [s.model_dump() for s in project.sections],
+            }
             (work / "job.json").write_text(json.dumps(job))
             environment = {
                 "PATH": os.defpath,
@@ -191,19 +214,35 @@ def check_interference(
             }
             command = [python, "-s", "-P", "-B", str(WORKER), str(work / "job.json")]
             process = run(command, cwd=work, timeout=timeout, env=environment)
-            if process.error or process.exit_code or not (work / "result.json").is_file():
-                lines = process.stderr.strip().splitlines()
-                raise ValueError(process.error or (lines[-1] if lines else "no result"))
+            lines = process.stderr.strip().splitlines()
+            reason = process.error or (lines[-1] if lines else "no result")
+            failed = bool(process.error or process.exit_code)
+            if not (work / "result.json").is_file():
+                raise ValueError(reason)
+            # The intersections are complete before the first line is drawn.
             data = json.loads((work / "result.json").read_text())
+            if drawings:
+                count = len(list((work / "drawings").iterdir()))
+                if not failed:
+                    shutil.copytree(work / "drawings", drawings)
+                drawn = CheckResult(
+                    check_id="assembly.drawings",
+                    name="Drawings",
+                    status=CheckStatus.ERROR if failed else CheckStatus.PASS,
+                    message=f"Not drawn: {reason}" if failed else f"{count} views and sections",
+                    source="OpenCASCADE hidden-line removal",
+                )
+            elif failed:
+                raise ValueError(reason)
     except (OSError, ValueError) as exc:
         return (summary(CheckStatus.ERROR, str(exc)),)
     results = []
     for overlap in sorted(data["overlaps"], key=lambda o: (-o["volume"], o["a"], o["b"])):
         a, b, volume = overlap["a"], overlap["b"], overlap["volume"]
-        allowed = allowed_mm3(project, a, b)
-        if volume <= max(ROUNDING_MM3, allowed):
+        limit = allowed.get(frozenset((a, b)), 0.0)
+        if volume <= max(ROUNDING_MM3, limit):
             continue
-        more = f", {allowed:g} mm3 allowed" if allowed else ""
+        more = f", {limit:g} mm3 allowed" if limit else ""
         measured = {"a": a, "b": b, "collision_volume_mm3": volume, "boxes_mm": overlap["boxes"]}
         results.append(
             CheckResult(
@@ -227,7 +266,9 @@ def check_interference(
             )
         )
     count = f"{len(data['bodies'])} bodies, {data['compared']} pairs"
+    bodies = json.dumps(data["bodies"])
     if results:
-        text = f"{len(results)} collisions among {count}"
-        return summary(CheckStatus.FAIL, text, json.dumps(data["bodies"])), *results
-    return (summary(CheckStatus.PASS, f"No collision among {count}", json.dumps(data["bodies"])),)
+        head = summary(CheckStatus.FAIL, f"{len(results)} collisions among {count}", bodies)
+    else:
+        head = summary(CheckStatus.PASS, f"No collision among {count}", bodies)
+    return head, *results, *((drawn,) if drawn else ())

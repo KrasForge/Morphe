@@ -6,6 +6,7 @@
 | Parametric CAD | `morphe.toml`, build123d parts in separate processes, closed solids, self-intersection, walls, envelope, with coordinates | Overhangs, draft angles, tool access; containment of hostile CAD code |
 | Board gates | ERC, DRC and parity with locations (x, y, layer, net); FPGA pins and bank voltages of `.xdc`, `.lpf` and `.pcf` against the netlist | Device files of real FPGA families; constraints that a Tcl program computes |
 | Interference | Populated board, parts, hardware and cable keep-outs intersected in pairs, findings by refdes and volume | Tolerances and smallest distances; accuracy of the 3D models |
+| Drawings | Deterministic SVG views and sections with hidden lines and collisions in red | Dimensions, tolerances and drawing standards |
 | Fabrication export | `export-fab` for KiCad board and CAD parts, blocked by any gate; reference node with sabotage suite | Approval for manufacturing, which stays with the signed release |
 | Release gates | Mandatory YAML gates, signed independent approvals/human waivers | Deployment trust/key provisioning |
 | Design inputs | Design schemas, semantic ranges/references/cycles, migration | Complete physical constraints and vendor device-family datasets |
