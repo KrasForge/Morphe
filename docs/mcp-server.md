@@ -44,6 +44,9 @@ A changed file counts at once, a broken one lets nobody in. A listener beyond th
 interface needs `--tls-cert`, `--tls-key` and `--tls-client-ca`. Each call is written to
 `audit.jsonl` in the state directory before it runs.
 
+With `--receipt-public-key` it also answers [Praxis' question](image.md#praxis) whether fabrication
+files have a valid receipt. That takes the scope `morphe:validate`.
+
 **Limits.** Calls run one after another. A project's CAD modules are Python and run with the rights
 of the server, so serve only projects whose sources you trust. The state directory grows up to
 5 GiB, then new candidates are refused until its operator clears it. Anyone with `morphe:read` can

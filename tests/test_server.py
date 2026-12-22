@@ -44,7 +44,7 @@ def place(tmp_path):
     init_project(projects / "plate", "plate")
     shutil.copytree(EXAMPLE, projects / "node", ignore=shutil.ignore_patterns("build"))
     tokens = tmp_path / "tokens.json"
-    every = ["morphe:read", "morphe:build", "morphe:fabricate"]
+    every = ["morphe:read", "morphe:build", "morphe:fabricate", "morphe:validate"]
     tokens.write_text(
         json.dumps(
             {
