@@ -24,7 +24,7 @@ Exit codes: 0 all passed, 1 failed, 2 only warnings or skipped checks.
 | What works and what does not | [docs/capabilities.md](docs/capabilities.md) |
 | KiCad, simulation, electrical checks | [docs/kicad.md](docs/kicad.md), [docs/engineering-verification.md](docs/engineering-verification.md), [docs/advanced-engineering.md](docs/advanced-engineering.md) |
 | Two-phase release with signatures | [docs/manufacturing-release.md](docs/manufacturing-release.md) |
-| Agents, MCP servers, integrations | [docs/pcb-verifier.md](docs/pcb-verifier.md), [docs/integrations.md](docs/integrations.md), [docs/walkthrough.md](docs/walkthrough.md) |
+| Agents, MCP servers, integrations | [docs/mcp-server.md](docs/mcp-server.md), [docs/pcb-verifier.md](docs/pcb-verifier.md), [docs/integrations.md](docs/integrations.md), [docs/walkthrough.md](docs/walkthrough.md) |
 | Architecture and development | [docs/architecture.md](docs/architecture.md), [docs/development.md](docs/development.md), [AGENTS.md](AGENTS.md) |
 
 The repository was called Kanon until December 2026, and its package `astra_pcb`. MIT license.
