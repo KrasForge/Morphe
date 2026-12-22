@@ -132,4 +132,47 @@ MUTATIONS = (
         "fpga.pins.U1",
         "Cited document has changed",
     ),
+    Mutation(
+        # The lid leaves 0.3 mm above C14, so 0.4 mm push it 0.095 mm
+        # into the lid: KiCad seats bodies 0.005 mm low.
+        "capacitor_hits_lid",
+        BOARD,
+        'CP_D6.3.step"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)',
+        'CP_D6.3.step"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0.4)',
+        "assembly.interference.0",
+        "C14 and lid overlap: collision_volume_mm3 = 2.96",
+    ),
+    Mutation(
+        "support_too_high",
+        CAD,
+        "Cylinder(3.2, STANDOFF, align=LOW)\n",
+        "Cylinder(3.2, STANDOFF, align=LOW)\n"
+        "    body += Pos(33, -27, -STANDOFF) * Cylinder(3, STANDOFF + 0.2, align=LOW)\n",
+        "assembly.interference.0",
+        "board and base overlap",
+    ),
+    Mutation(
+        "screw_too_long",
+        MANIFEST,
+        "length = 16.0",
+        "length = 17.0",
+        "assembly.interference.0",
+        "base and screw#1 overlap",
+    ),
+    Mutation(
+        "no_room_for_the_plug",
+        MANIFEST,
+        "high_mm = [-2, -11.2, 8.6]",
+        "high_mm = [-2, -10.2, 8.6]",
+        "assembly.interference.0",
+        "base and cable overlap",
+    ),
+    Mutation(
+        "component_without_model",
+        BOARD,
+        "models/FPGA_SO16.step",
+        "models/missing.step",
+        "assembly.interference",
+        "No STEP file for the 3D model",
+    ),
 )

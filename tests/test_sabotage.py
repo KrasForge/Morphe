@@ -1,6 +1,7 @@
 """The reference node exports; every broken version of it does not."""
 
 import json
+import math
 import shutil
 import sys
 from pathlib import Path
@@ -44,6 +45,8 @@ def test_the_reference_node_exports(node, capsys):
         "fpga.pins.U1": "PASS",
         "cad.geometry.base": "PASS",
         "cad.geometry.lid": "PASS",
+        "cad.geometry.screw": "PASS",
+        "assembly.interference": "PASS",
         "fab.export": "PASS",
     }
     manifest = json.loads((output / "fab/manifest.json").read_text())
@@ -93,3 +96,15 @@ def test_violations_say_where(node, capsys):
         (21.5, 16.865, "F.Cu,F.Mask,F.Paste", "RX", "error"),
         (17.175, 15.595, "F.Cu", "TX", "error"),
     ]
+
+
+def test_the_collision_is_measured(node, capsys):
+    next(m for m in MUTATIONS if m.name == "capacitor_hits_lid").apply(node)
+    _, results, _ = export(node, capsys)
+    (collision,) = [r for r in results if r["name"] == "Collision"]
+    assert collision["affected_objects"] == ["C14", "lid"]
+    measured = json.loads(collision["evidence"][0])
+    # KiCad seats bodies 0.01 mm lower than the nominal surface of the board.
+    assert measured["collision_volume_mm3"] == pytest.approx(math.pi * 3.15**2 * 0.1, rel=0.15)
+    assert collision["locations"][0]["x_mm"] == pytest.approx(16, abs=0.01)
+    assert collision["locations"][0]["y_mm"] == pytest.approx(-5, abs=0.01)

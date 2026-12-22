@@ -31,6 +31,20 @@ parameters = { width = 60.0 }           # its keyword arguments
 process = { kind = "FDM", min_wall_mm = 1.2 }
 solids = 1                              # default
 envelope_mm = [70, 50, 20]              # optional largest size
+at = [0, 0, 0]                          # place in the frame of the board, default
+rotate = [0, 0, 0]                      # degrees about x, y and z, default
+
+[[hardware]]                            # bought parts, one for each place in `at`
+name = "screw"
+entrypoint = "cad/fasteners.py:screw"
+at = [[3.5, -3.5, 11.9], [46.5, -3.5, 11.9]]
+cuts_into = { base = 9.0 }              # mm3 that each thread may displace
+
+[[keepout]]                             # room that has to stay free
+name = "cable"
+low_mm = [-20, -23.8, 1.6]
+high_mm = [-2, -11.2, 8.6]
+allows = ["J1"]                         # what may reach into it
 ```
 
 `kind` is `FDM`, `SLA`, `CNC` or `sheet_metal`. The wall limit depends on the shop and the
@@ -62,6 +76,24 @@ has to be the same. A connected I/O pin that no port uses blocks too, unless it 
 The device file is the `FamilyRules` model in `src/morphe/engineering/fpga.py`. It cites the data
 sheet, which has to lie in the project with the digest that the file names. The readers accept
 plain assignments only: a loop or variable in an `.xdc`, or an unknown command, is an error.
+
+## Interference gate
+
+A board and its enclosure are never checked apart. As soon as a project has parts and anything
+to put them together with, the populated board as KiCad exports it, the parts, every piece of
+hardware and the keep-outs are intersected in pairs. A common volume above 0.0001 mm3 (rounding)
+blocks, and the finding names both sides, for example `C14 and lid`, with the volume and its
+place. Touching is allowed.
+
+- **Frame.** That of KiCad's STEP export: X along the board, Y opposite to KiCad's, Z = 0 at the
+  bottom of the board, in millimetres.
+- **Not compared.** Components with the board they sit on, and keep-outs with each other.
+- **Bodies.** A component without a 3D model blocks, because nothing can be said about it. List
+  fiducials and the like in `board.flat`. Footprints that are only on the board, such as
+  mounting holes, need none. The result is only as good as the models.
+- **Threads.** The overlap of a thread with its hole has to be declared in `cuts_into`.
+
+The gate finds overlap, not too little distance: it has no check for tolerances yet.
 
 ## Reference node
 
