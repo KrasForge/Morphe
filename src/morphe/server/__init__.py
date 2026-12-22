@@ -25,12 +25,14 @@ from mcp.server.lowlevel.helper_types import ReadResourceContents
 from mcp.server.stdio import stdio_server
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from starlette.applications import Starlette
+from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
-from morphe.server.access import READ, SCOPES, Caller, Refused, Tokens, record
+from morphe.server.access import READ, SCOPES, VALIDATE, Caller, Refused, Tokens, record
 from morphe.server.store import Store
 from morphe.server.tools import TOOLS
+from morphe.server.validate import LARGEST_SNAPSHOT, answer
 
 PORT = 8250
 LARGEST_REQUEST = 2**18
@@ -141,7 +143,29 @@ async def health(_) -> Response:
     return JSONResponse({"status": "ok"})
 
 
-def application(store: Store, tokens: Tokens) -> Starlette:
+def validation(public_key: Path):
+    async def endpoint(scope, receive, send):
+        request = Request(scope, receive)
+        try:
+            scope[WHO].need(VALIDATE)
+        except Refused as exc:
+            return await JSONResponse({"error": str(exc)}, 403)(scope, receive, send)
+        body = bytearray()
+        async for chunk in request.stream():
+            body += chunk
+            if len(body) > LARGEST_SNAPSHOT:
+                return await JSONResponse({"error": "too large"}, 413)(scope, receive, send)
+        try:
+            found = await anyio.to_thread.run_sync(answer, bytes(body), public_key)
+        except ValueError as exc:
+            text = f"The request is not usable: {str(exc)[:500]}"
+            return await JSONResponse({"error": text}, 422)(scope, receive, send)
+        await JSONResponse(found)(scope, receive, send)
+
+    return endpoint
+
+
+def application(store: Store, tokens: Tokens, public_key: Path | None = None) -> Starlette:
     manager = StreamableHTTPSessionManager(
         protocol(store), json_response=True, stateless=True, max_request_body_size=LARGEST_REQUEST
     )
@@ -156,6 +180,7 @@ def application(store: Store, tokens: Tokens) -> Starlette:
         routes=[
             Route("/health", health, methods=["GET"]),
             Route("/mcp", Guard(manager.handle_request, tokens)),
+            *([Route("/v1/validate", Guard(validation(public_key), tokens))] if public_key else []),
         ],
     )
 
@@ -241,6 +266,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--tokens", type=Path, help="Token file, required for HTTP")
+    parser.add_argument(
+        "--receipt-public-key", type=Path, help="Serve /v1/validate for receipts of this key"
+    )
     parser.add_argument("--tls-cert", type=Path)
     parser.add_argument("--tls-key", type=Path)
     parser.add_argument("--tls-client-ca", type=Path)
@@ -262,7 +290,9 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("TLS needs --tls-cert, --tls-key and --tls-client-ca")
         if not loopback(args.host) and not all(tls.values()):
             parser.error("A listener that others can reach needs TLS with client certificates")
-        app = application(store, Tokens(args.tokens))
+        app = application(store, Tokens(args.tokens), args.receipt_public_key)
+        if args.receipt_public_key:
+            args.receipt_public_key.read_bytes()
         tls = tls if all(tls.values()) else {}
         asyncio.run(serve_http(app, args.host, args.port, tls, args.health_port))
     except (OSError, ValueError) as exc:

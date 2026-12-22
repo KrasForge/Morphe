@@ -7,6 +7,7 @@ The token file has the form of the other servers in the suite, with tokens of 32
     morphe:read        the checks, the views and the artifacts
     morphe:build       build_parametric_cad, which makes candidates with other parameters
     morphe:fabricate   verify_and_pack_fabrication
+    morphe:validate    POST /v1/validate, for the Praxis host
 """
 
 import fcntl
@@ -23,7 +24,8 @@ from pathlib import Path
 from morphe.models import StrictModel
 
 READ, BUILD, FABRICATE = "morphe:read", "morphe:build", "morphe:fabricate"
-SCOPES = frozenset({READ, BUILD, FABRICATE})
+VALIDATE = "morphe:validate"
+SCOPES = frozenset({READ, BUILD, FABRICATE, VALIDATE})
 SHORTEST_TOKEN = 32
 
 logger = logging.getLogger("morphe.server")
