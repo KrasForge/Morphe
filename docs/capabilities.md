@@ -18,6 +18,7 @@
 | Electrical checks | Declared device-specific FPGA/boot/sequencing, clock, audio/noise/op-amp, current/thermal, decoupling, protection and test-point audits | Automatic native connectivity/geometry extraction for all audits |
 | Agents/MCP | Lifecycle gates, typed roles, frozen review/remediation, critical-net coverage, quantified placement | Live model API transport; reviewer OS boundary is qualified for standard-library workers |
 | Manufacturing | Profile/schema rules, native stackup/BOM parity, two-phase manifests, artifact approval, real optional STEP collision and Gerber/PCB rendering | Actual manufacturer capability qualification; FreeCAD MCP is qualified only for the pinned local subset |
+| morphe-mcp | Six tools over HTTP with tokens or stdio; works on digest-named copies, answers within 2 KiB; a scripted client resolves a seeded collision in three turns from the answers alone | The same with a live model |
 | Verifier MCP | 17 bounded pure-data checks with no source-file or mutation API | Automatic native extraction for every proposed check |
 | CI | Python 3.12/3.13 and Fedora real KiCad/ngspice/render/geometry jobs | Reproducible live supplier or GUI server in CI |
 

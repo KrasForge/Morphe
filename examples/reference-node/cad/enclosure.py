@@ -22,7 +22,12 @@ def outside(wall, gap):
     return BOARD[0] + 2 * (gap + wall), BOARD[1] + 2 * (gap + wall)
 
 
-def base(wall: float = 2.0, gap: float = 1.0):
+def base(
+    wall: float = 2.0,
+    gap: float = 1.0,
+    opening_width: float = CONNECTOR_WIDTH + 0.6,
+    opening_bottom: float = BOARD[2] - 0.3,
+):
     """Tray with four standoffs for M3 screws and an opening for the cable."""
     top = BOARD[2] + HEADROOM
     bottom = -STANDOFF - wall
@@ -32,8 +37,8 @@ def base(wall: float = 2.0, gap: float = 1.0):
         body += Pos(x, y, -STANDOFF) * Cylinder(3.2, STANDOFF, align=LOW)
     for x, y in HOLES:
         body -= Pos(x, y, -STANDOFF - 0.5) * Cylinder(1.25, STANDOFF + 0.5, align=LOW)
-    opening = Box(wall * 2, CONNECTOR_WIDTH + 0.6, CONNECTOR_HEIGHT + 20, align=LOW)
-    return body - Pos(-gap - wall / 2, CONNECTOR_Y, BOARD[2] - 0.3) * opening
+    opening = Box(wall * 2, opening_width, CONNECTOR_HEIGHT + 20, align=LOW)
+    return body - Pos(-gap - wall / 2, CONNECTOR_Y, opening_bottom) * opening
 
 
 def lid(wall: float = 2.0, gap: float = 1.0):

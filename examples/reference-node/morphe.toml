@@ -17,7 +17,7 @@ nets = { uart_tx = "TX", uart_rx = "RX" }
 [[part]]
 name = "base"
 entrypoint = "cad/enclosure.py:base"
-parameters = { wall = 2.0 }
+parameters = { wall = 2.0, opening_width = 13.2, opening_bottom = 1.3 }
 material = "SYNTHETIC-PLASTIC"
 process = { kind = "FDM", min_wall_mm = 1.2 }
 envelope_mm = [60, 45, 20]
