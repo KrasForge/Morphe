@@ -1,0 +1,18 @@
+schema = "morphe.project-v1"
+name = "bracket"
+revision = "A"
+ratings = "ratings.toml"
+
+[[part]]
+name = "arm"
+entrypoint = "cad/bracket.py:arm"
+material = "plastic"
+process = { kind = "FDM", min_wall_mm = 1.2 }
+
+[[fea]]
+name = "tip-load"
+part = "arm"
+target_sf = 2.0
+mesh_mm = 2.0
+fixed = [[0, -5, -2.5], [0, 5, 2.5]]
+load = [{ face = [[50, -5, -2.5], [50, 5, 2.5]], force_n = [0, 0, -30.8] }]

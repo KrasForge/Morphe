@@ -81,6 +81,36 @@ class Keepout(StrictModel):
         return self
 
 
+Box = tuple[Point, Point]  # lowest and highest corner
+
+
+class Load(StrictModel):
+    """A force spread evenly over the faces that lie in the box, in the frame of the part."""
+
+    face: Box
+    force_n: Point
+
+
+class Case(StrictModel):
+    """Stress of one part under loads, a temperature, or both."""
+
+    name: Name
+    part: Name
+    required: bool = True
+    target_sf: float = Field(gt=1)
+    mesh_mm: Positive
+    fixed: Box
+    loads: tuple[Load, ...] = Field(default=(), alias="load")
+    temperature_c: float | None = None  # of the whole part
+    reference_c: float = 20  # without thermal stress
+
+    @model_validator(mode="after")
+    def loaded(self):
+        if self.temperature_c is None and not any(any(x.force_n) for x in self.loads):
+            raise ValueError(f"{self.name} has neither a load nor a temperature")
+        return self
+
+
 class Section(StrictModel):
     """A cut for the drawings, across the axis at the given place in the frame of the board."""
 
@@ -130,6 +160,7 @@ class Project(StrictModel):
     hardware: tuple[Hardware, ...] = ()
     keepouts: tuple[Keepout, ...] = Field(default=(), alias="keepout")
     sections: tuple[Section, ...] = Field(default=(), alias="section")
+    fea: tuple[Case, ...] = ()
 
     @model_validator(mode="after")
     def consistent(self):
@@ -140,6 +171,11 @@ class Project(StrictModel):
         cuts = [s.name for s in self.sections]
         if len(cuts) != len(set(cuts)) or {"x", "y"} & set(cuts):
             raise ValueError("Section names must be unique; x and y are drawn anyway")
+        if len({c.name for c in self.fea}) != len(self.fea):
+            raise ValueError("Names of FEA cases must be unique")
+        for case in self.fea:
+            if case.part not in {p.name for p in self.parts}:
+                raise ValueError(f"{case.name} loads something that is no part")
         if self.ratings:
             relative(self.ratings)
         for shape in shapes:

@@ -11,6 +11,7 @@ from morphe.datasheets import check_document
 from morphe.engineering.constraints import read_constraints
 from morphe.engineering.fpga import FamilyRules
 from morphe.engineering.pinout import compare_pins
+from morphe.fea import MISSING, check_cases
 from morphe.kicad import KiCadCLI
 from morphe.kicad.netlist import Netlist, read_netlist
 from morphe.kicad.reports import interpret
@@ -119,6 +120,7 @@ def verify_project(root: Path, output: Path) -> VerificationReport:
         results += build_parts(project, root, output / "cad")[0]
     if project.parts:
         results += check_interference(project, root, output / "cad", output / "drawings")
+        results += check_cases(project, root, output / "cad")
     if sources(root) != before:
         results += (
             CheckResult(
@@ -139,16 +141,35 @@ NOTICE = (
 )
 
 
+def skipped(project: Project, report: VerificationReport) -> list[str] | None:
+    """Skipped checks that the manifest makes optional, or None if anything else is not passed."""
+    optional = {f"fea.{case.name}" for case in project.fea if not case.required}
+    found = []
+    for check in report.results:
+        if check.status == CheckStatus.PASS:
+            continue
+        missing = check.status == CheckStatus.SKIP and check.message.startswith(MISSING)
+        if not missing or check.check_id not in optional:
+            return None
+        found.append(f"{check.check_id}: {check.message}")
+    return found if report.results else None
+
+
 def export_fab(root: Path, output: Path) -> VerificationReport:
     """Checks the project and writes the fabrication files, but only if every gate passed.
 
+    An FEA case with `required = false` may be missing its solver; the files then say so.
     There is no way to pass in an older report or to leave a gate out.
     """
     root, output = root.resolve(), output.resolve()
     report = verify_project(root, output)
-    if report.exit_code != 0:
+    try:
+        project = Project.load(root)
+    except (OSError, ValueError):
+        project = None  # Changed since: the digest below would not fit either.
+    left_out = skipped(project, report) if project else None
+    if left_out is None:
         return report
-    project = Project.load(root)
     unfinished = output / "fab.unfinished"
     unfinished.mkdir()
     failed = []
@@ -193,6 +214,7 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
             "input_digest": report.input_digest,
             "verification": file_digest(output / "verification.json"),
             "notice": NOTICE,
+            "skipped": left_out,
             "files": files,
         }
         (unfinished / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
