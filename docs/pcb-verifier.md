@@ -7,7 +7,7 @@ checks; an unknown tool is an error. Tool results contain a typed VerificationRe
 both text and structuredContent. An ERROR sets isError; engineering FAIL remains a
 successful tool invocation carrying a failed engineering result. Neither is approval.
 
-The 17 tools are:
+The 18 tools are:
 
 | Tool | Input and checked scope |
 |---|---|
@@ -20,6 +20,7 @@ The 17 tools are:
 | check_fpga_banks | Pin plan and device/package-specific bank rules |
 | check_fpga_pin_plan | Pin plan and DeviceRules for dedicated, clock, differential and VREF pins |
 | check_fpga_boot | BootPlan and DeviceRules for flash/interface/straps/pulls/header |
+| check_power_sequencing | Cited order, ramp, partial-power and discharge rules, their contradictions, and observed rails |
 | check_decoupling | Rules, capacitors and known references |
 | check_connector_protection | Interface protection rules, devices and known references |
 | check_testpoint_coverage | Required signal/rail accessibility and declared test points |

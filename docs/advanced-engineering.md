@@ -28,6 +28,25 @@ compatibility. It never substitutes parts. See "Timing of an alternate part" bel
 affected objects, checks, risks and rollback artifacts. Explicit-user-intent text must
 come from the trusted harness; a model filling that field cannot authorize itself.
 
+### Power sequencing
+
+`check_power_sequencing` takes the cited rules of one device and the observed rails. Each rail has
+two events in each direction: going up it leaves zero (`start`) and becomes valid (`done`); going
+down it leaves its valid range (`start`) and is discharged (`done`).
+
+| Rule | What it limits |
+|---|---|
+| `order` | The time from `before` being done to `after` starting |
+| `ramps` | The time a rail takes from start to done |
+| `partial_power` | How long one rail may carry a voltage while another is not valid; 0 means never. Applies in both directions |
+| `discharge` | The voltage left on a rail before it rises again |
+
+`fpga.sequencing.rules.up` and `.down` fail if no sequence can satisfy all rules, and name rules
+that contradict each other. There may be more than one such group; correct one and run it again.
+A rail that was not observed gives SKIP. The times come from a measurement or simulation of the
+caller; the check does not derive them from regulators or a schematic, and does not look at the
+shape of a ramp. `check_sequence` stays for simple order rules with one time for each rail.
+
 ### Audio signal chain
 
 `AudioChain.audit()` gives three results for each stage:

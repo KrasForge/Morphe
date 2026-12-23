@@ -9,6 +9,7 @@ from morphe.bom.rollup import Bom
 from morphe.engineering.audio import AudioChain, NoiseBudget, OpAmpEnvelope
 from morphe.engineering.clocks import ClockTree
 from morphe.engineering.fpga_device import DeviceRules
+from morphe.engineering.sequencing import SequencingRules
 from morphe.project import Project
 from morphe.receipt import Receipt
 
@@ -25,6 +26,7 @@ CHECK_INPUTS = {
     "fpga-device-rules.schema.json": DeviceRules,
     "noise-budget.schema.json": NoiseBudget,
     "opamp-envelope.schema.json": OpAmpEnvelope,
+    "power-sequencing.schema.json": SequencingRules,
 }
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
 DIRECTORY = Path(__file__).parents[1] / "schemas"

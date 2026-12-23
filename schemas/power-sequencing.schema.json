@@ -1,0 +1,314 @@
+{
+  "$defs": {
+    "DatasheetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "manufacturer": {
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "extracted_constraint": {
+          "minLength": 1,
+          "title": "Extracted Constraint",
+          "type": "string"
+        },
+        "source_location": {
+          "minLength": 1,
+          "title": "Source Location",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "document",
+        "manufacturer",
+        "revision",
+        "extracted_constraint",
+        "source_location"
+      ],
+      "title": "DatasheetEvidence",
+      "type": "object"
+    },
+    "Discharge": {
+      "additionalProperties": false,
+      "description": "What has to be left of a rail before it may rise again.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "rail": {
+          "minLength": 1,
+          "title": "Rail",
+          "type": "string"
+        },
+        "maximum_residual_v": {
+          "minimum": 0,
+          "title": "Maximum Residual V",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "id",
+        "rail",
+        "maximum_residual_v",
+        "evidence"
+      ],
+      "title": "Discharge",
+      "type": "object"
+    },
+    "PartialPower": {
+      "additionalProperties": false,
+      "description": "How long `powered` may carry a voltage while `unpowered` is not valid.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "powered": {
+          "minLength": 1,
+          "title": "Powered",
+          "type": "string"
+        },
+        "unpowered": {
+          "minLength": 1,
+          "title": "Unpowered",
+          "type": "string"
+        },
+        "maximum_ms": {
+          "description": "0 if the device never allows this state",
+          "minimum": 0,
+          "title": "Maximum Ms",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "id",
+        "powered",
+        "unpowered",
+        "maximum_ms",
+        "evidence"
+      ],
+      "title": "PartialPower",
+      "type": "object"
+    },
+    "RailOrder": {
+      "additionalProperties": false,
+      "description": "`after` starts to change this long after `before` is done.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "before": {
+          "minLength": 1,
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "minLength": 1,
+          "title": "After",
+          "type": "string"
+        },
+        "minimum_delay_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Minimum Delay Ms",
+          "type": "number"
+        },
+        "maximum_delay_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Delay Ms"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "id",
+        "direction",
+        "before",
+        "after",
+        "evidence"
+      ],
+      "title": "RailOrder",
+      "type": "object"
+    },
+    "RampWindow": {
+      "additionalProperties": false,
+      "description": "How long a rail may take from start to done.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "rail": {
+          "minLength": 1,
+          "title": "Rail",
+          "type": "string"
+        },
+        "minimum_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Minimum Ms",
+          "type": "number"
+        },
+        "maximum_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Ms"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "id",
+        "direction",
+        "rail",
+        "evidence"
+      ],
+      "title": "RampWindow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "rails": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Rails",
+      "type": "array"
+    },
+    "order": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RailOrder"
+      },
+      "title": "Order",
+      "type": "array"
+    },
+    "ramps": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RampWindow"
+      },
+      "title": "Ramps",
+      "type": "array"
+    },
+    "partial_power": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PartialPower"
+      },
+      "title": "Partial Power",
+      "type": "array"
+    },
+    "discharge": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Discharge"
+      },
+      "title": "Discharge",
+      "type": "array"
+    }
+  },
+  "required": [
+    "rails"
+  ],
+  "title": "SequencingRules",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

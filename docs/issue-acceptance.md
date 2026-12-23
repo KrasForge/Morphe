@@ -1,7 +1,7 @@
 # Issue acceptance audit
 
 Acceptance is based on source, tests and qualification, not the presence of milestone scaffolding.
-Current audit: 68 implemented leaf issues; 8 partial.
+Current audit: 69 implemented leaf issues; 7 partial.
 
 Issue comments retain the exact acceptance evidence and remaining work. OS, electrical and manufacturing guarantees are limited to each documented check scope.
 
@@ -67,8 +67,9 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#59](https://github.com/KrasForge/Morphe/issues/59) | First-order Johnson, white amplifier and converter noise uses explicit bandwidth/output gains and independent-source assumptions, with reference-calculation tests. [src/morphe/engineering/audio.py](../src/morphe/engineering/audio.py) [tests/test_m5.py](../tests/test_m5.py) |
 | [#60](https://github.com/KrasForge/Morphe/issues/60) | Cited op-amp operating-envelope checks cover supply, common mode, swing, GBW and known stable-gain/capacitive-load limits; unknown stability is unresolved. [src/morphe/engineering/audio.py](../src/morphe/engineering/audio.py) [tests/test_m5.py](../tests/test_m5.py) |
 | [#61](https://github.com/KrasForge/Morphe/issues/61) | Package-specific device adapters validate dedicated/reserved/configuration/clock pins, reciprocal differential pairs and VREF requirements. Vendor datasets are not bundled. [src/morphe/engineering/fpga_device.py](../src/morphe/engineering/fpga_device.py) [tests/test_m5.py](../tests/test_m5.py) |
+| [#62](https://github.com/KrasForge/Morphe/issues/62) | Cited rail order, ramp windows, partial-power times and discharge limits are compared with observed rails in both directions; contradictory declarations are found and named, and unobserved rails are SKIP. [src/morphe/engineering/sequencing.py](../src/morphe/engineering/sequencing.py) [tests/test_sequencing.py](../tests/test_sequencing.py) |
 | [#64](https://github.com/KrasForge/Morphe/issues/64) | Exact part/package device decoupling rules carry cited rail/pin requirements and placement limits; absent or mismatched rules do not pass. [src/morphe/engineering/fpga_device.py](../src/morphe/engineering/fpga_device.py) [tests/test_m5.py](../tests/test_m5.py) |
-| [#68](https://github.com/KrasForge/Morphe/issues/68) | Working stdio MCP exposes 17 implemented pure-data checks in bounded workers and denies source-file/mutation operations; broader proposed API design remains #67. [src/morphe/verifier/__main__.py](../src/morphe/verifier/__main__.py) [tests/test_m5.py](../tests/test_m5.py) |
+| [#68](https://github.com/KrasForge/Morphe/issues/68) | Working stdio MCP exposes 18 implemented pure-data checks in bounded workers and denies source-file/mutation operations; broader proposed API design remains #67. [src/morphe/verifier/__main__.py](../src/morphe/verifier/__main__.py) [tests/test_m5.py](../tests/test_m5.py) |
 | [#69](https://github.com/KrasForge/Morphe/issues/69) | Locked Python 3.12/3.13 pytest/Ruff CI runs core tests with explicit optional integration skips. [.github/workflows/ci.yml](../.github/workflows/ci.yml) [tests/test_foundation.py](../tests/test_foundation.py) |
 | [#70](https://github.com/KrasForge/Morphe/issues/70) | Fedora CI installs qualified KiCad 10 and exercises actual parser/ERC/DRC/export success and error fixtures; mocks are separate. [.github/workflows/kicad.yml](../.github/workflows/kicad.yml) [tests/test_m1.py](../tests/test_m1.py) |
 | [#71](https://github.com/KrasForge/Morphe/issues/71) | Real ngspice measurement, limit and aborted-analysis checks run in native CI; unavailable optional tools are explicit skips elsewhere. [tests/test_spice_workflows.py](../tests/test_spice_workflows.py) [.github/workflows/kicad.yml](../.github/workflows/kicad.yml) |
@@ -85,8 +86,7 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#35](https://github.com/KrasForge/Morphe/issues/35) | One native-text datasheet table probe and recommendations exist; annotated multi-document/scanned/revision corpus and extraction-accuracy evaluation are absent. |
 | [#45](https://github.com/KrasForge/Morphe/issues/45) | Grid counterexamples and a literature discussion exist; evaluation of reference transitions and frequency-dependent geometric methods against real board/plane data remains. |
 | [#46](https://github.com/KrasForge/Morphe/issues/46) | A benchmark design and research recommendation exist; agent-directed versus general-routing experiments on reproducible boards have not been run. |
-| [#62](https://github.com/KrasForge/Morphe/issues/62) | Rail order and observed delays exist; ramp windows, discharge and partial-power constraints plus contradiction fixtures are missing. |
 | [#63](https://github.com/KrasForge/Morphe/issues/63) | Declared flash/interface/strap checks exist; reconciliation against the actual pin plan and boot wiring is missing. |
 | [#65](https://github.com/KrasForge/Morphe/issues/65) | Top/bottom/isometric PNGs and receipts work; explicit missing-3D-model flags and complete layer/camera/origin metadata remain incomplete. |
 | [#66](https://github.com/KrasForge/Morphe/issues/66) | A substantive supplementary rubric exists; known-defect visual fixtures and evaluation evidence have not been produced. |
-| [#67](https://github.com/KrasForge/Morphe/issues/67) | The 17 implemented tool schemas are documented; complete proposed schemas/contracts for unimplemented pin-type, footprint-match, mounting-clearance and high-current tools are absent. |
+| [#67](https://github.com/KrasForge/Morphe/issues/67) | The 18 implemented tool schemas are documented; complete proposed schemas/contracts for unimplemented pin-type, footprint-match, mounting-clearance and high-current tools are absent. |
