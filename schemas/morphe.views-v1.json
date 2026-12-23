@@ -1,0 +1,280 @@
+{
+  "$defs": {
+    "Camera": {
+      "additionalProperties": false,
+      "description": "Everything that decides how a board is seen. The command line follows from it.",
+      "properties": {
+        "background": {
+          "default": "transparent",
+          "enum": [
+            "transparent",
+            "opaque"
+          ],
+          "title": "Background",
+          "type": "string"
+        },
+        "height_px": {
+          "default": 600,
+          "exclusiveMinimum": 0,
+          "title": "Height Px",
+          "type": "integer"
+        },
+        "image_axes": {
+          "minLength": 1,
+          "title": "Image Axes",
+          "type": "string"
+        },
+        "layers": {
+          "const": "follow_plot_settings",
+          "default": "follow_plot_settings",
+          "title": "Layers",
+          "type": "string"
+        },
+        "projection": {
+          "default": "orthographic",
+          "enum": [
+            "orthographic",
+            "perspective"
+          ],
+          "title": "Projection",
+          "type": "string"
+        },
+        "quality": {
+          "default": "basic",
+          "enum": [
+            "basic",
+            "high"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "rotate_deg": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rotate Deg",
+          "type": "array"
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "width_px": {
+          "default": 800,
+          "exclusiveMinimum": 0,
+          "title": "Width Px",
+          "type": "integer"
+        },
+        "zoom": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "side",
+        "image_axes"
+      ],
+      "title": "Camera",
+      "type": "object"
+    },
+    "View": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "$ref": "#/$defs/Camera"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "camera"
+      ],
+      "title": "View",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "board": {
+      "title": "Board",
+      "type": "string"
+    },
+    "board_sha256": {
+      "title": "Board Sha256",
+      "type": "string"
+    },
+    "drill_origin_mm": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Drill Origin Mm",
+      "type": "array"
+    },
+    "grid_origin_mm": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Grid Origin Mm",
+      "type": "array"
+    },
+    "layers_hidden": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Layers Hidden",
+      "type": "array"
+    },
+    "layers_shown": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Layers Shown",
+      "type": "array"
+    },
+    "models_drawn": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "description": "Reference: model file: SHA-256",
+      "title": "Models Drawn",
+      "type": "object"
+    },
+    "models_exempt": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Reference: reason given by the caller",
+      "title": "Models Exempt",
+      "type": "object"
+    },
+    "models_missing": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Reference: reason",
+      "title": "Models Missing",
+      "type": "object"
+    },
+    "outline_mm": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Smallest and largest corner of Edge.Cuts in the coordinates of the board file",
+      "title": "Outline Mm"
+    },
+    "schema": {
+      "const": "morphe.views-v1",
+      "default": "morphe.views-v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "views": {
+      "additionalProperties": {
+        "$ref": "#/$defs/View"
+      },
+      "title": "Views",
+      "type": "object"
+    }
+  },
+  "required": [
+    "board",
+    "board_sha256",
+    "tool_version",
+    "outline_mm",
+    "drill_origin_mm",
+    "grid_origin_mm",
+    "layers_shown",
+    "layers_hidden",
+    "models_drawn",
+    "models_missing",
+    "models_exempt",
+    "views"
+  ],
+  "title": "ViewSet",
+  "type": "object"
+}

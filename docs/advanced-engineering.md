@@ -137,8 +137,20 @@ separated solids with known 500 mm³ overlap and 2 mm clearance. Geometry comple
 connector mating space, cable bends and tolerances still require review. FreeCAD remains
 an optional unqualified integration; OpenCascade is the qualified geometry backend here.
 
-`kicad.visual.render_board` generates top, bottom and isometric PNGs using KiCad 10 and
-records hashes/source receipts. Manufacturing Gerber rendering uses explicit Gerbonara
+`kicad.visual.render_board` generates top, bottom and isometric PNGs using KiCad 10. Next to them
+it writes `renders.json` with the check results and `views.json` (schema `morphe.views-v1`) with
+what is needed to read the images:
+
+- hash of the board file and version of KiCad
+- camera of each view, and the direction of the board axes in it. The bottom view is mirrored
+- outline, drill/place origin and grid origin in millimetres of the board file
+- layers that KiCad shows. It follows the plot settings of the board; a hidden copper, mask,
+  silkscreen or outline layer gives WARN, because a clean image would prove nothing
+- 3D models that are drawn, with hashes, and those that are missing. KiCad leaves a missing model
+  out without an error, so it gives WARN here. `exemptions` names parts that need no model
+
+Without KiCad 10 there is a single ERROR `visual.pcb.renderer` and no image. Pixel positions are
+not recorded: KiCad centres the view on everything it draws, not on the outline. Manufacturing Gerber rendering uses explicit Gerbonara
 layer mappings. Artifact-generation PASS is not visual approval. Use the
 [visual rubric](../skills/pcb-red-team/references/visual-review.md) and retain view/layer/
 revision identity. Empty native fixtures qualify the tool path, not populated-board quality.
