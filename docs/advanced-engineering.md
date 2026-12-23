@@ -152,7 +152,8 @@ what is needed to read the images:
 Without KiCad 10 there is a single ERROR `visual.pcb.renderer` and no image. Pixel positions are
 not recorded: KiCad centres the view on everything it draws, not on the outline. Manufacturing Gerber rendering uses explicit Gerbonara
 layer mappings. Artifact-generation PASS is not visual approval. Use the
-[visual rubric](../skills/pcb-red-team/references/visual-review.md) and retain view/layer/
+[visual rubric](../skills/pcb-red-team/references/visual-review.md), record the review as
+`kicad.visual_review.VisualReview` ([evaluation](research/visual-review.md)) and retain view/layer/
 revision identity. Empty native fixtures qualify the tool path, not populated-board quality.
 
 See the [verifier MCP API](pcb-verifier.md) for check schemas and the bounded CLI. The

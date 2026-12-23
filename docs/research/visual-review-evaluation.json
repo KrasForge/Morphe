@@ -1,0 +1,282 @@
+{
+  "tool_version": "10.0.6",
+  "seed": 2729227174,
+  "reviewer": "Claude Opus 5.6, images only, one pass",
+  "conditions": "The reviewer wrote the generator and knew the list of possible defects, but not which case has which. The key was opened after this file was written.",
+  "images": "Top at 800x600, bottom and isometric reduced to 400x300, on one sheet",
+  "in_every_case_but_11": "The label U1 touches the body of the capacitor above it",
+  "cases": [
+    {
+      "case": "case-01",
+      "defect": "detour-under-part",
+      "category": "routing",
+      "objects": [
+        "RX"
+      ],
+      "visible": false,
+      "drc_new": {
+        "error:shorting_items": 1,
+        "error:solder_mask_bridge": 1
+      },
+      "seen": {
+        "category": "routing",
+        "objects": [
+          "U1"
+        ],
+        "note": "The lowest data track jogs to the next pin and continues under U1"
+      }
+    },
+    {
+      "case": "case-02",
+      "defect": "label-tiny",
+      "category": "silkscreen",
+      "objects": [
+        "U2"
+      ],
+      "visible": true,
+      "drc_new": {
+        "warning:text_height": 1,
+        "warning:text_thickness": 1
+      },
+      "seen": {
+        "category": "silkscreen",
+        "objects": [
+          "U2"
+        ],
+        "note": "Label above U2 too small to read"
+      }
+    },
+    {
+      "case": "case-03",
+      "defect": "connector-backwards",
+      "category": "connector-direction",
+      "objects": [
+        "J1"
+      ],
+      "visible": true,
+      "drc_new": {
+        "warning:lib_footprint_mismatch": 1
+      },
+      "seen": {
+        "category": "connector-direction",
+        "objects": [
+          "J1"
+        ],
+        "note": "Connector body points into the board and covers its tracks"
+      }
+    },
+    {
+      "case": "case-04",
+      "defect": "clean-value-label",
+      "category": null,
+      "objects": [],
+      "visible": false,
+      "drc_new": {},
+      "seen": {
+        "category": null,
+        "objects": [],
+        "note": ""
+      }
+    },
+    {
+      "case": "case-05",
+      "defect": "clean",
+      "category": null,
+      "objects": [],
+      "visible": false,
+      "drc_new": {},
+      "seen": {
+        "category": null,
+        "objects": [],
+        "note": ""
+      }
+    },
+    {
+      "case": "case-06",
+      "defect": "detour",
+      "category": "routing",
+      "objects": [
+        "SDA"
+      ],
+      "visible": true,
+      "drc_new": {
+        "error:clearance": 2,
+        "error:tracks_crossing": 2,
+        "error:unconnected_items": 1,
+        "warning:track_dangling": 1
+      },
+      "seen": {
+        "category": "routing",
+        "objects": [
+          "U1",
+          "U2"
+        ],
+        "note": "Track from U1 to U2 makes a long loop and crosses another track on the same layer"
+      }
+    },
+    {
+      "case": "case-07",
+      "defect": "label-mirrored",
+      "category": "silkscreen",
+      "objects": [
+        "HOST"
+      ],
+      "visible": true,
+      "drc_new": {
+        "warning:mirrored_text_on_front_layer": 1
+      },
+      "seen": {
+        "category": "silkscreen",
+        "objects": [
+          "HOST"
+        ],
+        "note": "Mirrored text on the front"
+      }
+    },
+    {
+      "case": "case-08",
+      "defect": "part-over-hole",
+      "category": "obstruction",
+      "objects": [
+        "C14",
+        "H1"
+      ],
+      "visible": true,
+      "drc_new": {
+        "error:clearance": 1,
+        "error:courtyards_overlap": 1,
+        "error:hole_clearance": 3,
+        "error:npth_inside_courtyard": 1,
+        "error:pth_inside_courtyard": 1,
+        "error:solder_mask_bridge": 3,
+        "error:starved_thermal": 1,
+        "error:unconnected_items": 1,
+        "warning:hole_to_hole": 1,
+        "warning:track_dangling": 1
+      },
+      "seen": {
+        "category": "obstruction",
+        "objects": [
+          "C14",
+          "H1"
+        ],
+        "note": "Capacitor covers part of a mounting hole; its old track ends in nothing"
+      }
+    },
+    {
+      "case": "case-09",
+      "defect": "part-at-odd-angle",
+      "category": "placement",
+      "objects": [
+        "C2"
+      ],
+      "visible": true,
+      "drc_new": {
+        "error:clearance": 1,
+        "error:courtyards_overlap": 1
+      },
+      "seen": {
+        "category": "placement",
+        "objects": [
+          "C2"
+        ],
+        "note": "One part turned by about 30 degrees, nearly touching its neighbour"
+      }
+    },
+    {
+      "case": "case-10",
+      "defect": "parts-overlap",
+      "category": "overlap",
+      "objects": [
+        "C2",
+        "R1"
+      ],
+      "visible": true,
+      "drc_new": {
+        "error:clearance": 1,
+        "error:courtyards_overlap": 1,
+        "error:shorting_items": 1,
+        "error:solder_mask_bridge": 1,
+        "error:unconnected_items": 1,
+        "warning:track_dangling": 1
+      },
+      "seen": {
+        "category": "overlap",
+        "objects": [
+          "C2",
+          "R1"
+        ],
+        "note": "Two bodies in one place"
+      }
+    },
+    {
+      "case": "case-11",
+      "defect": "label-under-part",
+      "category": "silkscreen",
+      "objects": [
+        "U1"
+      ],
+      "visible": true,
+      "drc_new": {},
+      "seen": {
+        "category": "silkscreen",
+        "objects": [
+          "U1"
+        ],
+        "note": "U1 has no visible label"
+      }
+    },
+    {
+      "case": "case-12",
+      "defect": "capacitor-far-away",
+      "category": "placement",
+      "objects": [
+        "C1"
+      ],
+      "visible": true,
+      "drc_new": {
+        "error:unconnected_items": 2,
+        "warning:track_dangling": 1
+      },
+      "seen": {
+        "category": "placement",
+        "objects": [
+          "C1"
+        ],
+        "note": "Lone part without tracks far from U1; a via above U1 has no part"
+      }
+    },
+    {
+      "case": "case-13",
+      "defect": "pads-swapped",
+      "category": "routing",
+      "objects": [
+        "U2"
+      ],
+      "visible": false,
+      "drc_new": {
+        "error:shorting_items": 2,
+        "error:solder_mask_bridge": 2,
+        "error:unconnected_items": 2
+      },
+      "seen": {
+        "category": null,
+        "objects": [],
+        "note": ""
+      }
+    },
+    {
+      "case": "case-14",
+      "defect": "clean-other-text",
+      "category": null,
+      "objects": [],
+      "visible": false,
+      "drc_new": {},
+      "seen": {
+        "category": null,
+        "objects": [],
+        "note": ""
+      }
+    }
+  ]
+}
