@@ -21,7 +21,7 @@
 | Manufacturing | Profile/schema rules, native stackup/BOM parity, two-phase manifests, artifact approval, real optional STEP collision and Gerber/PCB rendering | Actual manufacturer capability qualification; FreeCAD MCP is qualified only for the pinned local subset |
 | morphe-mcp | Six tools over HTTP with tokens or stdio; works on digest-named copies, answers within 2 KiB; a scripted client resolves a seeded collision in three turns from the answers alone | The same with a live model |
 | OCI image | All tools and libraries, inputs pinned; exports and signs the reference node with `--network=none`; receipt check for Praxis | A run in a cluster; identical image digests of two builds |
-| Verifier MCP | 18 bounded pure-data checks with no source-file or mutation API | Automatic native extraction for every proposed check |
+| Verifier MCP | 19 bounded pure-data checks with no source-file or mutation API | Automatic native extraction for every proposed check |
 | CI | Python 3.12/3.13 and Fedora real KiCad/ngspice/render/geometry jobs | Reproducible live supplier or GUI server in CI |
 
 FreeCAD 1.1.3 GUI/console and STEP/native round trips are now locally qualified; a pinned subset of its MCP
