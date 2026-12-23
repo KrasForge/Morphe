@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:057b32083e72e88570b901d660a47ece08362302ea65cf5cc3128a2600e4949f",
+  "claims": [
+    {
+      "id": "claim_9a3261697e1249a0bdc9c9cf6776a354",
+      "statement": "Python 3.12 or newer is required and optional extras are defined for development, geometry, visual, server and science.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L1-L34",
+          "version": "repo-lines-v1:sha256:7a37b777e3903afd2468cf19c67e3bddaadd38b0d96a33af6753c8cbbd6f6780:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxOTU1NzM2MjQ1NmEyODQ4NzI4ZWMyMzQ3ODE5MzRmYjI5NjEzODdkNDVhY2IzYzU5MGE4MDY3ZDFhMTE1ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkN2RkYTNhMDVjYzdkNWY1ZWQ2NjY4MjkxMDZiYjEyNjk4OGZlODRmYTk5OWVmMDMwYWRmOTdlMWM0OGFkZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbb57e1cfb6f4eb0961d391961814dbf",
+      "statement": "The stress workflow turns a missing solver into a failure through MORPHE_REQUIRE_FEA.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_fea.py#L37-L42",
+          "version": "repo-lines-v1:sha256:cad4ef7d1609b6359f680d3adecb4718c59403f1e223ce644eb765cb22129c5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNmMzY2YjliZDlhOGQwZjM0MGEyYmMwYmUxZTIyZWVhMjA1NjhkZDc4YTQ1MjgxYjcyMWIzMGYyMmQwODdmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ0ODNmNDdiYWI3ODUzYWJmYzZkMzVlNjJlZWZmOTExYTExOTE0ODJmYWM4NmI5ZmE5MjU1NjgxMjVkMTM0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2YxOTAxYWU4OTc4MzVhNjYyMDZlMGQ3MGRlMTY4MmQ5ZTUzYTA2MjE0MTY1Yjg3MDIzMzJjZjhmZTAwZGFmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg1YzQ3N2Y5OGIwOWNjMTZiZWUyNGNlMTFmY2Q3YWZkMzhmYzJiMDlmY2QwZGZhYWVmMDg2OWJjNTBhN2NjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_31db6f0cc6044498a2a8887532f775ab",
+      "statement": "Sabotage tests require the reference node to export with every check passing.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_sabotage.py#L39-L60",
+          "version": "repo-lines-v1:sha256:166c04dde6bdea85aaff8e02be90989d523bca9dd5719a41e9ca0f3296d1b5a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZDRlOWVlYjc5NWE2YzE0YjEyZWM3OGM3ZmZhNzg1OGRjNGJkNDNlNDljNmMxMTQ5M2JmNDI1ZTA2NDE4MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNGJhZTE0N2M2ODZiNmNlMTI5MDZjMjZkM2Y4NTQ4ZDRhNDZhN2UzMjBhNWFiZGE4ZTg3NzA3MWQxZDU1ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYWNlMDg3OWI3OWUzMzFkMGNlMmU1OTRiMzgyNjFmMTU5Zjk3MjRjMDNkYjdhMjJiOWEyYjU2ODI1ZDcyMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZmY1NGY0MGUwNjRjMzczNzU2NTBhMDRlNmQ3NDBhNzcyZDAwZmExYTg2MDcwZmVmMTE4MjJhYWFiNjYzNDkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

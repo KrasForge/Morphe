@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9b9257791eb6e2f0959b7e801e9d40a9327c18b166db08e91f96af7a0fe7e6cf",
+  "claims": [
+    {
+      "id": "claim_1892e8f6d31e43d1a1015d6f852b79cf",
+      "statement": "A token file that is broken lets nobody in, and a changed file counts at once.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/server/access.py#L59-L111",
+          "version": "repo-lines-v1:sha256:7003b1e7a4f0d002c647a3483eca24b5ff17ae7c1946b7ff4a2c8e9908bb83c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYjUxY2RhNWRlZjlhZDM1YmI3ZDFmMGM2Y2JjMjFmODYzNzZhMmIxNDkwN2QxMjI3NmFkNGI1OGY2ZGNiMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMDBiMTMzZTQ1MWZiZDc4OGQ1NDVlMDIxOTMyOTNiOTMxNTY2MjczZWIxNGU2MDllMjU3ZGZkN2M3N2NjNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1OTE4ZTMyNDg3ZWUyMTA5MDM1ZGI5YWY4ODA4ODcwM2I3ZGQxOTJmM2I1ZDI2MjNkYmQ5ZGE0MzY3YzNjOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMzgxNDg3OGM3OTc4MjQ5MDQ4YjdlOTQyMDlkYzdjZWI1NjdkOWVjYTgwMjNiNmVmYzY3ZDQ5MGVlOWZjOWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2d6a3b82b2d4133b663df5c988905ac",
+      "statement": "Tool calls are recorded in the audit log before they run.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/server/__init__.py#L49-L76",
+          "version": "repo-lines-v1:sha256:ead69b6e2b777cff45d0250c9cc80b92e01eb8e19c916aa2125660edf1d02597:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNGQ4NWFjY2FkODc5NDFiNTdiZWYyNGFjNDE5NmU5NDM3M2NjYTk5OWM4ZTlkNzIwMDg5Y2Q3NDlmNDI0NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4Nzc5YTYzOWRmZWNlMmI2MjA2ZjNjYmFlMjI5NDM0NzgzOGE1OGU4MDEwMzhlODlmYTBmMjE1NzNlZDFjZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MDYwNGUzZjY4MjE3NDk4YmFmYTdmOGE3ZjdmMzcwMmJiNjM3MDg5YTcxNTQ4NGUzOWFmNjllZWM2NjJkZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjBlNTU0NTQ0OTY2ZTQ0OTZlY2JmODQwYzE5OTE3MzI5OGUxYzAxOWRmYWM2Yjg0Mjg1NGM4YmRiMGU3OGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3ca73abdcd54af6bd8925127a886c81",
+      "statement": "Packed fabrication files are always reported with approved set to false.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/server/tools.py#L162-L176",
+          "version": "repo-lines-v1:sha256:c3ab43bac7749bf69c5a3dd9701c0a9fe4aca337aa4de9f81509cfc43c86ad7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZGEzZWExMTc0YjNhNTI1YWMwZDFmMjg3OGZlNTkxNzU0ZDYwYjcwY2RmNjM1OTZiNzI2Y2IzZGNkNGQ1YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYmQxM2YyYTdhNzc4MjI4NmUzYTkxNDVkNWY2NzQzMGJiNWVjZDlkYTM4ZDIwODE4Mjk2YWZkMDE2NzQ2ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMTRkYjE0MjI2MmU3OGRlNjUxZmRiMzI1ZDM3NWY5Yjg4YzVjY2E2YmU4MTUxZDM4Nzc1MzYwNGE2ZjA5ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c86d1f338c74acda558cb0f060ce363",
+      "statement": "Candidates may change only parameters that the manifest already names, with values of the same type.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/server/store.py#L27-L49",
+          "version": "repo-lines-v1:sha256:1f4002be8f74bacfc2bd10d4e2f4a8e7fd848aebc175a1853d076c514c8a433d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyN2EyNzU1NDU0MDAzNWZkZDFjMzM3YWJlZDhlOWRmMDhiOTZjNzgzNWMxYjU4YTQzOTZjMzI1YzZmNGRkZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NDlmMWY2MzAyYzQzMDY1ZDJmMjY1MzgwODQ2MmM5M2RiYWUxNTMyOTViOWVlYTdkNGNhZTU5MjM0MDFiODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMjk1Zjc1ZDFmYjAxYTIxNWM0NjE1NDhmNDYyYzVkNDUyMmU4MjNlYmFmMjljZjcxNjdlNjU5NzgwZDZkY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1Y2JlNDUxODIyZDZhNDMzY2M5YWZmZDAwMmFhNzE3ZTljNmM1NWZiMGZkYjNiYTI5YzkxYjFlOTZiNWU4YmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88959c367e2047aa81269f6a4c66be82",
+      "statement": "The verifier runs each call in a worker process with a 15 second timeout.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/verifier/__main__.py#L13-L43",
+          "version": "repo-lines-v1:sha256:dd0fe5e5000f400f1a1b00eaeba8de7aa25c4c72ab7a229bd9b295fa279771f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNDM3MDU3MTQxNmE1YjJhNjdiNWU0ODQ2NzljMzZkMzVlYTNmMmVlZjViYWMwMzE2NGQyZWQyYmE2MmY1OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1OGMxNzc5ZWI1ODFiODk4OWMzODYyODE0YWFkNzFkNzE0MDAzNTkzOWZmM2FhNTlkMjliOGUxZjVjMjMzYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2JkNjZlMmJiNzFmM2I4YTkyNDA2NGJiZjdiMDdjNTkwM2E3NzNmYTRmOGMzNTQ2MDYwMzg2NjcxZDNhNzMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

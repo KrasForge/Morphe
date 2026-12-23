@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a147b00fd8831fd88b5b9a9db326508b4e77e9222eb6ffaa0fa9bd0da8932817",
+  "claims": [
+    {
+      "id": "claim_c98ab5bf9c8242b8a047a218d78bbb66",
+      "statement": "A cited rating needs a page or section and a quote that contains the value.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/bom/ratings.py#L17-L30",
+          "version": "repo-lines-v1:sha256:76b6fa27862f9e521a9a28f307774d0e4eea427ef45fb896ce95853a7024f276:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMWU0OTBlZWYzODI1M2UyMzU0YWJhMmU3OWFmNzAzNjJmNGEyMzkyZWY5NzE4MDA4MTI1MzM3NWMxOTc5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWIwOTBiY2QxNjIwZmE2MmVhZWUxNTdhNzRmY2E2MzVhYTI5ZTEyY2JmZmQ2MThiNTc5MmQ4N2JjMDNhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YmI3ZWUzMzg5YmNlYzEyNjRlYTllODZlMDU4NDY2YTNkNzUwYWM0ZDNmNzI0NmI5NjUyNzBjNzcyMzlhYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYzExOWNkMjAwMDdhOGRjMDZlYWRmODc0NjM5NmYwYjFjMjM5MmU1ZGJmZjY2NjM1ZmU3OGJlNWZlNmQzMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17d2ed7a6d8c4ffa9a10a31e1e860e93",
+      "statement": "Quotes are compared with the document only for text formats, not for PDF.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/bom/ratings.py#L90-L109",
+          "version": "repo-lines-v1:sha256:4fbfddec7a17df2687b7c03abef928ea63042ec9089d72b2d12d54e306a3b771:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOWQwZjJkYTdmZGI3NWVkZTdlZDY4Y2Q2ZmM3YmUxZTc4NWU1MGUzMjQ0ODkwZWMyOWIyYTE4YThjZDU0ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4ZjU1MTFlM2UxMDMwODkwNDEwMDA0MjhmNGJhNmNlN2EwODgzNGNlODc3NjFiMDgwNmYyYjVjODJmYTFjYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMDRkN2I0OWQ2OTBlM2E4MWU5ZDNlNDM4NmZjMjlkMTIxMDhhMjA1ZGIyZjhkOThjYzdmNWQ1MGNiMTMwM2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad7dc658ab4c4fc5a12a404a43f61e51",
+      "statement": "Supplier lookups through JLCSearch return WARN for a found part and refuse an MPN mismatch.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/bom/jlcsearch.py#L59-L116",
+          "version": "repo-lines-v1:sha256:aa650de378194b94ed692610840c23baf48b63bb41af7635c65dd83c3da632fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMThhZTMwNmYwMTQ3ZDhiY2E1ZjdiZDdlYjIwMWIzNmM5ZjI4MGVkZTI1ZWQxYWViNjEzNWRlMWQxNTFmZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMTk0NjgxMzE2M2M5OGMyMDRmZTI4YzgxNzAyNzAyOThiODUzNzBmOTM1MWNiMzE5ZjhlZGRkOWY4MGJhY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_888a557800584261a2a3aa2db972dc97",
+      "statement": "An alternate assessment is SKIP while any criterion is unassessed and never authorizes a substitution.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/bom/alternates.py#L120-L150",
+          "version": "repo-lines-v1:sha256:68c037a384da4069aaf81de5fda0b9113dfaaba33faa24c9e401b3dc2e614a3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZTkwZDkwNzJlOTcyOGIyNDg1MGVmMjQwNmRjMjYyMWYyNmU2YzdmYTE5N2Q3NjMxMTRkMzMzMjk3ZTMyZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOTk1YzA0MjdmMWQ2OWZjYWE1NGQ4YmFlYTUzYzA2YmRkZjcyYzM0Mzk4MTE0OGUyMzdhZTgxYWExNThmYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ac4d12c69224d13ae50ad4cf1105b75",
+      "statement": "Sourcing risk warns about observations older than 24 hours by default and fewer than two independent sources.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/bom/sourcing.py#L93-L132",
+          "version": "repo-lines-v1:sha256:ed960831629d45e65600bf7960554f7388f3d5e194c77757b1763dce31d23b99:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NTY2YzQyOGVkNzJhYjc5NjBiYjAxZTc4ODAzNTg5ODUxYjc4ZWM1M2U2ZjNmNzg4OTQ1MTBkMjNiMzNiY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZGZiZjQ1M2Y3ZjFiZWJhYjcyODM2MWIwZjM5M2VlYjRjMWZiNjY4ZjllYTIyYjkxNmRhY2Y1ZGZmODFkODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

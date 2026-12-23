@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:faa4284044ab585929115377f882de7624dc84fdf9ba41c4d920b4073a5c37a5",
+  "claims": [
+    {
+      "id": "claim_f298060791fd49788558b6ea8ad3e7dd",
+      "statement": "External programs are run without a shell, with a timeout, and a missing executable is returned as an error.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/verification/process.py#L22-L68",
+          "version": "repo-lines-v1:sha256:4bf904d437f1cec01484f9f1f3a4ea28e410797ac4ba2852ae9c94cf29c19eb1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMjcxNmRjYTRkNjM4MGUzY2VjYWZhOTg0NjBhZDJkODNkNWNiNWNjZDhkYTIwNWQ3ZjczMTlkZWZjOWFmMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MTBhNmZiNzcxMWUzZTkzZDc5N2RjMjY5OTE1MmExNThjNTlhZWFlMmU0MDE0MTQwZGY4MjllZDlhNGI0ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfa9e87daf1045b8962e9fda405066c5",
+      "statement": "Every part is built in separate processes that do not receive the caller's environment.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/cad/__init__.py#L35-L126",
+          "version": "repo-lines-v1:sha256:d89e29db315307a71e9a6c53fa0d35a031440750ed1b3720dfb47827a29e4510:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZDNmZTM3M2U5NGIyYzI3ZGQyMWFkOGY5MDk4NGE0ZTFlYWVjODhhOWJhNjc1ZjIzMmJiZDEzZmRhN2ZiZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYTEwZTdjNzY1N2MwOWVjMDViMzExZTc3ODQ4MmFkN2Y2MmEwMzZlNDM2Y2ZjNmQ5MTg5MmQwMWIwODY4YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YzhmNjgxZjZiMjFiNzczYWE2ZGEwNDUyNWMxZmM4NGJiZjg3YWJkOWJmMDU2YTAyOWIwZDAyMDI1M2MxZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YjJlYTVjOTA5OGJiZDVlMzExZGZmODIyNGQ0Y2E1YmNlZDE4Y2RiNDY0Zjk4ZWFlYWUyZDE5MTBlMjcxNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88a2f48688af4ba8964c416e961c097c",
+      "statement": "The KiCad adapter works on a temporary copy and reports an error if the original design changed.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/kicad/__init__.py#L96-L181",
+          "version": "repo-lines-v1:sha256:918821c7b514f67cde7a9420cb6c7a0887b896f9c54c548f0abc2d32b831f573:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZjI3MzNiMTQ0YTFlNDg3ZGRjMzFhMGFhYjJjZjNjMmIzODg0NjczYmZlYWNkYTYyYzc3NjI0NDdjMGU4OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhZWUzZDEwYTIzZWRiMzg5YTgzMzZkMzllZDcxMWZhMmVmNDhkY2Y4ZmQ2NjM2ZmNjMTNiNjVhYmVmMzFhZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNGRjMGEyMTlhNjcyMjQ0NzhhOTg1MWUzOTViN2U4Yjc5Mzg2YzMxYTFiMTg3ZTdjNWE0YzRmODAxODYxNzYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

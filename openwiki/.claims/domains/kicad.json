@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:427baa98dfe43a45f4faba7a8c2488477926b74cc0da3d24e7bdf9cc74498c4d",
+  "claims": [
+    {
+      "id": "claim_7ec06991f8cf46aba912a9cc0a1ad7da",
+      "statement": "Only KiCad 10 is accepted.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/kicad/__init__.py#L96-L125",
+          "version": "repo-lines-v1:sha256:b322de2566f33b1388ca28e2d39402e9a1c65a79f7f7746911a8a47fd1e78740:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZjI3MzNiMTQ0YTFlNDg3ZGRjMzFhMGFhYjJjZjNjMmIzODg0NjczYmZlYWNkYTYyYzc3NjI0NDdjMGU4OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhZWUzZDEwYTIzZWRiMzg5YTgzMzZkMzllZDcxMWZhMmVmNDhkY2Y4ZmQ2NjM2ZmNjMTNiNjVhYmVmMzFhZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNTZiZTNmNmVmOWRmYjY2NTc0NmVhMmM3OGZhNzkxNzgwZGM4Yjc1M2Y4MjMwMTRkNTc2ZDIyYzdmMmQyNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6ccbd6ca34244e2a6b107139647eb0b",
+      "statement": "Checks never refill zones or save the design.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/kicad/__init__.py#L183-L201",
+          "version": "repo-lines-v1:sha256:4fbc860c032c8668f6a1ee5331b49cfaf4060bbfbca97f4d692824cea9b72c83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NWFmMDlhZGJlZGU3MjUyMjQzNmQzMWM1NjVhOTYxMDUxMDk4YjUwZTU4MmU3ZDAxYjhhMDRiNzBiNzQ1OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzN2U1MmQ5MmM2MzBmM2JiY2ZlOTg1MDAzYWMxMTIxMWM4MWQyNDZiYmRlMDQyNzgxZGRiM2E0MDUzZmFkN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZjE2MjgwY2E1M2IyZGM2MjRjM2U5OTEzYjhhNWZhZGJjODk2NTVkYzk3MTAwNWQzNGJkNTk5YzljYTYzODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0YzRkNWM3ZDE0NGVmNDRlNzhhODQ0OGRjNGNiYWZhMTAwMGQwZGU5NmI4NTFhNDEzZDk5MjE3MjBlZjU1ZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7baf28b9c59b4cd780ddf83617800b0c",
+      "statement": "A visual observation of a fault becomes FAIL only if another check fails, otherwise WARN.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/kicad/visual_review.py#L74-L100",
+          "version": "repo-lines-v1:sha256:f83f215a14d95c4481fd77bbdb3437283f7727a6688ec5297cda701ea8676d89:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWJjZDBjYzY5MTNkNGY1MWViMjFlNGY1YWZjMmU5MGY4NmQzNmE0NTBiYjQyY2IwNWM2ZjNlMGQ3MDZmOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWFlOTM3YjQxY2M4NzUzMGI2OGViZGUyMTgyNWEyMzg4YzQ5ZDU4NmFiNzY2M2Y3ZGI4Y2I2MjE5MzQ4ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ZTE3YjE5MzMwMDhkOWMzMjdlNjdmNTdmOWVlNTk0MGE1MDA5OWVlZThjNDIwODdkYmJiYWFlMjU0YmQzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YTBlZGZhOTY4YzJmYWUzNTNlOGI2NjY2NjY5MTYyMjlhNzgyMDMxM2VlNzJiY2RhY2Q4ZjJiYjgxMTk5YWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c07402028e043aea7edfc974aff3d0d",
+      "statement": "Excluded violations are reported as WARN.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/kicad/reports.py#L110-L230",
+          "version": "repo-lines-v1:sha256:2f0623daf4a529a82af0060e1e2870fca60f9ea7a5d48bbe26fd7009adae93a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxNTFlNGYzY2ViZjBiZDFlOTU0ZTUwMmJkOTIzOTEzY2I1NDUwYjAxMzc4NDBlOTQ5Y2ViY2ZiMjczZjdhYjBkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTA5YTUzYTYxOGQwMjhlMWQzMDAwYzBhN2FiY2VlY2JlNWZiMzdmNGU1MTFlZmU0NjY0M2ZhZDZlNjY4NzJmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4Y2M0YTdkMWNjNzk2YWJhM2U0NjcyMzMyN2Y1MTdlOWY4MTE5ODJkMjUwZjA3MDI5ODZlNGI1NzY0YWQ5NTg5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

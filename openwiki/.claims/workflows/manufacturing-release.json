@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b6f8879d828368bfb978bab0c1e622eddcdcbfc1bf52e28d0506614a4e39e5e2",
+  "claims": [
+    {
+      "id": "claim_883eaceab430487bbbd2c03755f53c5e",
+      "statement": "A baseline of mandatory gates is always added and a supplied gate file cannot weaken it.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/release/coordinator.py#L270-L296",
+          "version": "repo-lines-v1:sha256:aa2979a01086f42c18149a59e1951ffa743776ffd88a360a2ae77d7ab2c6cd30:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxM2JjNDZlYjUwNjBjNTRiZmRhNThhMDhkYjBhNmU2NDhlY2UyYWRhMGIyYjE1NWViNjk3NDU3ZWVkYTZjMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjZiYzEzNGJjODlmZTI0MzU0MTlhYmIzOTYyZDcyOGFkNTNhZmNmMGJiYTQ5NWJkZTUyMmM4MDQ4MDllM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MjNhNmNiN2EzYWUyZDZjNTIwMGU3YjBjZDc3MDRhNTYwMzMzYzAyOWE0MGI2MDgxOGNiOGM1YmQ3MWYzNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4Nzg0OTdiNWRhZTZhODZkOGFjNzQ2OGJkMmQyMGM2NTY3Y2U4ODIxOTZmMmQ3NjZlOGY1Yjk5NmEwNjkyNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d1415ed0a9c44db81a2e4251cdc8e76",
+      "statement": "Exports cannot be approved before they exist.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/release/coordinator.py#L297-L311",
+          "version": "repo-lines-v1:sha256:336b7f2e8427ac535e1ef757b676281c576e977307c13906c02e3f0695132d5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYzBhZWYwYzBhYWFhM2FmYWNhZmMzMjJmYmJiMmUyY2FkMjU0OWJjZDdmNGRkY2U1MjQyZWFlNjU3MWUzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZDkzNmY4NjIyMzM3ODJiZTcxMzgzNjA1NjgzN2ZmNTIzNGFjMWI2YzlhNzA4OWMwNzY2ZGNiNGE0ZjdkNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNWI3ODQ1ODg2OWNlYTQyYmU3N2RmN2Q1M2MzODQ5MWQ4YjY3NTk0ZTMwN2E5YjFjOTMxMTIzOGYxNjMxNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwOTM2ZTZjOGQ0M2ViMDljMmVmOWU3M2VhZjk1NWQ2YmI1ZGZkYWNiM2Q1YzdiMzM1OWU1MDJlZGQ5OWIzZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86bef10bb95e496195af9f27c305825a",
+      "statement": "Finalization needs approvals for gerber.review and review.final-artifacts bound to the candidate.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/release/coordinator.py#L428-L505",
+          "version": "repo-lines-v1:sha256:cabe945a7508b0d09ee235bf6b73eeaf3cb3c9650865d4717aab4280d281f524:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YzIxYmNmZDdhODA0NGE0NGZkNmEzZDBmZTUzMTk3MjRiMzRiNzYwZjNhY2ZmNGU3MzI1NzFhZjlhNGU2NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlM2QyY2Q5OGU2NWU0OGVhMDVhNjRhM2U1MTc4ZmJkMjFhMDgxZmRlMzgwZGE4Nzc0ODI5ZDEzNTM0M2Q0MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ZTU5MmMwMDk3OWU0ZjQyN2Q4NzBjZWI1ZjU5ZGQwMDAwMWMwZTJhYjczOTc5YjFiMjJmNDk1MTExYjBkNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e5c3cab935d43389c6cfcb2b61a96ed",
+      "statement": "A waiver counts only from a human issuer.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/release/attestations.py#L45-L70",
+          "version": "repo-lines-v1:sha256:b146980631ff50e1914aefa330e5b08eb05dcad8d140ebb125c30a9f2ca5e507:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNmJhMjdlY2M1NWQ3ZTkzYmNkMzczOTI2YTliZDBlNWFiODI2MzU3NzU4MjQyODRmNjQ1NTI1NTgyODM2ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0OGI2ZDQ3ZmI1NTY2YWRlNDY1YjRmZDJkZWM1NTcyZDU5NzQ2NTVlMDQzYzI5NjliMTYyYTQ0NDZjMDBmZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyM2ZhNjk1YzYwZGE0ZDNhYTlmNjJmMzY1YWU1N2Q2N2YwOWJmMWYwODM2M2E0YWU2NzA3NDk4ZGY5YzgwMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}
