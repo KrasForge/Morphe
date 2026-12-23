@@ -3,7 +3,12 @@
 import json
 from pathlib import Path
 
+from morphe.agents.change_plan import ChangePlan
+from morphe.bom.alternates import Alternate
 from morphe.bom.rollup import Bom
+from morphe.engineering.audio import AudioChain, NoiseBudget, OpAmpEnvelope
+from morphe.engineering.clocks import ClockTree
+from morphe.engineering.fpga_device import DeviceRules
 from morphe.project import Project
 from morphe.receipt import Receipt
 
@@ -12,6 +17,16 @@ SCHEMAS = {
     "morphe.bom-v1.json": Bom,
     "morphe.receipt-v1.json": Receipt,
 }
+CHECK_INPUTS = {
+    "alternate.schema.json": Alternate,
+    "audio-chain.schema.json": AudioChain,
+    "change-plan.schema.json": ChangePlan,
+    "clock-tree.schema.json": ClockTree,
+    "fpga-device-rules.schema.json": DeviceRules,
+    "noise-budget.schema.json": NoiseBudget,
+    "opamp-envelope.schema.json": OpAmpEnvelope,
+}
+DIALECT = "https://json-schema.org/draft/2020-12/schema"
 DIRECTORY = Path(__file__).parents[1] / "schemas"
 
 
@@ -19,6 +34,12 @@ def text(model) -> str:
     return json.dumps(model.model_json_schema(by_alias=True), indent=2, sort_keys=True) + "\n"
 
 
+def input_text(model) -> str:
+    return json.dumps(model.model_json_schema() | {"$schema": DIALECT}, indent=2) + "\n"
+
+
 if __name__ == "__main__":
     for name, model in SCHEMAS.items():
         (DIRECTORY / name).write_text(text(model))
+    for name, model in CHECK_INPUTS.items():
+        (DIRECTORY / name).write_text(input_text(model))

@@ -279,6 +279,7 @@ def test_alternate_requires_all_compatibility_evidence(evidence):
         candidate_mpn="B",
         candidate_manufacturer="M2",
         assessments=(),
+        no_timing_reason="Synthetic part without timing",
         design_context="Test fixture",
     )
     assert alternate.check().status == "SKIP"
@@ -290,6 +291,7 @@ def test_alternate_requires_all_compatibility_evidence(evidence):
             "pinout",
             "electrical",
             "footprint",
+            "timing",
             "thermal",
             "firmware",
             "assembly",

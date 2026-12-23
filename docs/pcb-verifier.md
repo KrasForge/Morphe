@@ -16,7 +16,7 @@ The 17 tools are:
 | check_bom | Canonical per-reference BOM items |
 | check_native_bom | BOM items and native board text for reference/value/footprint parity |
 | check_bom_sourcing | SourcingRecord and needed quantity; no live lookup |
-| check_alternate | Evidence for seven compatibility criteria; no substitution |
+| check_alternate | Evidence for eight compatibility criteria and timing against the design's budget; no substitution |
 | check_fpga_banks | Pin plan and device/package-specific bank rules |
 | check_fpga_pin_plan | Pin plan and DeviceRules for dedicated, clock, differential and VREF pins |
 | check_fpga_boot | BootPlan and DeviceRules for flash/interface/straps/pulls/header |

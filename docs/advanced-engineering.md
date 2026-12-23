@@ -25,10 +25,25 @@ Missing timing/rule information or a device-rule citation is SKIP. Declared boot
 `engineering.clocks.ClockTree` validates a graph and checks declared ratios, fanout,
 termination, jitter budgets and domain changes. It does not establish timing closure or
 clock-domain crossing correctness. `bom.alternates.Alternate` requires separate evidence
-for pinout, electrical, footprint, thermal, firmware, assembly and lifecycle compatibility.
-It never substitutes parts. `agents.change_plan.ChangePlan` records intended operations,
+for pinout, electrical, footprint, timing, thermal, firmware, assembly and lifecycle
+compatibility. It never substitutes parts. See "Timing of an alternate part" below. `agents.change_plan.ChangePlan` records intended operations,
 affected objects, checks, risks and rollback artifacts. Explicit-user-intent text must
 come from the trusted harness; a model filling that field cannot authorize itself.
+
+### Timing of an alternate part
+
+`Alternate.timing` lists each time that matters, for both parts and for the design:
+
+- `delivers`: the part produces the time, for example a propagation delay. The candidate's
+  range has to lie inside the range that the design accepts.
+- `requires`: the part needs the time, for example a setup time. The range that the design
+  provides has to lie inside the candidate's range.
+
+A violated range is a FAIL, whatever the written assessment says. A missing range, a missing
+end that the comparison needs, or a missing source is a SKIP. A part without relevant timing
+needs `no_timing_reason`; an empty list alone is a SKIP. The check compares declared numbers
+for declared conditions. It does not read datasheets, scale values to other temperatures or
+loads, or replace a timing analysis of the whole path.
 
 ## Geometry and visual artifacts
 

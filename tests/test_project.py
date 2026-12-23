@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from morphe.cli import main
 from morphe.gates import STARTER, init_project, sources, verify_project
 from morphe.project import MANIFEST, Project
-from scripts.write_schemas import DIRECTORY, SCHEMAS, text
+from scripts.write_schemas import CHECK_INPUTS, DIRECTORY, SCHEMAS, input_text, text
 
 
 def manifest(**part):
@@ -20,6 +20,8 @@ def manifest(**part):
 def test_schemas_are_current():
     for name, model in SCHEMAS.items():
         assert (DIRECTORY / name).read_text() == text(model), "run scripts/write_schemas.py"
+    for name, model in CHECK_INPUTS.items():
+        assert (DIRECTORY / name).read_text() == input_text(model), "run scripts/write_schemas.py"
 
 
 @pytest.mark.parametrize(
