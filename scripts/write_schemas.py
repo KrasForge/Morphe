@@ -12,6 +12,7 @@ from morphe.engineering.clocks import ClockTree
 from morphe.engineering.fpga_device import DeviceRules
 from morphe.engineering.sequencing import SequencingRules
 from morphe.kicad.visual import ViewSet
+from morphe.kicad.visual_review import VisualReview
 from morphe.project import Project
 from morphe.receipt import Receipt
 
@@ -31,6 +32,7 @@ CHECK_INPUTS = {
     "noise-budget.schema.json": NoiseBudget,
     "opamp-envelope.schema.json": OpAmpEnvelope,
     "power-sequencing.schema.json": SequencingRules,
+    "visual-review.schema.json": VisualReview,
 }
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
 DIRECTORY = Path(__file__).parents[1] / "schemas"

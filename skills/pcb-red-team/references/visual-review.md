@@ -22,6 +22,24 @@ mask, silk, board outline and drill outputs; compare polarity and orientation ac
 Do not infer plated status, hole tolerances or layer mapping from color alone. Parser
 warnings or missing models/layers are limitations, not clean reviews.
 
+Go through these six categories and record each one, also when nothing is seen. Read
+`views.json` first: it names the parts and layers that the images do not show.
+
+| Category | Look for | Check that does not use images |
+|---|---|---|
+| `connector-direction` | Body or opening facing into the board | Manufacturer drawing, enclosure and cable keepout |
+| `placement` | Part far from what it serves, odd angle, lone part | Net and distance rules, DRC |
+| `silkscreen` | Missing, hidden, mirrored or tiny label | Text position against bodies, DRC text rules |
+| `overlap` | Two bodies in one place | Courtyard and STEP interference |
+| `obstruction` | Part over a hole, fastener or test point | Hole clearance, mounting and tool space |
+| `routing` | Detour, loop, open end, crossing | Netlist, DRC, route length |
+
+Answer `fault`, `nothing` or `occluded` for each. Use `occluded` for everything under a part, on
+an inner layer or behind a missing model, and say what hides it. An image only nominates a fault:
+add the result of another check, or leave it unconfirmed. Exchanged nets look perfectly normal.
+Record the review as `kicad.visual_review.VisualReview`. The
+[evaluation](../../../docs/research/visual-review.md) shows what images found and missed.
+
 Write structured blocker/major/minor/observation findings with evidence, affected objects,
 explanation and remediation. State what could not be seen. Verify suspected faults in
 native connectivity/geometry, ERC/DRC, electrical calculations, BOM and mechanical models.

@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "Corroboration": {
+      "additionalProperties": false,
+      "description": "Result of a check that does not look at images: DRC, geometry, netlist, measurement.",
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARN"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "detail"
+      ],
+      "title": "Corroboration",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "connector-direction",
+            "placement",
+            "silkscreen",
+            "overlap",
+            "obstruction",
+            "routing"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "seen": {
+          "enum": [
+            "fault",
+            "nothing",
+            "occluded"
+          ],
+          "title": "Seen",
+          "type": "string"
+        },
+        "views": {
+          "items": {
+            "enum": [
+              "top",
+              "bottom",
+              "isometric"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Views",
+          "type": "array"
+        },
+        "affected_objects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Objects",
+          "type": "array"
+        },
+        "description": {
+          "description": "What is seen, or what hides it",
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "corroboration": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Corroboration"
+          },
+          "title": "Corroboration",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "seen",
+        "views",
+        "description"
+      ],
+      "title": "Observation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "views_sha256": {
+      "description": "Digest of views.json",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Views Sha256",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "title": "Observations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "views_sha256",
+    "reviewer",
+    "observations"
+  ],
+  "title": "VisualReview",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
