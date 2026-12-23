@@ -5,7 +5,7 @@ Morphe selects [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-M
 Designer MCP. It is MIT licensed, provides schematic and PCB editing, and can use
 SWIG or an experimental IPC backend. Morphe's successful local qualification covers
 only SWIG board open/read, trace creation, save and backend identification on KiCad
-10.0.0. Schematic editing, interactive IPC and all other server tools need separate
+10.0.6. Schematic editing, interactive IPC and all other server tools need separate
 qualification. The server's own success and DRC claims are not release evidence.
 
 The test added one isolated trace to a disposable outline fixture. Native readback
@@ -13,11 +13,18 @@ found the saved segment; independent `kicad-cli` DRC correctly reported its dang
 end and unapproved ignored rules. This is a negative integration control, not a board.
 
 `config/integrations/qualification.json` records the source revision, tool inventory,
-qualified operations and dependency digests. The original npm lock had six vulnerable
-runtime dependencies. The qualified lock includes compatible security updates and
-`npm audit --omit=dev` reported zero findings. The deployment manifest excludes the external development/test servers and retains
-only runtime dependencies plus TypeScript build dependencies; its complete npm audit
-also reports zero findings. The Python runtime lock excludes pip (installation uses uv).
+qualified operations and dependency digests. The locks contain the compatible security
+updates of 2026-12-23. Two findings remain without a usable fix:
+
+- zod ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)): a very large
+  input can exhaust memory. The fix exists only in zod 4, and the server declares zod 3. Only
+  Morphe's own harness talks to the server, through stdio.
+- Pillow ([GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)): a crash in
+  `ImageMath`, in every release so far. Neither the server nor Morphe uses `ImageMath`.
+
+The deployment manifest excludes the external development/test servers and retains only
+runtime dependencies plus TypeScript build dependencies. The Python runtime lock excludes
+pip (installation uses uv).
 
 ## Reproduce the installation
 
@@ -30,6 +37,17 @@ then run `npm ci --ignore-scripts` and `npm run build` in that external checkout
 Create its `venv` with `python3 -m venv --system-site-packages venv` and install
 `config/integrations/kicad-mcp-requirements.txt` using `uv pip install --python venv/bin/python`.
 Check the runtime dependency audit again when installing.
+
+Then qualify the installation, with KiCad's `kicad-cli` on the path:
+
+```sh
+python scripts/qualify_kicad_mcp.py "$MORPHE_KICAD_MCP_ROOT" NEW_OUTPUT_DIRECTORY
+```
+
+It compares the commit, both npm files and every Python version with this repository, then
+opens a disposable board, adds one trace, saves it, reads it back and runs KiCad's own DRC.
+After a change of the locks, copy the printed digests into `qualification.json`; a test
+fails while the two differ.
 
 Set `MORPHE_KICAD_MCP_ROOT` to the checkout. The launch command is:
 
