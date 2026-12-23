@@ -1,0 +1,661 @@
+{
+  "validation": {
+    "inductance_nh_per_mm": 0.762,
+    "formula_nh_per_mm": 0.7704,
+    "current_within_three_heights": 0.823,
+    "energy_differs_by": 8.9e-16,
+    "formula_within_three_heights": 0.795
+  },
+  "cases": [
+    {
+      "case": "whole plane",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        25.55,
+        23.15,
+        22.56,
+        22.55
+      ],
+      "times_reference": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "near_trace": [
+        0.375,
+        0.757,
+        0.825,
+        0.826
+      ]
+    },
+    {
+      "case": "slot across the trace, open at the ends",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.9667,
+        "path_ratio": 1.249,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        28.03,
+        25.61,
+        24.57,
+        24.55
+      ],
+      "times_reference": [
+        1.29,
+        1.11,
+        1.09,
+        1.09
+      ],
+      "near_trace": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "short slot across the trace",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.9667,
+        "path_ratio": 1.083,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        26.07,
+        23.75,
+        23.0,
+        22.99
+      ],
+      "times_reference": [
+        1.03,
+        1.03,
+        1.02,
+        1.02
+      ],
+      "near_trace": [
+        0.278,
+        0.59,
+        0.738,
+        0.738
+      ]
+    },
+    {
+      "case": "slot that ends 3 mm beside the trace",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        25.45,
+        23.15,
+        22.6,
+        22.59
+      ],
+      "times_reference": [
+        1.14,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "near_trace": [
+        0.585,
+        0.857,
+        0.904,
+        0.905
+      ]
+    },
+    {
+      "case": "slot along the trace, 2 mm beside it",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        25.84,
+        23.3,
+        22.62,
+        22.61
+      ],
+      "times_reference": [
+        1.04,
+        1.01,
+        1.0,
+        1.0
+      ],
+      "near_trace": [
+        0.356,
+        0.735,
+        0.819,
+        0.82
+      ]
+    },
+    {
+      "case": "neck far from the trace",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.9,
+        "path_ratio": 1.276,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        34.05,
+        31.35,
+        30.14,
+        30.11
+      ],
+      "times_reference": [
+        2.78,
+        1.37,
+        1.34,
+        1.34
+      ],
+      "near_trace": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "row of antipads under the trace",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.7,
+        "path_ratio": 1.028,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        26.08,
+        23.74,
+        22.91,
+        22.89
+      ],
+      "times_reference": [
+        1.04,
+        1.03,
+        1.02,
+        1.01
+      ],
+      "near_trace": [
+        0.35,
+        0.73,
+        0.814,
+        0.815
+      ]
+    },
+    {
+      "case": "trace at the edge of the plane",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        29.12,
+        25.63,
+        24.34,
+        24.31
+      ],
+      "times_reference": [
+        1.73,
+        1.12,
+        1.08,
+        1.08
+      ],
+      "near_trace": [
+        0.402,
+        0.744,
+        0.821,
+        0.822
+      ]
+    },
+    {
+      "case": "layer change, stitching via at 1 mm",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 1,
+        "nearest_stitch_mm": 1.0
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        16.03,
+        13.39,
+        11.93,
+        11.86
+      ],
+      "times_reference": [
+        1.46,
+        1.04,
+        1.03,
+        1.03
+      ],
+      "near_trace": [
+        0.224,
+        0.489,
+        0.803,
+        0.842
+      ]
+    },
+    {
+      "case": "layer change, stitching via at 5 mm",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 1,
+        "nearest_stitch_mm": 5.0
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        16.59,
+        13.95,
+        12.48,
+        12.41
+      ],
+      "times_reference": [
+        1.53,
+        1.09,
+        1.08,
+        1.08
+      ],
+      "near_trace": [
+        0.174,
+        0.463,
+        0.669,
+        0.679
+      ]
+    },
+    {
+      "case": "layer change, stitching via at 14 mm",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 1,
+        "nearest_stitch_mm": 14.0
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        17.3,
+        14.66,
+        13.18,
+        13.12
+      ],
+      "times_reference": [
+        1.58,
+        1.14,
+        1.13,
+        1.14
+      ],
+      "near_trace": [
+        0.205,
+        0.476,
+        0.776,
+        0.803
+      ]
+    },
+    {
+      "case": "layer change without a stitching via",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 1,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        -234987399066.79,
+        -126191727.1,
+        -1262453.79,
+        -114.41
+      ],
+      "times_reference": [
+        2560000000.0,
+        9310000.0,
+        109000.0,
+        9.91
+      ],
+      "near_trace": [
+        0.204,
+        0.587,
+        0.665,
+        0.665
+      ]
+    },
+    {
+      "case": "reference node, TX",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.9052,
+        "path_ratio": 1.355,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        15.17,
+        13.78,
+        13.28,
+        13.27
+      ],
+      "times_reference": [
+        1.61,
+        1.15,
+        1.12,
+        1.12
+      ],
+      "near_trace": [
+        0.187,
+        0.515,
+        0.623,
+        0.624
+      ]
+    },
+    {
+      "case": "reference node, TX, plane cut under it",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.8262,
+        "path_ratio": 2.152,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        18.98,
+        17.43,
+        16.38,
+        16.35
+      ],
+      "times_reference": [
+        2.38,
+        1.46,
+        1.39,
+        1.38
+      ],
+      "near_trace": [
+        0.051,
+        0.334,
+        0.465,
+        0.467
+      ]
+    },
+    {
+      "case": "reference node, RX",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.9082,
+        "path_ratio": 1.346,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        16.59,
+        15.02,
+        14.53,
+        14.52
+      ],
+      "times_reference": [
+        1.59,
+        1.09,
+        1.07,
+        1.07
+      ],
+      "near_trace": [
+        0.253,
+        0.598,
+        0.682,
+        0.683
+      ]
+    },
+    {
+      "case": "reference node, SDA",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        8.86,
+        8.26,
+        8.11,
+        8.1
+      ],
+      "times_reference": [
+        1.01,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "near_trace": [
+        0.441,
+        0.727,
+        0.774,
+        0.774
+      ]
+    },
+    {
+      "case": "reference node, SDA, plane cut under it",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 0.8947,
+        "path_ratio": 2.0,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        12.31,
+        11.33,
+        10.69,
+        10.67
+      ],
+      "times_reference": [
+        1.73,
+        1.39,
+        1.32,
+        1.32
+      ],
+      "near_trace": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "reference node, SCL",
+      "rules": {
+        "ground_near_both_ends": true,
+        "trace_over_copper": 1.0,
+        "path_ratio": 1.0,
+        "layer_changes": 0,
+        "nearest_stitch_mm": null
+      },
+      "frequency_hz": [
+        1000.0,
+        100000.0,
+        1000000.0,
+        100000000.0
+      ],
+      "loop_nh": [
+        8.86,
+        8.27,
+        8.11,
+        8.11
+      ],
+      "times_reference": [
+        1.01,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "near_trace": [
+        0.414,
+        0.702,
+        0.747,
+        0.747
+      ]
+    }
+  ],
+  "real_cases_with_cells_of_1.25_mm": {
+    "reference node, TX": [
+      1.13,
+      1.01,
+      1.01,
+      1.01
+    ],
+    "reference node, TX, plane cut under it": [
+      2.23,
+      1.38,
+      1.33,
+      1.32
+    ],
+    "reference node, RX": [
+      1.13,
+      1.02,
+      1.02,
+      1.02
+    ],
+    "reference node, SDA": [
+      1.01,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "reference node, SDA, plane cut under it": [
+      1.79,
+      1.4,
+      1.34,
+      1.34
+    ],
+    "reference node, SCL": [
+      1.01,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}
