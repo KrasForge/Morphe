@@ -50,6 +50,9 @@ def test_audio_headroom_and_interface_mismatch(evidence):
     stage = AudioStage(
         id="gain",
         gain_db=6.020599913,
+        gain_tolerance_db=0.1,
+        input_limits_v={"minimum_v": 0, "maximum_v": 5},
+        input_bias_v={"minimum_v": 2.4, "maximum_v": 2.6},
         input_maximum_vrms=2,
         output_maximum_vrms=2,
         input_impedance_ohm=10000,

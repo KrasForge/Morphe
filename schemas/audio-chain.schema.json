@@ -2,6 +2,7 @@
   "$defs": {
     "AudioStage": {
       "additionalProperties": false,
+      "description": "Every value that is left out is unknown: its check is SKIP, never PASS.",
       "properties": {
         "id": {
           "minLength": 1,
@@ -11,6 +12,20 @@
         "gain_db": {
           "title": "Gain Db",
           "type": "number"
+        },
+        "gain_tolerance_db": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest deviation from gain_db over parts, temperature and supply",
+          "title": "Gain Tolerance Db"
         },
         "input_maximum_vrms": {
           "exclusiveMinimum": 0,
@@ -49,12 +64,49 @@
           "type": "string"
         },
         "coupling": {
+          "description": "How the input is connected to the source",
           "enum": [
             "ac",
             "dc"
           ],
           "title": "Coupling",
           "type": "string"
+        },
+        "input_limits_v": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VoltageRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Allowed voltage to ground: the common mode of a balanced input, the terminal of an unbalanced one"
+        },
+        "input_bias_v": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VoltageRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Direct voltage that the stage sets at its AC-coupled input"
+        },
+        "output_bias_v": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VoltageRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Direct voltage to ground at the output"
         },
         "filtering": {
           "minLength": 1,
@@ -182,6 +234,25 @@
       ],
       "title": "DatasheetEvidence",
       "type": "object"
+    },
+    "VoltageRange": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_v": {
+          "title": "Minimum V",
+          "type": "number"
+        },
+        "maximum_v": {
+          "title": "Maximum V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum_v",
+        "maximum_v"
+      ],
+      "title": "VoltageRange",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -195,6 +266,18 @@
       "exclusiveMinimum": 0,
       "title": "Maximum Input Vrms",
       "type": "number"
+    },
+    "source_bias_v": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VoltageRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Direct voltage to ground at the output of the source"
     },
     "required_headroom_db": {
       "minimum": 0,

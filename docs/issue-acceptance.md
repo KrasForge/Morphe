@@ -1,7 +1,7 @@
 # Issue acceptance audit
 
 Acceptance is based on source, tests and qualification, not the presence of milestone scaffolding.
-Current audit: 67 implemented leaf issues; 9 partial.
+Current audit: 68 implemented leaf issues; 8 partial.
 
 Issue comments retain the exact acceptance evidence and remaining work. OS, electrical and manufacturing guarantees are limited to each documented check scope.
 
@@ -63,6 +63,7 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#55](https://github.com/KrasForge/Morphe/issues/55) | Exact Gerber and drill inventories reject extra/duplicate layers, missing plating categories and plating-header contradictions; source/current-invocation hashes and real native exports are tested. [src/morphe/release/artifacts.py](../src/morphe/release/artifacts.py) [tests/test_remaining_manufacturing.py](../tests/test_remaining_manufacturing.py) [tests/test_populated_release.py](../tests/test_populated_release.py) |
 | [#56](https://github.com/KrasForge/Morphe/issues/56) | Actual Gerbonara layer rendering plus separate signed artifact-review gates supplement DRC and output consistency. [src/morphe/manufacturing/visual.py](../src/morphe/manufacturing/visual.py) [tests/test_m4.py](../tests/test_m4.py) |
 | [#57](https://github.com/KrasForge/Morphe/issues/57) | Declared RMS-level convention, nominal/max levels, loaded gains, impedances/coupling/filtering and ADC/DAC full scale are modeled with evidence. [src/morphe/engineering/audio.py](../src/morphe/engineering/audio.py) [tests/test_m5.py](../tests/test_m5.py) |
+| [#58](https://github.com/KrasForge/Morphe/issues/58) | Levels follow nominal, lowest and highest gain through the chain; clipping, headroom, interface and input common-mode faults name stage, corner and place, and missing tolerances or limits are SKIP. [src/morphe/engineering/audio.py](../src/morphe/engineering/audio.py) [tests/test_audio_chain.py](../tests/test_audio_chain.py) |
 | [#59](https://github.com/KrasForge/Morphe/issues/59) | First-order Johnson, white amplifier and converter noise uses explicit bandwidth/output gains and independent-source assumptions, with reference-calculation tests. [src/morphe/engineering/audio.py](../src/morphe/engineering/audio.py) [tests/test_m5.py](../tests/test_m5.py) |
 | [#60](https://github.com/KrasForge/Morphe/issues/60) | Cited op-amp operating-envelope checks cover supply, common mode, swing, GBW and known stable-gain/capacitive-load limits; unknown stability is unresolved. [src/morphe/engineering/audio.py](../src/morphe/engineering/audio.py) [tests/test_m5.py](../tests/test_m5.py) |
 | [#61](https://github.com/KrasForge/Morphe/issues/61) | Package-specific device adapters validate dedicated/reserved/configuration/clock pins, reciprocal differential pairs and VREF requirements. Vendor datasets are not bundled. [src/morphe/engineering/fpga_device.py](../src/morphe/engineering/fpga_device.py) [tests/test_m5.py](../tests/test_m5.py) |
@@ -84,7 +85,6 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#35](https://github.com/KrasForge/Morphe/issues/35) | One native-text datasheet table probe and recommendations exist; annotated multi-document/scanned/revision corpus and extraction-accuracy evaluation are absent. |
 | [#45](https://github.com/KrasForge/Morphe/issues/45) | Grid counterexamples and a literature discussion exist; evaluation of reference transitions and frequency-dependent geometric methods against real board/plane data remains. |
 | [#46](https://github.com/KrasForge/Morphe/issues/46) | A benchmark design and research recommendation exist; agent-directed versus general-routing experiments on reproducible boards have not been run. |
-| [#58](https://github.com/KrasForge/Morphe/issues/58) | Loaded-gain/headroom and interface checks work; tolerance/corner propagation and signal-chain common-mode checking are not implemented. |
 | [#62](https://github.com/KrasForge/Morphe/issues/62) | Rail order and observed delays exist; ramp windows, discharge and partial-power constraints plus contradiction fixtures are missing. |
 | [#63](https://github.com/KrasForge/Morphe/issues/63) | Declared flash/interface/strap checks exist; reconciliation against the actual pin plan and boot wiring is missing. |
 | [#65](https://github.com/KrasForge/Morphe/issues/65) | Top/bottom/isometric PNGs and receipts work; explicit missing-3D-model flags and complete layer/camera/origin metadata remain incomplete. |

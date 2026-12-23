@@ -9,16 +9,48 @@ from morphe.datasheets import DatasheetEvidence
 from morphe.models import CheckResult, CheckStatus, StrictModel, VerificationReport
 
 
+class VoltageRange(StrictModel):
+    minimum_v: float
+    maximum_v: float
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if self.minimum_v > self.maximum_v:
+            raise ValueError("Inverted voltage range")
+        return self
+
+    def __str__(self) -> str:
+        return f"[{self.minimum_v:.6g}, {self.maximum_v:.6g}] V"
+
+
 class AudioStage(StrictModel):
+    """Every value that is left out is unknown: its check is SKIP, never PASS."""
+
     id: str = Field(min_length=1)
     gain_db: float
+    gain_tolerance_db: float | None = Field(
+        default=None,
+        ge=0,
+        description="Largest deviation from gain_db over parts, temperature and supply",
+    )
     input_maximum_vrms: float = Field(gt=0)
     output_maximum_vrms: float = Field(gt=0)
     input_impedance_ohm: float = Field(gt=0)
     output_impedance_ohm: float = Field(ge=0)
     input_mode: Literal["balanced", "unbalanced"]
     output_mode: Literal["balanced", "unbalanced"]
-    coupling: Literal["ac", "dc"]
+    coupling: Literal["ac", "dc"] = Field(description="How the input is connected to the source")
+    input_limits_v: VoltageRange | None = Field(
+        default=None,
+        description="Allowed voltage to ground: the common mode of a balanced input, "
+        "the terminal of an unbalanced one",
+    )
+    input_bias_v: VoltageRange | None = Field(
+        default=None, description="Direct voltage that the stage sets at its AC-coupled input"
+    )
+    output_bias_v: VoltageRange | None = Field(
+        default=None, description="Direct voltage to ground at the output"
+    )
     filtering: str = Field(min_length=1)
     adc_full_scale_vrms: float | None = Field(default=None, gt=0)
     dac_full_scale_vrms: float | None = Field(default=None, gt=0)
@@ -28,6 +60,9 @@ class AudioStage(StrictModel):
 class AudioChain(StrictModel):
     nominal_input_vrms: float = Field(gt=0)
     maximum_input_vrms: float = Field(gt=0)
+    source_bias_v: VoltageRange | None = Field(
+        default=None, description="Direct voltage to ground at the output of the source"
+    )
     required_headroom_db: float = Field(ge=0)
     stages: tuple[AudioStage, ...] = Field(min_length=1)
     level_convention: str = Field(min_length=1)
@@ -38,43 +73,134 @@ class AudioChain(StrictModel):
             raise ValueError("Nominal level exceeds maximum")
         if len({s.id for s in self.stages}) != len(self.stages):
             raise ValueError("Duplicate stage IDs")
-        if any(abs(s.gain_db) > 200 for s in self.stages):
+        if any(abs(s.gain_db) + (s.gain_tolerance_db or 0) > 200 for s in self.stages):
             raise ValueError("Unqualified gain magnitude")
         return self
 
     def audit(self) -> VerificationReport:
-        nominal, maximum = self.nominal_input_vrms, self.maximum_input_vrms
-        previous = None
+        """Follows the largest input signal through nominal, lowest and highest gain."""
         checks = []
+        previous = None
+        nominal_db = 0.0  # gain from the input of the chain to the input of this stage
+        tolerance_db: float | None = 0.0  # None from the first stage without a tolerance on
         for stage in self.stages:
-            gain = 10 ** (stage.gain_db / 20)
-            input_limit = min(stage.input_maximum_vrms, stage.adc_full_scale_vrms or math.inf)
-            output_limit = min(stage.output_maximum_vrms, stage.dac_full_scale_vrms or math.inf)
-            headroom = min(
-                20 * math.log10(input_limit / maximum),
-                20 * math.log10(output_limit / (maximum * gain)),
-            )
-            interface_ok = previous is None or previous.output_mode == stage.input_mode
-            # gain_db must include loading for the declared connected impedances.
-            checks.append(
-                CheckResult(
-                    check_id=f"audio.headroom.{stage.id}",
-                    name="Audio level/headroom",
-                    status=CheckStatus.PASS
-                    if headroom >= self.required_headroom_db and interface_ok
-                    else CheckStatus.FAIL,
-                    message=f"Nominal output {nominal * gain:.6g} Vrms; "
-                    f"max {maximum * gain:.6g} Vrms; "
-                    f"headroom {headroom:.4g} dB; interface compatible: {interface_ok}",
-                    evidence=(stage.evidence.model_dump_json(), self.level_convention),
-                    affected_objects=(stage.id,),
-                    source="declared loaded-gain signal chain",
+            checks.append(self._headroom(stage, nominal_db, tolerance_db))
+            checks.append(self._interface(stage, previous))
+            checks.append(self._common_mode(stage, previous, nominal_db, tolerance_db))
+            nominal_db += stage.gain_db
+            if tolerance_db is not None:
+                tolerance_db = (
+                    None
+                    if stage.gain_tolerance_db is None
+                    else tolerance_db + stage.gain_tolerance_db
                 )
-            )
-            nominal *= gain
-            maximum *= gain
             previous = stage
         return VerificationReport(results=tuple(checks))
+
+    def _result(self, stage, kind, name, faults, unknown, message) -> CheckResult:
+        return CheckResult(
+            check_id=f"audio.{kind}.{stage.id}",
+            name=name,
+            status=CheckStatus.FAIL
+            if faults
+            else CheckStatus.SKIP
+            if unknown
+            else CheckStatus.PASS,
+            message="; ".join([*faults, *unknown, message]),
+            evidence=(stage.evidence.model_dump_json(), self.level_convention),
+            affected_objects=(stage.id,),
+            source="declared loaded-gain signal chain",
+        )
+
+    def _headroom(self, stage, before_db, tolerance_db) -> CheckResult:
+        limits = {
+            "input": (stage.input_maximum_vrms, 0.0, 0.0),
+            "ADC full scale": (stage.adc_full_scale_vrms, 0.0, 0.0),
+            "output": (stage.output_maximum_vrms, stage.gain_db, stage.gain_tolerance_db),
+            "DAC full scale": (stage.dac_full_scale_vrms, stage.gain_db, stage.gain_tolerance_db),
+        }
+        faults, unknown, corners = [], [], []
+        for corner, sign in (("nominal gain", 0), ("lowest gain", -1), ("highest gain", 1)):
+            if sign and (tolerance_db is None or stage.gain_tolerance_db is None):
+                continue
+            margins = {}
+            for place, (limit, gain_db, own_db) in limits.items():
+                if limit is None:
+                    continue
+                gain_to_here = before_db + gain_db
+                if sign:
+                    gain_to_here += sign * (tolerance_db + own_db)
+                margins[place] = 20 * math.log10(limit / self.maximum_input_vrms) - gain_to_here
+            place, margin = min(margins.items(), key=lambda item: item[1])
+            corners.append(f"{corner}: {margin:.4g} dB left at the {place}")
+            for place, margin in margins.items():
+                if margin < 0:
+                    faults.append(f"Clips at the {place} with {corner}, {-margin:.4g} dB too high")
+                elif margin < self.required_headroom_db:
+                    faults.append(
+                        f"Only {margin:.4g} of {self.required_headroom_db:.4g} dB headroom "
+                        f"at the {place} with {corner}"
+                    )
+        if tolerance_db is None:
+            unknown.append("An earlier stage has no gain tolerance: corners unknown")
+        if stage.gain_tolerance_db is None:
+            unknown.append("No gain tolerance: corners unknown")
+        gain = 10 ** ((before_db + stage.gain_db) / 20)
+        corners.append(
+            f"output {self.nominal_input_vrms * gain:.6g} Vrms nominal, "
+            f"{self.maximum_input_vrms * gain:.6g} Vrms at the largest input"
+        )
+        return self._result(
+            stage, "headroom", "Audio level/headroom", faults, unknown, "; ".join(corners)
+        )
+
+    def _interface(self, stage, previous) -> CheckResult:
+        if previous is None:
+            message, faults = "First stage; the mode of the source is not declared", []
+        else:
+            message = f"{previous.id} is {previous.output_mode}, {stage.id} is {stage.input_mode}"
+            faults = [] if previous.output_mode == stage.input_mode else ["Incompatible interface"]
+        return self._result(stage, "interface", "Audio interface", faults, [], message)
+
+    def _common_mode(self, stage, previous, before_db, tolerance_db) -> CheckResult:
+        if stage.coupling == "ac":
+            bias, origin = stage.input_bias_v, "its own input bias"
+        elif previous is None:
+            bias, origin = self.source_bias_v, "the source"
+        else:
+            bias, origin = previous.output_bias_v, previous.id
+        unknown = []
+        if stage.input_limits_v is None:
+            unknown.append("No input voltage limits")
+        if bias is None:
+            unknown.append(f"The direct voltage from {origin} is unknown")
+        peak = 0.0
+        if stage.input_mode == "unbalanced":
+            if tolerance_db is None:
+                unknown.append("An earlier stage has no gain tolerance: signal peak unknown")
+            # The terminal follows the signal; the common mode of a balanced pair does not.
+            level = self.maximum_input_vrms * 10 ** ((before_db + (tolerance_db or 0)) / 20)
+            peak = math.sqrt(2) * level
+        if bias is None or stage.input_limits_v is None:
+            return self._result(
+                stage, "common-mode", "Audio input voltage", [], unknown, "Not checked"
+            )
+        limits = stage.input_limits_v
+        reached = VoltageRange(minimum_v=bias.minimum_v - peak, maximum_v=bias.maximum_v + peak)
+        faults = []
+        if reached.minimum_v < limits.minimum_v:
+            faults.append(f"{limits.minimum_v - reached.minimum_v:.4g} V below the lower limit")
+        if reached.maximum_v > limits.maximum_v:
+            faults.append(f"{reached.maximum_v - limits.maximum_v:.4g} V above the upper limit")
+        return self._result(
+            stage,
+            "common-mode",
+            "Audio input voltage",
+            faults,
+            unknown,
+            f"{stage.coupling.upper()}-coupled input reaches {reached} with the direct voltage "
+            f"from {origin}; allowed {limits}",
+        )
 
 
 class NoiseSource(StrictModel):
