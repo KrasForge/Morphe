@@ -1,0 +1,116 @@
+{
+  "router": "freerouting-2.6.0.jar",
+  "router_sha256": "a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729",
+  "boards": {
+    "clock": {
+      "general": {
+        "router_s": 8.2,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 7,
+        "track_mm": 159.3,
+        "signals_in_ground_plane_mm": 16.1,
+        "clock_vias": 2,
+        "clock_length_mm": 48.5,
+        "clock_skew_mm": 15.43,
+        "clock_beside_data_mm": 0.0
+      },
+      "directed": {
+        "router_s": 7.2,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 9,
+        "track_mm": 170.2,
+        "signals_in_ground_plane_mm": 10.8,
+        "clock_vias": 0,
+        "clock_length_mm": 54.9,
+        "clock_skew_mm": 0.01,
+        "clock_beside_data_mm": 0.0
+      }
+    },
+    "analog": {
+      "general": {
+        "router_s": 10.5,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 1,
+        "track_mm": 242.2,
+        "signals_in_ground_plane_mm": 0,
+        "input_vias": 0,
+        "input_length_mm": 27.7,
+        "input_beside_pwm_mm": 0.3,
+        "input_crossings_with_pwm": 0
+      },
+      "directed": {
+        "router_s": 8.0,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 7,
+        "track_mm": 215.6,
+        "signals_in_ground_plane_mm": 16.5,
+        "input_vias": 0,
+        "input_length_mm": 27.7,
+        "input_beside_pwm_mm": 0.0,
+        "input_crossings_with_pwm": 3
+      }
+    },
+    "buck": {
+      "general": {
+        "router_s": 9.1,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 6,
+        "track_mm": 54.1,
+        "signals_in_ground_plane_mm": 0,
+        "input_capacitor_milliohm": 3.45,
+        "output_milliohm": 9.54,
+        "switch_node_mm": 4.7,
+        "switch_node_vias": 0,
+        "feedback_mm": 8.5,
+        "feedback_beside_switch_mm": 0.0,
+        "feedback_crossings_with_switch": 0
+      },
+      "directed": {
+        "router_s": 8.5,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 6,
+        "track_mm": 63.7,
+        "signals_in_ground_plane_mm": 0,
+        "input_capacitor_milliohm": 2.32,
+        "output_milliohm": 4.79,
+        "switch_node_mm": 4.7,
+        "switch_node_vias": 0,
+        "feedback_mm": 8.5,
+        "feedback_beside_switch_mm": 0.0,
+        "feedback_crossings_with_switch": 0
+      }
+    },
+    "pair": {
+      "general": {
+        "router_s": 5.6,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 8,
+        "track_mm": 118.1,
+        "signals_in_ground_plane_mm": 43.9,
+        "pair_vias": 0,
+        "pair_skew_mm": 0.03,
+        "pair_apart_mm": 31.8,
+        "pair_length_mm": 34.5
+      },
+      "directed": {
+        "router_s": 4.9,
+        "drc": {},
+        "unconnected": 0,
+        "vias": 8,
+        "track_mm": 122.8,
+        "signals_in_ground_plane_mm": 12.3,
+        "pair_vias": 0,
+        "pair_skew_mm": 0.21,
+        "pair_apart_mm": 0.0,
+        "pair_length_mm": 34.9
+      }
+    }
+  }
+}
