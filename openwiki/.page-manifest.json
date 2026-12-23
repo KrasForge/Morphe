@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/agents/roles-and-review.md": {
+      "pageVersion": "sha256:05d307fecfe24ab61edbebdd420ed2e83667cb1b010d018fbe6b5cfd795e3f4a",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:faa4284044ab585929115377f882de7624dc84fdf9ba41c4d920b4073a5c37a5",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/concepts/verification-model.md": {
+      "pageVersion": "sha256:9bde771e5ee32941217a996d094bbf4e23cbc055ef7254299ea9053116a5fb81",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/domains/components-and-datasheets.md": {
+      "pageVersion": "sha256:a147b00fd8831fd88b5b9a9db326508b4e77e9222eb6ffaa0fa9bd0da8932817",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/domains/engineering-checks.md": {
+      "pageVersion": "sha256:0e5fb8d74c429861c901fa94159f769b5c772d6d11c58569ec60a74b786038d9",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/domains/kicad.md": {
+      "pageVersion": "sha256:427baa98dfe43a45f4faba7a8c2488477926b74cc0da3d24e7bdf9cc74498c4d",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/domains/mechanical-and-fea.md": {
+      "pageVersion": "sha256:488d96d26efdcaf7fff748cd69e13d29877e99f50d143c923d8138fd782649ad",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/integrations/mcp-servers.md": {
+      "pageVersion": "sha256:9b9257791eb6e2f0959b7e801e9d40a9327c18b166db08e91f96af7a0fe7e6cf",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/operations/development.md": {
+      "pageVersion": "sha256:057b32083e72e88570b901d660a47ece08362302ea65cf5cc3128a2600e4949f",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:0dcb0560226e9259bffdbc2d47da03440b4129369fa6d2e733e2127d1086082d",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/workflows/manufacturing-release.md": {
+      "pageVersion": "sha256:b6f8879d828368bfb978bab0c1e622eddcdcbfc1bf52e28d0506614a4e39e5e2",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    },
+    "/openwiki/workflows/project-verification.md": {
+      "pageVersion": "sha256:6c2e0342a2e71c1d1b60ec34766850b141c3623a17bb2c50b93ec48760e377d9",
+      "completedBy": "claude-code",
+      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6",
+      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
+      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba"
+    }
+  }
+}

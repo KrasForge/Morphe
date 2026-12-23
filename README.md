@@ -18,14 +18,22 @@ uv run morphe doctor                  # which external tools are there
 
 Exit codes: 0 all passed, 1 failed, 2 only warnings or skipped checks.
 
+The wiki in `openwiki/` is written by [OpenWiki](https://github.com/langchain-ai/openwiki) from source and tests.
+Do not edit its pages by hand; ask your coding agent to update it after a change.
+
 | Topic | |
 |---|---|
-| The manifest and its gates | [docs/project.md](docs/project.md) |
-| What works and what does not | [docs/capabilities.md](docs/capabilities.md) |
-| KiCad, simulation, electrical checks | [docs/kicad.md](docs/kicad.md), [docs/engineering-verification.md](docs/engineering-verification.md), [docs/advanced-engineering.md](docs/advanced-engineering.md) |
-| Two-phase release with signatures | [docs/manufacturing-release.md](docs/manufacturing-release.md) |
-| Container image without a network, Praxis | [docs/image.md](docs/image.md) |
-| Agents, MCP servers, integrations | [docs/mcp-server.md](docs/mcp-server.md), [docs/pcb-verifier.md](docs/pcb-verifier.md), [docs/integrations.md](docs/integrations.md), [docs/walkthrough.md](docs/walkthrough.md) |
-| Architecture and development | [docs/architecture.md](docs/architecture.md), [docs/development.md](docs/development.md), [AGENTS.md](AGENTS.md) |
+| Where to start | [quickstart.md](openwiki/quickstart.md) |
+| Architecture | [architecture/overview.md](openwiki/architecture/overview.md) |
+| Results, statuses and evidence | [concepts/verification-model.md](openwiki/concepts/verification-model.md) |
+| The manifest, its gates and fabrication files | [workflows/project-verification.md](openwiki/workflows/project-verification.md) |
+| Two-phase release with signatures | [workflows/manufacturing-release.md](openwiki/workflows/manufacturing-release.md) |
+| KiCad | [domains/kicad.md](openwiki/domains/kicad.md) |
+| Electrical checks and simulation | [domains/engineering-checks.md](openwiki/domains/engineering-checks.md) |
+| CAD, mechanical checks, FEA | [domains/mechanical-and-fea.md](openwiki/domains/mechanical-and-fea.md) |
+| Parts, sourcing, datasheets | [domains/components-and-datasheets.md](openwiki/domains/components-and-datasheets.md) |
+| Agents and independent review | [agents/roles-and-review.md](openwiki/agents/roles-and-review.md) |
+| MCP servers | [integrations/mcp-servers.md](openwiki/integrations/mcp-servers.md) |
+| Development, CI, container image | [operations/development.md](openwiki/operations/development.md) |
 
 The repository was called Kanon until December 2026, and its package `astra_pcb`. MIT license.

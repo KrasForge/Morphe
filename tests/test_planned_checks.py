@@ -59,8 +59,6 @@ def test_the_contract_is_complete_and_its_example_is_valid(name):
     assert all(contract.model_dump().values())
     schema = json.loads((ROOT / f"schemas/planned/{name}.schema.json").read_text())
     assert schema["additionalProperties"] is False
-    text = (ROOT / "docs/pcb-verifier.md").read_text()
-    assert f"`{name}`" in text
 
 
 @pytest.mark.parametrize("name", PLANNED)

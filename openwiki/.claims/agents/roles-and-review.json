@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:05d307fecfe24ab61edbebdd420ed2e83667cb1b010d018fbe6b5cfd795e3f4a",
+  "claims": [
+    {
+      "id": "claim_0630298f96414f91b71bbca0519f4a2c",
+      "statement": "Each agent role is limited to a fixed set of operations, no role may have a shell, and the release gate may not have a model.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/agents/roles.py#L20-L38",
+          "version": "repo-lines-v1:sha256:74793a8deeb952312ce5a73678220c6bcb5410a0377c867c8ee16c5e634627dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZjFjZGQwZjU3NDMzY2U1MDc3OTA3MjJlMmY1MWQ5NzM1NmNiZmZhN2IyNGRkN2NhMTM0NDgzMmQ0ZTUyNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNjYzMWU5ZDlmMzFjZDg2ZGNjOTFmMmRmY2RiNmFkODVjNzJkYWUzMmNmNzEyZDAyMDdmMzI3NWNlNjI5MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzM2YzMzY3ZTNhN2I0OWYwNTU5MTJlNTAyMTdkOTNjZGI5NDc0YjRmMTgxZWQ2MTczOTYzYWZlZGNmNTFiYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6d5cc3a0a5a4163bd4632bb25748768",
+      "statement": "An independent review is refused if the reviewer is the design author or if it names another reviewer, digest or revision, and a review without blockers yields WARN rather than PASS.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/agents/review.py#L27-L54",
+          "version": "repo-lines-v1:sha256:43899cd27fefc9f636e14e675759f400732c582b4bc4e7be2ab09673a0817fe1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NDgxNDI0MmYwMjI2YjI2MjRkM2U2OTY0YjY1OGVlMGQ5MTEyODY1NTg1MTE5OTc5YmVhYWRhM2Y1YTEwYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYzM1YjExZGE5ZjFkYTdkNzg3ZThjNjg1MmEyZDc5YmUyNTIyYzk5NWQ4YTIxOGZlMTYwNDk2OWUyYWM5YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1YzY3MjA1M2FjZDMxMTgxZDgzNjc3NTdiODc0NTgzZDFkZTM4NzVkMjlkNDliNDk2MzdhOGFlYjE1MDU3ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2ce10bf8716400aaf920494d9029382",
+      "statement": "The isolated reviewer call requires Linux with bubblewrap and has no fallback.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/agents/sandbox.py#L16-L28",
+          "version": "repo-lines-v1:sha256:c09c49f9abd56738141e2c71bdc31ed642d556e159d58ee916a8c27ff29e42a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYTg5MDY4NmQ4ZDQ0MjBlOTkyY2VmMGU5YTA0NGY1MmU3ODcwNGQ1MGRkMjJmZjlmMTYwMWJiMGY4ZDMzMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MTM4MjQ2YmJiMjdiYmQ2NjA1ZDg0NWY3NGM5MjMyZjdmZGVkMGNiOGRmN2ZkNTYzODNkYzVmMjBjZTRhN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNDM1NjA5NjM3Nzk3YWE1NTNhZDNkYzc4MDNjYmY5NWFhODBlYWM0OWE1MDNlNzU3ZjI4N2ZjZDlmZWU4OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmNGQzZWQ3ZWUyOGI3OTM3MWI0ODM0N2ZjNjRjNzNkZGI1YjUyZTEwNjE4YzMxZjVjODdlNDE5ZTg0NmUzNjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37f5c37d03704a6785c9d1a6d3bff0b2",
+      "statement": "Remediation refuses a stale review and moves a selected open finding only to in_progress.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/agents/review.py#L63-L108",
+          "version": "repo-lines-v1:sha256:be29757cf249eaf662d5086bd4b4daffb2713abfac03c787d48eff2761db2f43:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjAyNTk5OGFlYzU5ZDRkZWE0NGIwNjM0ZmIwZWExZDczMjVkYjc1MDRjNGJiMmY3YmNhODgwZjE0YWI0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTFkNmY4ZjQ4YTk0YTA5ODEzM2FlYjVmZmYxZTU5NjhlNjIxMmYyOTBlYjMyZDBlZjlhMzkzMDU2YjcwYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOWU4MGE4ZTM0NWY2OGIyNDdlNTM4NWU1MGQxNjRkOGNlYjMxNDNmNDI5N2FjZGUxMWUzMGZkZDI4MDJhMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMjQwYjNhZjBiZjY1YWY0MTQ4ZTFhYmZhMjY0MTk3MjhkMThiMmQ4ODRhNzQzYWU1NGQxMGU5OGU0NTEyYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2ccf01a6a514c8ea3ef9cba565053ff",
+      "statement": "The review history is a hash chain and stops automatic remediation when the same blocker is open for three consecutive reviews by default.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/agents/history.py#L14-L73",
+          "version": "repo-lines-v1:sha256:cacac998c3db9de65863f551788a979d453b549f99532e71389a0b08554e0d90:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZDczNDI1OGJlMWY0OTZmNTY4ODYwNmQ3MGQ3ZWI2OWE1OWQwMmZjZWFjYjM4OWMxMmE1YjhjMjg4NTkwODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZDgyYzQ4N2IyNTgzNzJhOTFlZWIzMmFlNWVhY2ViYTMwNmMwZWMxZmZhYmRmZTNmM2U3MmVjNjRiNmI4NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e28c35ec30d4eb9bd9d176a4e50bd24",
+      "statement": "Critical-net checking fails for nets that are unclassified or not on the board.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/agents/critical_nets.py#L55-L114",
+          "version": "repo-lines-v1:sha256:63c301e6630c4d66ee9bb85626e3c1b165501244399517adc52934a265cbfb1f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZjM2YzViOTIzNTJhMTdiZjZjZjllYmUwZjYwZmVlOWFjMGVhNmZmZjJiZThhODI3NWIwOWY5NWYyODQyNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMDE1MDk5ODRkNTU1YzdkOTNiOGY5NmYwYTUxMjkyNDhkOTc3ZGJiOGE5Y2JjYjM5NmZmMzQ2MWI2YzgzOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0e5fb8d74c429861c901fa94159f769b5c772d6d11c58569ec60a74b786038d9",
+  "claims": [
+    {
+      "id": "claim_70ab2b4e20a84acd8b8b30bbbcae70a4",
+      "statement": "Unknown commands in an FPGA constraint file are errors.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/engineering/constraints.py#L1-L5",
+          "version": "repo-lines-v1:sha256:a061e7cde1a0edd480a6d2863d529f179c11962eb8a69171a95267e6c8c6bd83:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU1MzQ0NTRjMjFhOTA4ODk4MjNmYmZlODUwZDUyNDI0OGQ2OWM4OGY5Nzk2YmQ0YWVlODI5ZmViM2Y5YzczMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM4YzI5OTlhMGU5ZTU2ZmQ5NzQ1MDU4NmY1MTkzMmQzMWM3YWRjNTg3NTdiOTlkYjlmYTNiMDA3YWNiZDMyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_49144cba20c64a1aba7378a58666e9a4",
+      "statement": "Regulator thermal checking is SKIP without a cited thermal resistance and its conditions.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/engineering/power.py#L144-L192",
+          "version": "repo-lines-v1:sha256:06f6dd7d30998a6ec57c3ac01559fb62b2f8819727770a0b40f2f5cf72bcee26:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZDVkZTg2YTFlNGQxNzQxOThiNDJjNzhmNThjY2U5MWZkMzViNGE4M2ZiYjIzZjRlOGY2ZjNmMTFlMWNkZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NjdkZTQ3MTAyMDg4MTAwMmIzMWIzNDBkMmNhNDdhNDQ1MTVhZDM2MTNiOTc3YjkzNjk1N2U4NTQ3OGNhNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNTMwZWRlNGYzZTg4MmQ2ZTg1ZTllNmE3N2JiYTI5NTk5OTk3MWU2NTk5NGU0ZTA0MWJjMDAzYjE1NzhkMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c65949b8175240908d77a7997e1716c9",
+      "statement": "ngspice runs require version 42 or newer and accept only a short list of control commands.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/simulation/__init__.py#L14-L83",
+          "version": "repo-lines-v1:sha256:0073048faff51b66c651116bb3dd7c75b2097add8739b54bb61bc7c9e1a329b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzVjNmVjYjQ3NzIxZTAyNTY3MWFjMDhhMmFiOGEwNDNjYjJiYzNiZDg2OTNjNTM1NzI4NzJmMGQ2ZjkxNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YTdiZDBjMGZiNmVhMDQwMGU2MjFmY2U4N2Y5MjhlNGI4ZTY0ZTEyMTA0MzI4ZWMzOGRjOGFkMzdjOTEyZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjOTA1OTVlMjI0M2ZlYjUwMjkwMzhmODUwYjY4YTIxNmY4Njc4ODJiNmMzMjBhNTEzMTE3NWFjZDE5YmViY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5890256e23b54a219e6e7eabc639df9a",
+      "statement": "Included SPICE models must be declared with a matching digest.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/simulation/models.py#L22-L92",
+          "version": "repo-lines-v1:sha256:3ff833f4919bc2d3b2964b8550b94920ef5487b2ff4d5b4d2019916bdd92c8c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTAyNTRjM2E4OWQwZDBkYzczMzk1OWE4ZTlkNzIwNzUyYzVmNmJmODNiN2Y3MzJmMzk4NmVjZGRmZDRmMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZDFjNjYwZTRkNzgxMmNkODY2YzI4ZGM2NDJmYWJkYmYwNzVjOWNlYzNmYzFkNzNiZmU4ZmNlNGM2ZWIwMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyN2E1YmQzMzJhNjE3YzVkY2I2NzI0NmQwNDk0YTIzMTEzMzFmMzIzMTU0MTJhMWEzNjJkOGEwOWM1MDI2MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d9b36912fb74758b5a194b70795d485",
+      "statement": "Four checks are described only as planned contracts.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/verifier/planned.py#L236-L300",
+          "version": "repo-lines-v1:sha256:5ae40fd80f8ec9168918279032aa43358b5a9929be67a10ac0cd6deae7836d1f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5Y2FkYTU2OGEwZjM4MWQ2NGZiNmQwY2NkMWMyNjY2ZmFmYjA3YjY0M2I4M2I4NjY5OTgwZGNmODMyZmU1YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzRhOWRmNzc5Yjk1NjZiMDRhZDJiOWU2Y2RkZTNiMWQ1ZTZjMWE4YzhiOTdhYjdjMjhhN2IxM2EzM2JkNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNTMwZWRlNGYzZTg4MmQ2ZTg1ZTllNmE3N2JiYTI5NTk5OTk3MWU2NTk5NGU0ZTA0MWJjMDAzYjE1NzhkMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NTllZmQ3MWYyNDIwY2MwYzdlZjRhZGFhOGFiYWQwMDI0OWFiN2ZmNWFhOTU1MzRlZjM1MDc0MWY3NmNmM2YifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

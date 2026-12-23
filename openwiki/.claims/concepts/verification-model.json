@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9bde771e5ee32941217a996d094bbf4e23cbc055ef7254299ea9053116a5fb81",
+  "claims": [
+    {
+      "id": "claim_276e7e123baf445992ee9dba4d2ca223",
+      "statement": "A report exits with 1 if it is empty or contains FAIL or ERROR, with 2 if it contains SKIP or WARN, and with 0 otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/models/__init__.py#L55-L78",
+          "version": "repo-lines-v1:sha256:d7eff64af769726c3833fd22845c053ccd277677cabccc98472f5af2ea68e4e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZDg4NDliYzlkMjdjMjE5NGI0MGNhYmFkZGU1ZTYyNDc4YWYwMDg0MzQ2YjQxNWUxY2EyOWI4MWE0NTA2OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMTY4MDljMDc1ZGIzMDllMDliYmM5YWI3ZWZlZTY5ZWZiNWY0MTliZDRkODkzMGQwMzgwNjYwMmRkMDJmZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMWYxZDljY2UxZDJlNmRiMzdhYTU5NWUwNGMyYTZlYWVkZTJkOWRkOGYyOWRmNTJhZTExOWYwZDkwNDAyNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4a3a82dd2ad4554937661ecdbc623ef",
+      "statement": "Data models refuse unknown fields and non-finite numbers.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/models/__init__.py#L10-L13",
+          "version": "repo-lines-v1:sha256:52dcc243c5abb012dfd8e9578346c2aceca4e360b356184dab04152f17f0f075:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzBjMDY0ZGMwMTI3ZWQxNDc2MzQ1ODVkN2EzMzVkMWY0ZjE4MGRiZjNmZTk2NzQxODZkN2RlZGU0NjNlODJkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdjZDM5YzBjYjMwYjUyZDM4MmRmOGNhZTk5NzYzMjhlM2VkOGQ4NzY2NWNjMDhmZjViZTdlYTYxNzZlN2FhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_803769a0b6054c15ba90f7c6544656a0",
+      "statement": "Verification of an input identity refuses files that changed or escape the root.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/models/provenance.py#L26-L40",
+          "version": "repo-lines-v1:sha256:e933efe648554cd9c30b18d79f5dd519cdacb79dd1d5530f1c9ac833d71c7c19:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNDU4Y2JhZGY4OTcyZTA0ZDJlMzllZDBkM2NiNTgyMzVhNDc5NWQ0NzQ2ZmU1ZWE0NDg4NmI1ZGJkYTBkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOTU4MmYxNjUzZGM4ZThmZGRhMDA3MjQyYWQ1ZjQyYjg5YjM2MDg1OTU4YjcxOGVmZDJmYzgyNDk4MmM5YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmZTM4ZTlhMTU5NGIwNjhmYzM5MDJlOTE1N2Y1YzhjMzVhN2U2NDIzZjAyMzc3Y2MwZDU3NDE3YTBmNzliZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1b4a502e30143f7bad6d192916e7314",
+      "statement": "Specification version 0.1 is migrated to 1.0 in memory.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/config/specification.py#L8-L21",
+          "version": "repo-lines-v1:sha256:611c4eea261de39d217e61e89af332430563faf2de0559df8ca07845da959961:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYjE5MmUyOGYwOTk4YjA3NWZlNTBjOWM5M2VmOTAzYzQzNDQ5OTdhOWFkYjM3YjQ1MWViZmFiZjU3NDNkNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Mjk5NTQ4YjA3NTc5MWNlZDJkYTkwYjFlYjIyOTQ5YWViZmY4MzExNTVmYmJiMzAwYWU1ZDlkNDUzNzVmYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMzdhMzNkMDczYWI4ZGEyOWRjNzRjZTZhODkxMzE4MThhNTJhNWMxNjVkMTZmMzFkOTkxOTk3ZjBlNjZjZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MTBmYTA4MDRhNWQ4OGI5NzE4Y2Y5MWMyNGJiNjlmMzNjNmQ3ZTlkMTlhZTFkODUzMGM1ODYzMTlkZGI4MDcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

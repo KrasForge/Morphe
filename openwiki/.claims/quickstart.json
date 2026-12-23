@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0dcb0560226e9259bffdbc2d47da03440b4129369fa6d2e733e2127d1086082d",
+  "claims": [
+    {
+      "id": "claim_8a73ca41f40a40deabea1316a100c217",
+      "statement": "morphe init, verify and export-fab start a project, run its gates and write fabrication files.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/cli/__init__.py#L39-L62",
+          "version": "repo-lines-v1:sha256:14d1a762e70b022da47be28138481f088626221765897710d3ff548c68e2c59d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NDBhYmY0ZDM3NmViNGUzYWUxZjNiZDU3Y2FhYjlhMTg1OGJlMjBjNTdlNzRmN2YwNGExOGQ1NTI4ZGZmMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMDBhOWZmYzNjZmU2NGE3MWRmNzViNTJhNmE3MzQwNWNmNWE5NmVlMTRjZmQxOGE5ZGFjNWJlYmE0MzI5NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYTIyNDFhMDdkODJkZGIwNWNjNTZkMjU2M2UxZWMwYjliMmY0NWQ5YzVhNDIwZTNkY2IzZDc2NDQ5MWY2MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZGY3NWJlNTQxNmVkMGM0NDdmOTIzM2UyOTViNTkxNTY4NGQ2ZTFiNjhiNDAzNWI4MzBmMTQxMmU0YjZiNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e0d94573baf467d87887e8ab62e5a0f",
+      "statement": "Fabrication files are written only after a fresh verification in which every gate passed, except optional stress cases without a solver.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/gates.py#L145-L180",
+          "version": "repo-lines-v1:sha256:4cd6563d8a0e4252ac8208c2482d59653b322ade1014c0c774399829dfd78cbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YmRlNTE2NzIzODhlOGQ1YTE0YjM1NDBlNGE1ZjZjOGRkYzE2ZWY1ZTZhMjhiYWM0ZWY1NTNmMDI4ZDZhZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmY2M4ZThkMGJiNTY3ZDA2MzI4NjUyNTQzZDg0NTdlZDZlMDU3Yzg2NzZlOTM0ZTgyNzc1OWFlYmJmYTY3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OGM3MmVlNTcwZDVlMTQzY2QxNTE4YmY0YWExNTBkM2ExMjM5ZGU5MjI0ZDliZGMzNWZmNGRlYjQ5YjA4NGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

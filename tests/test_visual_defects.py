@@ -7,7 +7,7 @@ from morphe.kicad.snapshot import nodes, parse_sexpr
 from morphe.kicad.visual_review import CATEGORIES
 from research.visual_defects import CASES, NODE, build, read, write
 
-EVALUATION = Path(__file__).parents[1] / "docs/research/visual-review-evaluation.json"
+EVALUATION = Path(__file__).parents[1] / "research/results/visual-review-evaluation.json"
 
 
 def test_a_board_survives_reading_and_writing():

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6c2e0342a2e71c1d1b60ec34766850b141c3623a17bb2c50b93ec48760e377d9",
+  "claims": [
+    {
+      "id": "claim_4ea4d448d2094ad0b042c258236f98e0",
+      "statement": "Verification runs board checks, BOM audit, part builds, interference and stress in this order and reports ERROR if the sources changed.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/gates.py#L107-L136",
+          "version": "repo-lines-v1:sha256:b680a88d74e81fd6d7c321fc4492bdc193db93429373f38d175117e4b7d7671c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNjg3OGI1NjBjZDBmYTMxMWQ1N2EwYThjZjFiYzU3OWNiZjJlM2Q5MWE0MWMzMWUwMWRjYzJmY2FjZjI5NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZTFhMTczZDViMTRhMTM5MTdhYzA4ZDhlMTFiNjViNmQ5MGQ5NTRhZTI0NjRlYmI3ZDE2MzczZTE1NDc5OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MjMzY2VkNTBmZmUyZGQ2ZWJlN2E3MWIzZjlkODI4NTc2YmQ0YmZmZTQ0Y2E1MzczMmI2YzliZjBmM2IwYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MThjYjY5OTEyMmIwMmY1MzEzMDE2MGU5ZWM3ZWVmODE0ZWQ5MjYwYTUzNDVjNzc2OTg3NTc1Yjk1OTEwNjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d892bdcbed6b462da134183ee8978eb2",
+      "statement": "export-fab always verifies again and accepts no older report.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/gates.py#L159-L180",
+          "version": "repo-lines-v1:sha256:b190bd798abfce70d0c2824ea001ca8798cbfb75b38e7edf1e9b772e6eb36405:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NjUxZjkxY2E0ZjdiZTI0N2QyNzBmOTEwOWU1YTg1MzVmZmRlYWVhNjE2OTVkN2FlYTJjNmZhYTUyNTQzOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmY2M4ZThkMGJiNTY3ZDA2MzI4NjUyNTQzZDg0NTdlZDZlMDU3Yzg2NzZlOTM0ZTgyNzc1OWFlYmJmYTY3NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNDZkYzQ2YjhkYzc5NjllZDg3NjZmOTU3MGQ2ODNkYzFkYzA0NDI0MzY1ZjJlMTNhMDlhZDBmNDYyMmIwNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OGM3MmVlNTcwZDVlMTQzY2QxNTE4YmY0YWExNTBkM2ExMjM5ZGU5MjI0ZDliZGMzNWZmNGRlYjQ5YjA4NGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ed36aabc7b441c5b6f0c2e7be0baa3f",
+      "statement": "A receipt signature is not an approval for manufacturing.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/receipt.py#L1-L24",
+          "version": "repo-lines-v1:sha256:7810cbebb29dccf4e38aa44ee26edacc596bd372c0b8d243b3a71b8de142ea28:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDJlYjE5ODQ3Y2UzNTI4ZDc5ZjUyZjM0M2ZhODc4MjQwOWNhZGJhYTUwNzYzMGE5YzFhOTY5NTdmMzkwOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTZjODgyM2NkYjc5NDI5MjY0OTU3NGYwMjk3MjRhMWJhZGFkZjhhYzRmYTcwYmY5Y2M4YmMyZmQ2ZTRhYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6b385d780ef4f1196dfa693a3c1a7c4",
+      "statement": "The signing key file must not be accessible to other users.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/receipt.py#L133-L146",
+          "version": "repo-lines-v1:sha256:bfa129ee11c3ec46ecc1ede76ece884e9a53c6dca8e868d5dc868c5683a8c92b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MmNkYjExODZhZTRjOTc1MmM5MGE0OGZlY2I5ZDU2NGNiM2I5OGQ1MGJmN2M0NjVmYjgxMWM0MTcxNDMzNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NmY2ZTcwOGQyZDU3YzNjYWEzMTA5YTg0ZGQ1ZTE4M2U4Mjc1NTk3MTFiMTg4NmU2OTQ3ZWZlM2Q5NDZmYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllYzFiMTVmYTZiMjEwMmFmZWVlZmEyNDg4ZjE0NzcxZTVlMDQ0NjFmNmVmZGI4MWRhMDg1N2Q5NDRjMWI4ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNWZkMTU1M2E2ODA5NjE3MWM3YTBlYTU0NTNiM2EyOWRjNDcwZmNhOTM5YzQxNWRjMDg1ZjVlYjZiMWIyYjUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}

@@ -54,7 +54,7 @@
       "FreeCADCmd version",
       "FCStd and STEP round trip"
     ],
-    "documentation": "docs/freecad.md",
+    "documentation": "openwiki/domains/mechanical-and-fea.md",
     "does_not_qualify_mcp": true
   },
   "provider_commit": "5dbfe2c80b53c3102bff0723951676e16edf2d84",

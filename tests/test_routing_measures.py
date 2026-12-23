@@ -94,7 +94,7 @@ def test_curved_tracks_are_refused(board):
 
 
 def test_the_published_comparison_is_complete_and_clean():
-    report = json.loads((ROOT / "docs/research/routing-comparison.json").read_text())
+    report = json.loads((ROOT / "research/results/routing-comparison.json").read_text())
     for name, ways in report["boards"].items():
         assert (ROOT / f"research/routing/directed/{name}.json").is_file()
         for way in ("general", "directed"):

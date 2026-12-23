@@ -12,7 +12,7 @@ from research.datasheets.extract import FIELDS, from_geometry, plain
 
 ROOT = Path(__file__).parents[1]
 CORPUS = json.loads((ROOT / "research/datasheets/corpus.json").read_text())
-REPORT = json.loads((ROOT / "docs/research/datasheet-evaluation.json").read_text())
+REPORT = json.loads((ROOT / "research/results/datasheet-evaluation.json").read_text())
 
 COLUMNS = (0, 100, 200, 240, 280, 320, 360)  # parameter, condition, min, typ, max, unit
 
@@ -156,15 +156,7 @@ def test_corpus_names_each_document_with_its_hash():
     assert count == 290
 
 
-def test_the_report_says_what_was_measured():
-    text = (ROOT / "docs/research/datasheet-ingestion.md").read_text()
+def test_no_wrong_row_of_a_held_out_page_goes_unflagged():
     totals = REPORT["totals"]
-    for name in ("development: geometry", "held-out: geometry", "held-out: geometry, scan"):
-        t = totals[name]
-        assert f"{t['values_right']} of {t['values']}" in text
-        assert f"{t['rows_right']} of {t['rows']}" in text
     held = [totals[n] for n in totals if n.startswith("held-out: geometry")]
-    assert all(t["rows_wrong_without_flag"] == 0 for t in held)
-    pages = [p["geometry"] for p in REPORT["pages"] if "geometry" in p]
-    right, count = (sum(p[k] for p in pages) for k in ("citations_right", "citations"))
-    assert f"For {right} of the {count} values" in text
+    assert held and all(t["rows_wrong_without_flag"] == 0 for t in held)

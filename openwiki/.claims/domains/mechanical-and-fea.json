@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:488d96d26efdcaf7fff748cd69e13d29877e99f50d143c923d8138fd782649ad",
+  "claims": [
+    {
+      "id": "claim_e50d11c1da3946d091ee2172f680139d",
+      "statement": "Each part is built twice and must give identical results.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/cad/__init__.py#L35-L126",
+          "version": "repo-lines-v1:sha256:d89e29db315307a71e9a6c53fa0d35a031440750ed1b3720dfb47827a29e4510:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZDNmZTM3M2U5NGIyYzI3ZGQyMWFkOGY5MDk4NGE0ZTFlYWVjODhhOWJhNjc1ZjIzMmJiZDEzZmRhN2ZiZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYTEwZTdjNzY1N2MwOWVjMDViMzExZTc3ODQ4MmFkN2Y2MmEwMzZlNDM2Y2ZjNmQ5MTg5MmQwMWIwODY4YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YzhmNjgxZjZiMjFiNzczYWE2ZGEwNDUyNWMxZmM4NGJiZjg3YWJkOWJmMDU2YTAyOWIwZDAyMDI1M2MxZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YjJlYTVjOTA5OGJiZDVlMzExZGZmODIyNGQ0Y2E1YmNlZDE4Y2RiNDY0Zjk4ZWFlYWUyZDE5MTBlMjcxNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1ff7a5f4063400da0c40dbc132008cd",
+      "statement": "A component without a 3D model is an error unless it is listed in board.flat.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/mechanical/interference.py#L43-L113",
+          "version": "repo-lines-v1:sha256:61e047396f93d2b648665942731e5198b838fd28c3fbc6d6a4551e56fe963b0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzc1NzBmOGFmYmU5OGJhYTIzYjBmNzZhODNiMDVlYjZhZDBjYzZiYzU0NmRkMGYzYTc0YWMwNDVhMmIwY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YzJlOWEwZTQ0Y2RmODYzNDBhMzM5MWRjYmU4MWMyMjc1MWNlNjdhY2Y4OTFhZDRiNTZiNDNlNzM0ZmEyM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyODQ2N2YwMjQ0ZTA0MTY3ZTk1NWYwOWQ2YWU2ZmZjYjNhYjY0ZWIzN2QxNWM1NGQ3OGFlZmVmNjUxY2NiMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZWYzZDg1MDQ3NTgwYzk4N2Y5OTBkOGYzMDlkY2I5NGQ4MTdlMjQyYTkwMjE5YmNmMzY1YTM2YTNhNGRjN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93633c15d54f49eeb763f260408c9d44",
+      "statement": "Board against its own components and keep-outs against each other are not compared for collisions.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/mechanical/interference_worker.py#L74-L95",
+          "version": "repo-lines-v1:sha256:52c946cdf39a6ea069864972bdbc0cf23f4c8d433e467ad649164c9608b0851f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NzBlZGRlZTVkMzI1ZGJkYzRlMjBlMDQyMjVlMzI3NmIyODMyMTc2MmE5MWZiMTc0NmY3NmY5YjhkMWE4YzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YWEwYWEzNmEwY2U4N2MxZjc5ZTExOGM0ZGY0OGVjYzFiNmFkNjQwY2E3Mzk1MTNlMTUwZGQxMzdhOTdjMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjZDdiYzc5NjA2ZGFhM2E4ZmI5NzViZDMzOTJjNmM2N2FjMTZhMmI4YjkwZTQyMTBhYWQyNTY2MmY0ODQwNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZTc5MzRlYWIwNzA4MDQwMWZkM2I4NGIzNTljOGQ1M2MwN2Q3ODBhYzUwODRlZmJiNjE4NmViMmJkZWNlNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5a1fcd5d4364beabdb9c3cdba22d1f6",
+      "statement": "A stress case whose solver is missing is FAIL if required and otherwise SKIP.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/fea/__init__.py#L161-L213",
+          "version": "repo-lines-v1:sha256:36b3d43420b2bc85bf03f04d53ed9ce9bd4626f03df735fd8fdb6fb7bdbcacdd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDQyODYyZDk5N2M4YzhiOGQwMTBlYjI2NzY2MWJkZTc3NjI1MDA4MWUyZTc3NzJmZjQ1MDdlNjcyODY1ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjMWEwMWY1YWZlMWNlZGQ2ODc3NmM1MWYzNjc1MmNhNWI5ZjlmMTE0NjZhZjBmZTQ1MjIxZWZkYTBjMmMwY2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1053303334b44d5b249bf5a78ab9da1",
+      "statement": "Mounting anchors must lie on a flat face of the part with the declared normal.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/mechanical/colliders.py#L63-L88",
+          "version": "repo-lines-v1:sha256:5038588cf3e161ca6969fd3f550728bc845473e611c4c63be1cbc69f1ac03bb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNzU4NGE0ZTEwMjlkZDhjYTY0OWU5Y2ZkOWE5OTEzMmUwOWI0NWY4YmRiNzRhM2E5YzU4MjRmMzc3MWEyZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMjRjYTYxNjI3OWJmNTdkNWVkODFmODUxYzkxOWJjYWEwYWNiM2ZhNmIzOWY4NjYyZGUzZDQyZGExNTIxMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NzFkZTcxNjljZDIyNzQ4NzBiZDUzYjM2NTE1YTY1ZGVkMTU1MDI3NTRhZDAwODQ5MzUzOTlmNDg4NDZlMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjOWUxNmJiYmRhNTk5M2YwNmM2YmI1YTIzNDhkNmY4NTkxM2JhNGUyN2EzNWYwODJiNzVhOWY4MDlmOTk4YWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T21:21:40.407Z"
+  }
+}
