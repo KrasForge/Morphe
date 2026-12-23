@@ -1,0 +1,354 @@
+{
+  "$defs": {
+    "AmpacityRule": {
+      "additionalProperties": false,
+      "description": "The model has to be cited: common formulas differ by more than a factor of two.",
+      "properties": {
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "maximum_rise_c": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Rise C",
+          "type": "number"
+        },
+        "ambient_c": {
+          "minimum": -273.15,
+          "title": "Ambient C",
+          "type": "number"
+        },
+        "valid_width_mm": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Valid Width Mm",
+          "type": "array"
+        },
+        "valid_copper_um": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Valid Copper Um",
+          "type": "array"
+        },
+        "valid_current_a": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Valid Current A",
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "method",
+        "maximum_rise_c",
+        "ambient_c",
+        "valid_width_mm",
+        "valid_copper_um",
+        "valid_current_a",
+        "evidence"
+      ],
+      "title": "AmpacityRule",
+      "type": "object"
+    },
+    "Conductor": {
+      "additionalProperties": false,
+      "description": "One piece of copper between two nodes of a current path.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "track",
+            "via",
+            "zone-neck"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "minLength": 1,
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "minLength": 1,
+          "title": "End",
+          "type": "string"
+        },
+        "layer": {
+          "minLength": 1,
+          "title": "Layer",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "external",
+            "internal"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "width_mm": {
+          "description": "Narrowest width; barrel circumference of a via",
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "number"
+        },
+        "length_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Length Mm",
+          "type": "number"
+        },
+        "copper_um": {
+          "description": "Finished thickness, not the base copper",
+          "exclusiveMinimum": 0,
+          "title": "Copper Um",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "start",
+        "end",
+        "layer",
+        "environment",
+        "width_mm",
+        "length_mm",
+        "copper_um"
+      ],
+      "title": "Conductor",
+      "type": "object"
+    },
+    "DatasheetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "manufacturer": {
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "extracted_constraint": {
+          "minLength": 1,
+          "title": "Extracted Constraint",
+          "type": "string"
+        },
+        "source_location": {
+          "minLength": 1,
+          "title": "Source Location",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "document",
+        "manufacturer",
+        "revision",
+        "extracted_constraint",
+        "source_location"
+      ],
+      "title": "DatasheetEvidence",
+      "type": "object"
+    },
+    "HighCurrentPath": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "net": {
+          "minLength": 1,
+          "title": "Net",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "sink": {
+          "minLength": 1,
+          "title": "Sink",
+          "type": "string"
+        },
+        "current_a": {
+          "description": "Continuous or RMS",
+          "exclusiveMinimum": 0,
+          "title": "Current A",
+          "type": "number"
+        },
+        "current_basis": {
+          "minLength": 1,
+          "title": "Current Basis",
+          "type": "string"
+        },
+        "maximum_drop_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Drop V"
+        },
+        "conductors": {
+          "items": {
+            "$ref": "#/$defs/Conductor"
+          },
+          "maxItems": 5000,
+          "minItems": 1,
+          "title": "Conductors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "net",
+        "source",
+        "sink",
+        "current_a",
+        "current_basis",
+        "conductors"
+      ],
+      "title": "HighCurrentPath",
+      "type": "object"
+    },
+    "SourceDigest": {
+      "additionalProperties": false,
+      "description": "Ties extracted values to the file they come from. The verifier never opens it.",
+      "properties": {
+        "file": {
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "extractor": {
+          "description": "Name and version of the program that read it",
+          "minLength": 1,
+          "title": "Extractor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "extractor"
+      ],
+      "title": "SourceDigest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/SourceDigest"
+    },
+    "paths": {
+      "items": {
+        "$ref": "#/$defs/HighCurrentPath"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Paths",
+      "type": "array"
+    },
+    "rule": {
+      "$ref": "#/$defs/AmpacityRule"
+    }
+  },
+  "required": [
+    "source",
+    "paths",
+    "rule"
+  ],
+  "title": "HighCurrentPathsInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

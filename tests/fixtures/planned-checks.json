@@ -1,0 +1,239 @@
+{
+  "check_pin_electrical_types": {
+    "source": {
+      "file": "board.kicad_sch",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "extractor": "test 1"
+    },
+    "pins": [
+      {
+        "reference": "U1",
+        "pin": "1",
+        "net": "CLK",
+        "symbol_type": "output",
+        "datasheet_type": "output",
+        "evidence": {
+          "document": "Synthetic pin table",
+          "manufacturer": "Test only",
+          "revision": "1",
+          "page": "1",
+          "extracted_constraint": "Test fixture, no real specification",
+          "source_location": "test"
+        }
+      },
+      {
+        "reference": "U2",
+        "pin": "4",
+        "net": "CLK",
+        "symbol_type": "input"
+      }
+    ],
+    "driven_externally": {}
+  },
+  "check_footprint_datasheet_match": {
+    "source": {
+      "file": "board.kicad_pcb",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "extractor": "test 1"
+    },
+    "reference": "C1",
+    "mpn": "SYNTHETIC-100N",
+    "package": "0805",
+    "footprint": "Node:Passive_0805",
+    "pads": [
+      {
+        "number": "1",
+        "x_mm": -1,
+        "y_mm": 0,
+        "width_mm": 1,
+        "height_mm": 1.25,
+        "shape": "rect"
+      },
+      {
+        "number": "2",
+        "x_mm": 1,
+        "y_mm": 0,
+        "width_mm": 1,
+        "height_mm": 1.25,
+        "shape": "rect"
+      }
+    ],
+    "pattern": {
+      "package": "0805",
+      "seen_from": "top",
+      "pads": [
+        {
+          "number": "1",
+          "x_mm": -1,
+          "y_mm": 0,
+          "width_mm": 1,
+          "height_mm": 1.25,
+          "shape": "rect"
+        },
+        {
+          "number": "2",
+          "x_mm": 1,
+          "y_mm": 0,
+          "width_mm": 1,
+          "height_mm": 1.25,
+          "shape": "rect"
+        }
+      ],
+      "position_tolerance_mm": 0.05,
+      "size_tolerance_mm": 0.05,
+      "evidence": {
+        "document": "Synthetic land pattern",
+        "manufacturer": "Test only",
+        "revision": "1",
+        "page": "1",
+        "extracted_constraint": "Test fixture, no real specification",
+        "source_location": "test"
+      }
+    }
+  },
+  "check_mounting_clearance": {
+    "source": {
+      "file": "board.kicad_pcb",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "extractor": "test 1"
+    },
+    "points": [
+      {
+        "id": "H1",
+        "x_mm": 3.5,
+        "y_mm": 3.5,
+        "hole_mm": 3.2,
+        "keepout_top_mm": 6,
+        "keepout_bottom_mm": 6,
+        "evidence": {
+          "document": "Synthetic screw",
+          "manufacturer": "Test only",
+          "revision": "1",
+          "page": "1",
+          "extracted_constraint": "Test fixture, no real specification",
+          "source_location": "test"
+        }
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "C14",
+        "kind": "body",
+        "side": "top",
+        "outline_mm": [
+          [
+            12.6,
+            1.6
+          ],
+          [
+            19.4,
+            1.6
+          ],
+          [
+            19.4,
+            8.4
+          ],
+          [
+            12.6,
+            8.4
+          ]
+        ]
+      },
+      {
+        "id": "edge",
+        "kind": "board-edge",
+        "side": "both",
+        "outline_mm": [
+          [
+            0,
+            0
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            50,
+            35
+          ],
+          [
+            0,
+            35
+          ]
+        ]
+      }
+    ],
+    "kinds_extracted": [
+      "body",
+      "board-edge"
+    ],
+    "clearance_mm": 0.5
+  },
+  "check_high_current_paths": {
+    "source": {
+      "file": "board.kicad_pcb",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "extractor": "test 1"
+    },
+    "paths": [
+      {
+        "id": "supply",
+        "net": "+3V3",
+        "source": "J1.1",
+        "sink": "U1.1",
+        "current_a": 1,
+        "current_basis": "Synthetic load",
+        "maximum_drop_v": 0.05,
+        "conductors": [
+          {
+            "id": "T1",
+            "kind": "track",
+            "start": "J1.1",
+            "end": "N1",
+            "layer": "F.Cu",
+            "environment": "external",
+            "width_mm": 0.4,
+            "length_mm": 14,
+            "copper_um": 35
+          },
+          {
+            "id": "T2",
+            "kind": "track",
+            "start": "N1",
+            "end": "U1.1",
+            "layer": "F.Cu",
+            "environment": "external",
+            "width_mm": 0.4,
+            "length_mm": 7,
+            "copper_um": 35
+          }
+        ]
+      }
+    ],
+    "rule": {
+      "method": "Synthetic rule",
+      "maximum_rise_c": 10,
+      "ambient_c": 40,
+      "valid_width_mm": [
+        0.1,
+        10
+      ],
+      "valid_copper_um": [
+        17,
+        105
+      ],
+      "valid_current_a": [
+        0,
+        35
+      ],
+      "evidence": {
+        "document": "Synthetic ampacity rule",
+        "manufacturer": "Test only",
+        "revision": "1",
+        "page": "1",
+        "extracted_constraint": "Test fixture, no real specification",
+        "source_location": "test"
+      }
+    }
+  }
+}

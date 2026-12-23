@@ -1,0 +1,296 @@
+{
+  "$defs": {
+    "DatasheetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "manufacturer": {
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "extracted_constraint": {
+          "minLength": 1,
+          "title": "Extracted Constraint",
+          "type": "string"
+        },
+        "source_location": {
+          "minLength": 1,
+          "title": "Source Location",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "document",
+        "manufacturer",
+        "revision",
+        "extracted_constraint",
+        "source_location"
+      ],
+      "title": "DatasheetEvidence",
+      "type": "object"
+    },
+    "MountingPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "x_mm": {
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "title": "Y Mm",
+          "type": "number"
+        },
+        "hole_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Hole Mm",
+          "type": "number"
+        },
+        "keepout_top_mm": {
+          "description": "Diameter of head, washer and tool",
+          "exclusiveMinimum": 0,
+          "title": "Keepout Top Mm",
+          "type": "number"
+        },
+        "keepout_bottom_mm": {
+          "description": "Diameter of standoff, nut and tool",
+          "exclusiveMinimum": 0,
+          "title": "Keepout Bottom Mm",
+          "type": "number"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Net the fastener may touch",
+          "title": "Net"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "id",
+        "x_mm",
+        "y_mm",
+        "hole_mm",
+        "keepout_top_mm",
+        "keepout_bottom_mm",
+        "evidence"
+      ],
+      "title": "MountingPoint",
+      "type": "object"
+    },
+    "Obstacle": {
+      "additionalProperties": false,
+      "description": "Anything near a hole, as an outline in board coordinates.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "body",
+            "pad",
+            "track",
+            "via",
+            "zone",
+            "board-edge"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "top",
+            "bottom",
+            "both"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net"
+        },
+        "outline_mm": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 10000,
+          "minItems": 3,
+          "title": "Outline Mm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "side",
+        "outline_mm"
+      ],
+      "title": "Obstacle",
+      "type": "object"
+    },
+    "SourceDigest": {
+      "additionalProperties": false,
+      "description": "Ties extracted values to the file they come from. The verifier never opens it.",
+      "properties": {
+        "file": {
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "extractor": {
+          "description": "Name and version of the program that read it",
+          "minLength": 1,
+          "title": "Extractor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "extractor"
+      ],
+      "title": "SourceDigest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/SourceDigest"
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/MountingPoint"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Points",
+      "type": "array"
+    },
+    "obstacles": {
+      "items": {
+        "$ref": "#/$defs/Obstacle"
+      },
+      "maxItems": 20000,
+      "title": "Obstacles",
+      "type": "array"
+    },
+    "kinds_extracted": {
+      "description": "Kinds the extractor looked for; a missing kind is unknown, not absent",
+      "items": {
+        "enum": [
+          "body",
+          "pad",
+          "track",
+          "via",
+          "zone",
+          "board-edge"
+        ],
+        "type": "string"
+      },
+      "title": "Kinds Extracted",
+      "type": "array"
+    },
+    "clearance_mm": {
+      "minimum": 0,
+      "title": "Clearance Mm",
+      "type": "number"
+    }
+  },
+  "required": [
+    "source",
+    "points",
+    "obstacles",
+    "kinds_extracted",
+    "clearance_mm"
+  ],
+  "title": "MountingClearanceInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,282 @@
+{
+  "$defs": {
+    "DatasheetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "manufacturer": {
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "extracted_constraint": {
+          "minLength": 1,
+          "title": "Extracted Constraint",
+          "type": "string"
+        },
+        "source_location": {
+          "minLength": 1,
+          "title": "Source Location",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "document",
+        "manufacturer",
+        "revision",
+        "extracted_constraint",
+        "source_location"
+      ],
+      "title": "DatasheetEvidence",
+      "type": "object"
+    },
+    "LandPattern": {
+      "additionalProperties": false,
+      "description": "Recommended pads of a data sheet, in its own coordinates around the centre of the part.",
+      "properties": {
+        "package": {
+          "minLength": 1,
+          "title": "Package",
+          "type": "string"
+        },
+        "seen_from": {
+          "enum": [
+            "top",
+            "bottom"
+          ],
+          "title": "Seen From",
+          "type": "string"
+        },
+        "pads": {
+          "items": {
+            "$ref": "#/$defs/Pad"
+          },
+          "maxItems": 5000,
+          "minItems": 1,
+          "title": "Pads",
+          "type": "array"
+        },
+        "position_tolerance_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Position Tolerance Mm",
+          "type": "number"
+        },
+        "size_tolerance_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Size Tolerance Mm",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasheetEvidence"
+        }
+      },
+      "required": [
+        "package",
+        "seen_from",
+        "pads",
+        "position_tolerance_mm",
+        "size_tolerance_mm",
+        "evidence"
+      ],
+      "title": "LandPattern",
+      "type": "object"
+    },
+    "Pad": {
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "minLength": 1,
+          "title": "Number",
+          "type": "string"
+        },
+        "x_mm": {
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "title": "Y Mm",
+          "type": "number"
+        },
+        "width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "number"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "shape": {
+          "enum": [
+            "rect",
+            "roundrect",
+            "circle",
+            "oval",
+            "trapezoid",
+            "custom"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "drill_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Drill Mm"
+        }
+      },
+      "required": [
+        "number",
+        "x_mm",
+        "y_mm",
+        "width_mm",
+        "height_mm",
+        "shape"
+      ],
+      "title": "Pad",
+      "type": "object"
+    },
+    "SourceDigest": {
+      "additionalProperties": false,
+      "description": "Ties extracted values to the file they come from. The verifier never opens it.",
+      "properties": {
+        "file": {
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "extractor": {
+          "description": "Name and version of the program that read it",
+          "minLength": 1,
+          "title": "Extractor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "extractor"
+      ],
+      "title": "SourceDigest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/SourceDigest"
+    },
+    "reference": {
+      "minLength": 1,
+      "title": "Reference",
+      "type": "string"
+    },
+    "mpn": {
+      "minLength": 1,
+      "title": "Mpn",
+      "type": "string"
+    },
+    "package": {
+      "description": "Package of the ordered part number",
+      "minLength": 1,
+      "title": "Package",
+      "type": "string"
+    },
+    "footprint": {
+      "minLength": 1,
+      "title": "Footprint",
+      "type": "string"
+    },
+    "pads": {
+      "items": {
+        "$ref": "#/$defs/Pad"
+      },
+      "maxItems": 5000,
+      "minItems": 1,
+      "title": "Pads",
+      "type": "array"
+    },
+    "pattern": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LandPattern"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "None if the data sheet gives none"
+    }
+  },
+  "required": [
+    "source",
+    "reference",
+    "mpn",
+    "package",
+    "footprint",
+    "pads",
+    "pattern"
+  ],
+  "title": "FootprintDatasheetInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

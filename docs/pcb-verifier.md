@@ -54,8 +54,77 @@ resource limits. This is a deliberately limited API, not an OS sandbox for arbit
 agent code. A deployment should also use a read-only filesystem/container policy.
 
 Rules operate on declared inputs. Missing evidence, unknown device rules and unmeasured
-geometry do not become PASS. No tools are advertised for automatic electrical-pin-type
-extraction, general footprint-to-datasheet matching, high-current path ampacity,
-mounting-clearance extraction or electromagnetic return-path analysis. Those require
-additional native data adapters and validated algorithms. STEP solid collision checking
+geometry do not become PASS. Electrical pin types, footprint-to-datasheet matching,
+high-current paths and mounting clearance have only a contract, see below. Electromagnetic
+return-path analysis has none. STEP solid collision checking
 is a separate optional local Python API; it does not add filesystem access to this MCP.
+
+## Planned checks
+
+These four checks have a contract but no implementation. The server does not list them, and a call
+is refused. The input models and rules are in `morphe.verifier.planned`, the JSON schemas in
+`schemas/planned/`, an example of each input in `tests/fixtures/planned-checks.json`.
+
+All of them follow the rules of the implemented checks: input is data that a trusted extractor read
+from the design, tied to the file by its SHA-256. The verifier opens no file and changes nothing.
+Input that breaks the schema is an error of the call. A missing value gives SKIP, never PASS.
+
+### `check_pin_electrical_types`
+
+Compare symbol pin types with the data sheet and find conflicting drivers.
+
+- **Results:** `pins.type.REFERENCE.PIN`, `pins.net.NET`
+- **FAIL:** Symbol type differs from the data sheet type; Two push-pull outputs, or two power
+  outputs, on one net; An input or power input on a net without any driver; A no-connect pin that is
+  connected
+- **SKIP:** No data sheet type for a pin; A pin of type unspecified on the net; Only bidirectional,
+  passive or tri-state pins could drive an input
+- **Provenance:** Digest and extractor of the source file; Citation of each data sheet type
+- **Not checked:** Voltage levels; Drive strength; Direction set by firmware
+- **Needed to implement it:** Pin types from the KiCad netlist; netlist.parse reads only number and
+  net; Data sheet pin tables, see research on data sheet ingestion (#35)
+
+### `check_footprint_datasheet_match`
+
+Compare the pads of a footprint with the cited land pattern.
+
+- **Results:** `footprint.pads.REFERENCE`, `footprint.pad.REFERENCE.NUMBER`
+- **FAIL:** Pad numbers that are missing or additional; Position, size or drill outside of the cited
+  tolerance; A pattern that fits only mirrored or with other pad numbers
+- **SKIP:** No land pattern in the data sheet; A pad of shape custom or trapezoid: its size does not
+  describe it
+- **Provenance:** Digest and extractor of the source file; Citation of the land pattern with package
+  and view
+- **Not checked:** Solder mask and paste; Courtyard and height; Whether the symbol numbers match the
+  pads
+- **Needed to implement it:** Pad geometry with rotation from the footprint; Reviewed land patterns;
+  reading drawings from a PDF is not reliable (#35)
+
+### `check_mounting_clearance`
+
+Keep copper, parts and the board edge away from fasteners and tools.
+
+- **Results:** `mounting.POINT.top`, `mounting.POINT.bottom`
+- **FAIL:** An obstacle closer to the keepout than clearance_mm on that side; Copper of another net
+  inside the keepout, also under solder mask
+- **SKIP:** A kind of obstacle that was not extracted
+- **Provenance:** Digest and extractor of the source file; Citation of the fastener dimensions
+- **Not checked:** Height: the keepout is a cylinder without end; Enclosure and standoffs, see
+  mechanical.interference; Tilt and tolerance beyond clearance_mm
+- **Needed to implement it:** Outlines of filled zones, rotated pads and bodies from the board
+
+### `check_high_current_paths`
+
+Compare the current of each conductor with a cited ampacity model.
+
+- **Results:** `current.path.PATH`, `current.conductor.PATH.CONDUCTOR`
+- **FAIL:** Estimated temperature rise above maximum_rise_c; Estimated voltage drop above
+  maximum_drop_v
+- **SKIP:** Width, copper or current outside of the range of validity of the rule; Parallel
+  conductors: their share of the current is not known without a solver
+- **Provenance:** Digest and extractor of the source file; Citation of the ampacity model; Basis of
+  each current
+- **Not checked:** Heat from neighbours; Short pulses and fuses; Connectors, solder joints and
+  thermal reliefs
+- **Needed to implement it:** Current paths from tracks, vias and zone necks of the board; A cited
+  and validated ampacity model
