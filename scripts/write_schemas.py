@@ -11,6 +11,7 @@ from morphe.engineering.boot import BootWiringRules
 from morphe.engineering.clocks import ClockTree
 from morphe.engineering.fpga_device import DeviceRules
 from morphe.engineering.sequencing import SequencingRules
+from morphe.kicad.visual import ViewSet
 from morphe.project import Project
 from morphe.receipt import Receipt
 
@@ -18,6 +19,7 @@ SCHEMAS = {
     "morphe.project-v1.json": Project,
     "morphe.bom-v1.json": Bom,
     "morphe.receipt-v1.json": Receipt,
+    "morphe.views-v1.json": ViewSet,
 }
 CHECK_INPUTS = {
     "alternate.schema.json": Alternate,

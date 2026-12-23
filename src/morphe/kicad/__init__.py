@@ -7,12 +7,61 @@ import tempfile
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field
+
+from morphe.models import StrictModel
 from morphe.models.provenance import canonical_digest, file_digest
 from morphe.verification.process import ProcessResult, run
 
 TEMPLATES = Path("/usr/share/kicad/template")
 LIBRARY_USE = re.compile(r'\((?:lib_id|footprint) "([^":]+):|"Footprint" "([^":]+):')
 LIBRARY_NAME = re.compile(r'\(name\s+"?([^\s")]+)')
+
+
+class Camera(StrictModel):
+    """Everything that decides how a board is seen. The command line follows from it."""
+
+    side: Literal["top", "bottom"]
+    projection: Literal["orthographic", "perspective"] = "orthographic"
+    rotate_deg: tuple[float, float, float] = (0, 0, 0)
+    zoom: float = Field(default=1, gt=0)
+    width_px: int = Field(default=800, gt=0)
+    height_px: int = Field(default=600, gt=0)
+    quality: Literal["basic", "high"] = "basic"
+    background: Literal["transparent", "opaque"] = "transparent"
+    layers: Literal["follow_plot_settings"] = "follow_plot_settings"
+    image_axes: str = Field(min_length=1)
+
+    def arguments(self) -> list[str]:
+        found = {
+            "width": self.width_px,
+            "height": self.height_px,
+            "side": self.side,
+            "background": self.background,
+            "quality": self.quality,
+            "preset": self.layers,
+            "zoom": f"{self.zoom:g}",
+        }
+        arguments = [text for name, value in found.items() for text in (f"--{name}", str(value))]
+        if any(self.rotate_deg):
+            arguments += ["--rotate", ",".join(f"{a:g}" for a in self.rotate_deg)]
+        if self.projection == "perspective":
+            arguments.append("--perspective")
+        return arguments
+
+
+CAMERAS = {
+    "top": Camera(side="top", image_axes="Board x to the right, board y down"),
+    "bottom": Camera(
+        side="bottom", image_axes="Seen from below: board x to the left (mirrored), board y down"
+    ),
+    "isometric": Camera(
+        side="top",
+        projection="perspective",
+        rotate_deg=(315, 0, 45),
+        image_axes="Tilted and turned by rotate_deg; not to scale",
+    ),
+}
 
 
 def configuration(directory: Path, project: Path) -> dict[str, str]:
@@ -175,20 +224,7 @@ class KiCadCLI:
         return self._execute(args, design, output)
 
     def render(self, design: Path, output: Path, *, view: str = "top") -> ProcessResult:
-        if view not in {"top", "bottom", "isometric"}:
+        if view not in CAMERAS:
             raise ValueError("Unknown PCB render view")
-        args = [
-            "pcb",
-            "render",
-            "--width",
-            "800",
-            "--height",
-            "600",
-            "--quality",
-            "basic",
-            "--side",
-            "bottom" if view == "bottom" else "top",
-        ]
-        if view == "isometric":
-            args.extend(["--rotate", "315,0,45", "--perspective"])
+        args = ["pcb", "render", *CAMERAS[view].arguments()]
         return self._execute(args, design, output)
