@@ -30,6 +30,28 @@ compatibility. It never substitutes parts. See "Timing of an alternate part" bel
 affected objects, checks, risks and rollback artifacts. Explicit-user-intent text must
 come from the trusted harness; a model filling that field cannot authorize itself.
 
+### Comparing a plan with what changed
+
+`agents.change_plan.compare(plan, before, after)` takes the two snapshots of a change;
+`mutate_verify(..., plan=plan)` does it together with ERC and DRC, and stops before the change
+if the plan was made for another state. It compares the top-level objects of `.kicad_pcb` and
+`.kicad_sch` files, and other files as a whole.
+
+`affected_objects` may name an object by reference (`R1`), net (`net:SDA`, for tracks, vias,
+zones and labels), identity (`uuid:...`), kind (`segment`, `setup`) or file
+(`file:node.kicad_pcb`). A kind or a file covers everything in it, so prefer the narrow names.
+An object that moves to another net needs both nets in the plan.
+
+| Result | Meaning |
+|---|---|
+| `change.scope` | FAIL: an object changed that the plan does not name. ERROR: stale plan or unreadable result |
+| `change.completeness` | WARN: a planned object did not change |
+| `change.sensitive` | FAIL: another value, part number, footprint, layer set or stackup without a declaration in the plan |
+
+The order of objects, KiCad's own version text and computed zone fills are no changes. A change
+of a bank voltage cannot be read from these files. The comparison approves nothing and undoes
+nothing.
+
 ### Timing of an alternate part
 
 `Alternate.timing` lists each time that matters, for both parts and for the design:

@@ -1,12 +1,18 @@
 """Persisted mutation/readback/verification workflow with immutable before/after identities."""
 
+from __future__ import annotations
+
 from collections.abc import Callable
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from morphe.kicad import KiCadCLI
 from morphe.kicad.reports import interpret
 from morphe.kicad.snapshot import Snapshot, capture
 from morphe.models import CheckResult, CheckStatus, StrictModel, VerificationReport
+
+if TYPE_CHECKING:
+    from morphe.agents.change_plan import ChangePlan
 
 
 class MutationResult(StrictModel):
@@ -23,9 +29,13 @@ def mutate_verify(
     mutation: Callable[[], None],
     output: Path,
     adapter: KiCadCLI | None = None,
+    plan: ChangePlan | None = None,
 ) -> MutationResult:
-    output.mkdir(parents=True, exist_ok=False)
+    """With a plan, a stale plan stops before the change, and the result names every deviation."""
     before = capture(root, sources, revision)
+    if plan is not None:
+        plan.authorize(before.identity.digest)
+    output.mkdir(parents=True, exist_ok=False)
     failure = None
     try:
         mutation()  # Contract: remote edit AND explicit persistence/readback must finish here.
@@ -57,6 +67,10 @@ def mutate_verify(
             before=before, after=None, verification=report, prior_evidence_invalidated=True
         )
     checks = [failure] if failure else []
+    if plan is not None:
+        from morphe.agents.change_plan import compare
+
+        checks.extend(compare(plan, before, after).results)
     adapter = adapter or KiCadCLI()
     # An exception can occur after a partial edit: still run independent checks.
     for index, path in enumerate(sources):

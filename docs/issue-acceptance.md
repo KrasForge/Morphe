@@ -1,7 +1,7 @@
 # Issue acceptance audit
 
 Acceptance is based on source, tests and qualification, not the presence of milestone scaffolding.
-Current audit: 66 implemented leaf issues; 10 partial.
+Current audit: 67 implemented leaf issues; 9 partial.
 
 Issue comments retain the exact acceptance evidence and remaining work. OS, electrical and manufacturing guarantees are limited to each documented check scope.
 
@@ -49,6 +49,7 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#39](https://github.com/KrasForge/Morphe/issues/39) | Persistent locked review history preserves finding identities across iterations and stops before further mutations after repeated unresolved blockers. [src/morphe/agents/history.py](../src/morphe/agents/history.py) [tests/test_remaining_review.py](../tests/test_remaining_review.py) |
 | [#40](https://github.com/KrasForge/Morphe/issues/40) | All requested critical-net classes, explicit rationale and class-specific review topics are represented. Release wiring remains #41. [src/morphe/agents/critical_nets.py](../src/morphe/agents/critical_nets.py) [tests/test_m3.py](../tests/test_m3.py) |
 | [#41](https://github.com/KrasForge/Morphe/issues/41) | Mandatory native net inventory/class-specific coverage gate checks current independent evidence and cryptographically binds supplied review payload to its reviewers approval. [src/morphe/release/coordinator.py](../src/morphe/release/coordinator.py) [tests/test_m4.py](../tests/test_m4.py) [docs/review-enforcement.md](../docs/review-enforcement.md) |
+| [#42](https://github.com/KrasForge/Morphe/issues/42) | Plans bind the starting identity; the native objects of both snapshots are compared, and every change outside the plan, every planned object left alone and every undeclared change of part, value or stackup is reported, also inside the mutation workflow. [src/morphe/agents/change_plan.py](../src/morphe/agents/change_plan.py) [tests/test_change_plan.py](../tests/test_change_plan.py) |
 | [#43](https://github.com/KrasForge/Morphe/issues/43) | Hard/soft functional regions and hard mechanical position/orientation anchors have explicit quantified findings and negative controls. [src/morphe/layout/__init__.py](../src/morphe/layout/__init__.py) [tests/test_remaining_review.py](../tests/test_remaining_review.py) |
 | [#44](https://github.com/KrasForge/Morphe/issues/44) | Quantified native footprint-anchor distance/region and rectangular edge checks retain geometric evidence and explicitly limit unsupported geometry. [src/morphe/layout/__init__.py](../src/morphe/layout/__init__.py) [tests/test_m3.py](../tests/test_m3.py) |
 | [#47](https://github.com/KrasForge/Morphe/issues/47) | STEP receipts require current hashes, millimetre length units and explicit board origin; release separately checks native model assignments, hidden/missing files and explicit per-reference exemptions. Actual populated export qualified. [src/morphe/mechanical/models.py](../src/morphe/mechanical/models.py) [tests/test_remaining_manufacturing.py](../tests/test_remaining_manufacturing.py) [tests/test_populated_release.py](../tests/test_populated_release.py) |
@@ -81,7 +82,6 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | Issue | Evidence / remaining work |
 |---|---|
 | [#35](https://github.com/KrasForge/Morphe/issues/35) | One native-text datasheet table probe and recommendations exist; annotated multi-document/scanned/revision corpus and extraction-accuracy evaluation are absent. |
-| [#42](https://github.com/KrasForge/Morphe/issues/42) | Plans bind starting identity and record affected objects/checks/rollback; comparison of actual mutations against planned scope is absent. |
 | [#45](https://github.com/KrasForge/Morphe/issues/45) | Grid counterexamples and a literature discussion exist; evaluation of reference transitions and frequency-dependent geometric methods against real board/plane data remains. |
 | [#46](https://github.com/KrasForge/Morphe/issues/46) | A benchmark design and research recommendation exist; agent-directed versus general-routing experiments on reproducible boards have not been run. |
 | [#58](https://github.com/KrasForge/Morphe/issues/58) | Loaded-gain/headroom and interface checks work; tolerance/corner propagation and signal-chain common-mode checking are not implemented. |
