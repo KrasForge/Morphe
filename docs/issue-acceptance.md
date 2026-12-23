@@ -1,7 +1,7 @@
 # Issue acceptance audit
 
 Acceptance is based on source, tests and qualification, not the presence of milestone scaffolding.
-Current audit: 73 implemented leaf issues; 3 partial.
+Current audit: 74 implemented leaf issues; 2 partial.
 
 Issue comments retain the exact acceptance evidence and remaining work. OS, electrical and manufacturing guarantees are limited to each documented check scope.
 
@@ -52,6 +52,7 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#42](https://github.com/KrasForge/Morphe/issues/42) | Plans bind the starting identity; the native objects of both snapshots are compared, and every change outside the plan, every planned object left alone and every undeclared change of part, value or stackup is reported, also inside the mutation workflow. [src/morphe/agents/change_plan.py](../src/morphe/agents/change_plan.py) [tests/test_change_plan.py](../tests/test_change_plan.py) |
 | [#43](https://github.com/KrasForge/Morphe/issues/43) | Hard/soft functional regions and hard mechanical position/orientation anchors have explicit quantified findings and negative controls. [src/morphe/layout/__init__.py](../src/morphe/layout/__init__.py) [tests/test_remaining_review.py](../tests/test_remaining_review.py) |
 | [#44](https://github.com/KrasForge/Morphe/issues/44) | Quantified native footprint-anchor distance/region and rectangular edge checks retain geometric evidence and explicitly limit unsupported geometry. [src/morphe/layout/__init__.py](../src/morphe/layout/__init__.py) [tests/test_m3.py](../tests/test_m3.py) |
+| [#46](https://github.com/KrasForge/Morphe/issues/46) | General and agent-directed routing are compared on four reproducible boards for clock, analog, power, switch node, feedback and differential pair, with mixed results, limits and a recommendation. [research/routing/run.py](../research/routing/run.py) [docs/research/critical-routing.md](research/critical-routing.md) [tests/test_routing_measures.py](../tests/test_routing_measures.py) |
 | [#47](https://github.com/KrasForge/Morphe/issues/47) | STEP receipts require current hashes, millimetre length units and explicit board origin; release separately checks native model assignments, hidden/missing files and explicit per-reference exemptions. Actual populated export qualified. [src/morphe/mechanical/models.py](../src/morphe/mechanical/models.py) [tests/test_remaining_manufacturing.py](../tests/test_remaining_manufacturing.py) [tests/test_populated_release.py](../tests/test_populated_release.py) |
 | [#48](https://github.com/KrasForge/Morphe/issues/48) | Pinned FreeCAD 1.1.3/provider subset installed and locally exercised over MCP with native geometry readback, FCStd/STEP artifacts and missing-object control. Reviewer has no transport; remaining provider tools are not exposed. [scripts/qualify_freecad_mcp.py](../scripts/qualify_freecad_mcp.py) [tests/test_freecad.py](../tests/test_freecad.py) [docs/freecad.md](../docs/freecad.md) [config/integrations/freecad-mcp-qualification.json](../config/integrations/freecad-mcp-qualification.json) |
 | [#49](https://github.com/KrasForge/Morphe/issues/49) | Mechanical model represents outline/keepouts/holes/connectors/height/enclosure hashes, coordinate frame and declared tolerances. [src/morphe/mechanical/__init__.py](../src/morphe/mechanical/__init__.py) [tests/test_m4.py](../tests/test_m4.py) |
@@ -89,4 +90,3 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 |---|---|
 | [#35](https://github.com/KrasForge/Morphe/issues/35) | One native-text datasheet table probe and recommendations exist; annotated multi-document/scanned/revision corpus and extraction-accuracy evaluation are absent. |
 | [#45](https://github.com/KrasForge/Morphe/issues/45) | Grid counterexamples and a literature discussion exist; evaluation of reference transitions and frequency-dependent geometric methods against real board/plane data remains. |
-| [#46](https://github.com/KrasForge/Morphe/issues/46) | A benchmark design and research recommendation exist; agent-directed versus general-routing experiments on reproducible boards have not been run. |
