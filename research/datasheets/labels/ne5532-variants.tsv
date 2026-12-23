@@ -1,0 +1,11 @@
+parameter	condition	min	typ	max	unit
+Slew rate at unity gain	NE5532, SA5532		5		V/µs
+Slew rate at unity gain	NE5532A, SA5532A		5		V/µs
+Equivalent input noise voltage	f = 30Hz NE5532, SA5532		8		nV/√Hz
+Equivalent input noise voltage	f = 30Hz NE5532A, SA5532A		8		nV/√Hz
+Equivalent input noise voltage	f = 1kHz NE5532, SA5532		5		nV/√Hz
+Equivalent input noise voltage	f = 1kHz NE5532A, SA5532A		5		nV/√Hz
+Equivalent input noise current	f = 30Hz NE5532, SA5532		2.7		pA/√Hz
+Equivalent input noise current	f = 30Hz NE5532A, SA5532A		2.7		pA/√Hz
+Equivalent input noise current	f = 1kHz NE5532, SA5532		0.7		pA/√Hz
+Equivalent input noise current	f = 1kHz NE5532A, SA5532A		0.7		pA/√Hz

@@ -1,0 +1,18 @@
+parameter	condition	min	typ	max	unit
+Input offset voltage	VO = 0 TA = 25°C		0.5	4	mV
+Input offset voltage	VO = 0 TA = Full range			5	mV
+Input offset current	TA = 25°C		10	150	nA
+Input offset current	TA = Full range			200	nA
+Input bias current	TA = 25°C		200	800	nA
+Input bias current	TA = Full range			1000	nA
+Common-mode input-voltage range		±12	±13		V
+Large-signal differential-voltage amplification	RL ≥ 600Ω, VO = ±10 V TA = 25°C	15	50		V/mV
+Large-signal differential-voltage amplification	RL ≥ 600Ω, VO = ±10 V TA = Full range	10			V/mV
+Large-signal differential-voltage amplification	RL ≥ 2kΩ, VO±10 V TA = 25°C	25	100		V/mV
+Large-signal differential-voltage amplification	RL ≥ 2kΩ, VO±10 V TA = Full range	15			V/mV
+Unity-gain bandwidth			12		MHz
+Input resistance		30	300		kΩ
+Common-mode rejection ratio	VIC = VICR min	70	100		dB
+Supply-voltage rejection ratio (ΔVCC±/ΔVIO)	VCC± = ±9 V to ±15 V, VO = 0	80	100		dB
+Output short-circuit current			38		mA
+Total supply current	VO = 0, No load		6	16	mA

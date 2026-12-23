@@ -1,0 +1,45 @@
+parameter	condition	min	typ	max	unit
+Reference voltage	VIN - VOUT = 2V, IOUT = 10mA, TJ = 25°C TLV1117C/I	1.238	1.25	1.262	V
+Reference voltage	VIN - VOUT = 1.4V to 10V, IOUT = 10mA to 800mA TLV1117C	1.225	1.25	1.27	V
+Reference voltage	VIN - VOUT = 1.4V to 10V, IOUT = 10mA to 800mA TLV1117I	1.2	1.25	1.29	V
+Output voltage	VIN = 3.5V, IOUT = 10mA, TJ = 25°C TLV1117C/I-15	1.485	1.5	1.515	V
+Output voltage	VIN = 2.9V to 10V, IOUT = 0mA to 800mA TLV1117C-15	1.455	1.5	1.545	V
+Output voltage	VIN = 2.9V to 10V, IOUT = 0mA to 800mA TLV1117I-15	1.44	1.5	1.56	V
+Output voltage	VIN = 3.8V, IOUT = 10mA, TJ = 25°C TLV1117C/I-18	1.782	1.8	1.818	V
+Output voltage	VIN = 3.2V to 10V, IOUT = 0mA to 800mA TLV1117C-18	1.746	1.8	1.854	V
+Output voltage	VIN = 3.2V to 10V, IOUT = 0mA to 800mA TLV1117I-18	1.728	1.8	1.872	V
+Output voltage	VIN = 4.5V, IOUT = 10mA, TJ = 25°C TLV1117C/I-25	2.475	2.5	2.525	V
+Output voltage	VIN = 3.9V to 10V, IOUT = 0mA to 800mA TLV1117C-25	2.450	2.5	2.550	V
+Output voltage	VIN = 3.9V to 10V, IOUT = 0mA to 800mA TLV1117I-25	2.4	2.5	2.6	V
+Output voltage	VIN = 5V, IOUT = 10mA, TJ = 25°C TLV1117C/I-33	3.267	3.3	3.333	V
+Output voltage	VIN = 4.75V to 10V, IOUT = 0mA to 800mA TLV1117C-33	3.235	3.3	3.365	V
+Output voltage	VIN = 4.75V to 10V, IOUT = 0mA to 800mA TLV1117I-33	3.168	3.3	3.432	V
+Output voltage	VIN = 7V, IOUT = 10mA, TJ = 25°C TLV1117C/I-50	4.950	5.0	5.050	V
+Output voltage	VIN = 6.5V to 12V, IOUT = 0mA to 800mA TLV1117C-50	4.900	5.0	5.1	V
+Output voltage	VIN = 6.5V to 12V, IOUT = 0mA to 800mA TLV1117I-50	4.80	5.0	5.20	V
+Line regulation	IOUT = 10mA, VIN - VOUT = 1.5V to 13.75V TLV1117C		0.035	0.2	%
+Line regulation	IOUT = 10mA, VIN - VOUT = 1.5V to 13.75V TLV1117I		0.035	0.3	%
+Line regulation	IOUT = 0mA, VIN = 2.9V to 10V TLV1117C-15		1	6	mV
+Line regulation	IOUT = 0mA, VIN = 2.9V to 10V TLV1117I-15		1	10	mV
+Line regulation	IOUT = 0mA, VIN = 3.2V to 10V TLV1117C-18		1	6	mV
+Line regulation	IOUT = 0mA, VIN = 3.2V to 10V TLV1117I-18		1	10	mV
+Line regulation	IOUT = 0mA, VIN = 3.9V to 10V TLV1117C-25		1	6	mV
+Line regulation	IOUT = 0mA, VIN = 3.9V to 10V TLV1117I-25		1	10	mV
+Line regulation	IOUT = 0mA, VIN = 4.75V to 15V TLV1117C-33		1	6	mV
+Line regulation	IOUT = 0mA, VIN = 4.75V to 15V TLV1117I-33		1	10	mV
+Line regulation	IOUT = 0mA, VIN = 6.5V to 15V TLV1117C-50		1	10	mV
+Line regulation	IOUT = 0mA, VIN = 6.5V to 15V TLV1117I-50		1	15	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 2.9V TLV1117C-15		1	10	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 2.9V TLV1117I-15		1	15	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 3.2V TLV1117C-18		1	10	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 3.2V TLV1117I-18		1	15	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 3.9V TLV1117C-25		1	10	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 3.9V TLV1117I-25		1	15	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 4.75V TLV1117C-33		1	10	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 4.75V TLV1117I-33		1	15	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 6.5V TLV1117C-50		1	15	mV
+Load regulation	IOUT = 0mA to 800mA, VIN = 6.5V TLV1117I-50		1	20	mV
+Load regulation	VIN - VOUT = 3V, 10mA ≤ IOUT ≤ 800mA, TJ = 25°C TLV1117C/I		0.2		%
+Load regulation	VIN - VOUT = 3V, 10mA ≤ IOUT ≤ 800mA TLV1117C			0.4	%
+Load regulation	VIN - VOUT = 3V, 10mA ≤ IOUT ≤ 800mA TLV1117I			0.5	%
+Load regulation (new chip, fixed output)	0mA ≤ IOUT ≤ 800mA TLV1117C/I			0.5	%/A

@@ -1,0 +1,10 @@
+parameter	condition	min	typ	max	unit
+Forward voltage	IF = 10 mA			1	V
+Reverse current	VR = 20 V			25	nA
+Reverse current	VR = 20 V, Tj = 150 °C			50	µA
+Reverse current	VR = 75 V			5	µA
+Breakdown voltage	IR = 100 µA, tp/T = 0.01, tp = 0.3 ms	100			V
+Diode capacitance	VR = 0 V, f = 1 MHz, VHF = 50 mV			4	pF
+Rectification efficiency	VHF = 2 V, f = 100 MHz	45			%
+Reverse recovery time	IF = IR = 10 mA, iR = 1 mA			8	ns
+Reverse recovery time	IF = 10 mA, VR = 6 V, iR = 0.1 x IR, RL = 100 Ω			4	ns
