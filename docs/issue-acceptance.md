@@ -1,7 +1,7 @@
 # Issue acceptance audit
 
 Acceptance is based on source, tests and qualification, not the presence of milestone scaffolding.
-Current audit: 75 implemented leaf issues; 1 partial.
+Current audit: 76 implemented leaf issues; 0 partial.
 
 Issue comments retain the exact acceptance evidence and remaining work. OS, electrical and manufacturing guarantees are limited to each documented check scope.
 
@@ -43,6 +43,7 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 | [#32](https://github.com/KrasForge/Morphe/issues/32) | Document revision, exact locator, extracted constraint and optional content digest serialize through the typed evidence model; verified limits require a digest. [src/morphe/datasheets/__init__.py](../src/morphe/datasheets/__init__.py) [tests/test_engineering.py](../tests/test_engineering.py) |
 | [#33](https://github.com/KrasForge/Morphe/issues/33) | Content-addressed registry detects missing/changed documents and identity collisions and preserves source/redistribution metadata. [src/morphe/datasheets/registry.py](../src/morphe/datasheets/registry.py) [tests/test_engineering.py](../tests/test_engineering.py) |
 | [#34](https://github.com/KrasForge/Morphe/issues/34) | Numeric limits carry units, applicability and exact registered document evidence; stale documents and mismatched units error. [src/morphe/datasheets/registry.py](../src/morphe/datasheets/registry.py) [tests/test_engineering.py](../tests/test_engineering.py) |
+| [#35](https://github.com/KrasForge/Morphe/issues/35) | 290 annotated rows on 12 pages from seven manufacturers, with real and artificial scans, two revisions of one part, citations, an error taxonomy, held-out pages and a go/no-go recommendation. Nothing is offered in the product. [research/datasheets/run.py](../research/datasheets/run.py) [docs/research/datasheet-ingestion.md](research/datasheet-ingestion.md) [tests/test_datasheet_extraction.py](../tests/test_datasheet_extraction.py) |
 | [#36](https://github.com/KrasForge/Morphe/issues/36) | Ordered lifecycle transitions require current gates and signed evidence; changed inputs invalidate the prior lifecycle state. [src/morphe/agents/lifecycle.py](../src/morphe/agents/lifecycle.py) [tests/test_m3.py](../tests/test_m3.py) |
 | [#37](https://github.com/KrasForge/Morphe/issues/37) | Machine-readable roles are loaded and validated against actual tool facades; deterministic release has no model authority. OS isolation remains separately open in #12. [src/morphe/agents/roles.py](../src/morphe/agents/roles.py) [tests/test_m3.py](../tests/test_m3.py) |
 | [#38](https://github.com/KrasForge/Morphe/issues/38) | Frozen review packets execute in a required Linux namespace/seccomp boundary; structured independent findings remain separate from signed approval. Deterministic worker qualified, no live-model transport claim. [src/morphe/agents/review.py](../src/morphe/agents/review.py) [tests/test_remaining_review.py](../tests/test_remaining_review.py) [docs/review-enforcement.md](../docs/review-enforcement.md) |
@@ -89,4 +90,3 @@ Issue comments retain the exact acceptance evidence and remaining work. OS, elec
 
 | Issue | Evidence / remaining work |
 |---|---|
-| [#35](https://github.com/KrasForge/Morphe/issues/35) | One native-text datasheet table probe and recommendations exist; annotated multi-document/scanned/revision corpus and extraction-accuracy evaluation are absent. |

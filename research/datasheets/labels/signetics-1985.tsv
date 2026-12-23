@@ -1,0 +1,35 @@
+parameter	condition	min	typ	max	unit
+HIGH-level output voltage	VCC = MIN, VIL = MAX, VIH = MIN, IOH = MAX 7410, 11	2.4	3.4		V
+HIGH-level output voltage	VCC = MIN, VIL = MAX, VIH = MIN, IOH = MAX 74LS10, 11	2.7	3.4		V
+HIGH-level output voltage	VCC = MIN, VIL = MAX, VIH = MIN, IOH = MAX 74S10, 11	2.7	3.4		V
+LOW-level output voltage	VCC = MIN, VIH = MIN IOL = MAX 7410, 11		0.2	0.4	V
+LOW-level output voltage	VCC = MIN, VIH = MIN IOL = MAX 74LS10, 11		0.35	0.5	V
+LOW-level output voltage	VCC = MIN, VIH = MIN IOL = MAX 74S10, 11			0.5	V
+LOW-level output voltage	VCC = MIN, VIH = MIN IOL = 4mA (74LS) 74LS10, 11		0.25	0.4	V
+Input clamp voltage	VCC = MIN, II = IIK 7410, 11			-1.5	V
+Input clamp voltage	VCC = MIN, II = IIK 74LS10, 11			-1.5	V
+Input clamp voltage	VCC = MIN, II = IIK 74S10, 11			-1.2	V
+Input current at maximum input voltage	VCC = MAX VI = 5.5V 7410, 11			1.0	mA
+Input current at maximum input voltage	VCC = MAX VI = 5.5V 74S10, 11			1.0	mA
+Input current at maximum input voltage	VCC = MAX VI = 7.0V 74LS10, 11			0.1	mA
+HIGH-level input current	VCC = MAX VI = 2.4V 7410, 11			40	µA
+HIGH-level input current	VCC = MAX VI = 2.7V 74LS10, 11			20	µA
+HIGH-level input current	VCC = MAX VI = 2.7V 74S10, 11			50	µA
+LOW-level input current	VCC = MAX VI = 0.4V 7410, 11			-1.6	mA
+LOW-level input current	VCC = MAX VI = 0.4V 74LS10, 11			-0.4	mA
+LOW-level input current	VCC = MAX VI = 0.5V 74S10, 11			-2.0	mA
+Short-circuit output current	VCC = MAX 7410, 11	-18		-55	mA
+Short-circuit output current	VCC = MAX 74LS10, 11	-20		-100	mA
+Short-circuit output current	VCC = MAX 74S10, 11	-40		-100	mA
+Supply current (total)	VCC = MAX ICCH Outputs HIGH '10 7410, 11		3	6	mA
+Supply current (total)	VCC = MAX ICCH Outputs HIGH '10 74LS10, 11		0.6	1.2	mA
+Supply current (total)	VCC = MAX ICCH Outputs HIGH '10 74S10, 11		7.5	12	mA
+Supply current (total)	VCC = MAX ICCL Outputs LOW '10 7410, 11		9	16.5	mA
+Supply current (total)	VCC = MAX ICCL Outputs LOW '10 74LS10, 11		1.8	3.3	mA
+Supply current (total)	VCC = MAX ICCL Outputs LOW '10 74S10, 11		15	27	mA
+Supply current (total)	VCC = MAX ICCH Outputs HIGH '11 7410, 11		6	12	mA
+Supply current (total)	VCC = MAX ICCH Outputs HIGH '11 74LS10, 11		1.8	3.6	mA
+Supply current (total)	VCC = MAX ICCH Outputs HIGH '11 74S10, 11		13.5	24	mA
+Supply current (total)	VCC = MAX ICCL Outputs LOW '11 7410, 11		15	20	mA
+Supply current (total)	VCC = MAX ICCL Outputs LOW '11 74LS10, 11		3.3	6.6	mA
+Supply current (total)	VCC = MAX ICCL Outputs LOW '11 74S10, 11		24	42	mA

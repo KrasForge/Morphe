@@ -1,0 +1,25 @@
+parameter	condition	min	typ	max	unit
+Reference voltage	TJ = 25°C		1.25		V
+Reference voltage	3V ≤ (VIN - VOUT) ≤ 40V, 10mA ≤ IOUT ≤ 1500mA, PD ≤ 20W	1.2	1.25	1.3	V
+Line regulation	3V ≤ (VIN - VOUT) ≤ 40V TJ = 25°C		0.01	0.04	%/V
+Line regulation	3V ≤ (VIN - VOUT) ≤ 40V (over full operating temperature range)		0.02	0.07	%/V
+Load regulation	Legacy chip IO = 10mA to 1500mA, CADJ = 10µF, TJ = 25°C VO ≤ 5V			25	mV
+Load regulation	Legacy chip IO = 10mA to 1500mA, CADJ = 10µF, TJ = 25°C VO ≥ 5V		0.1	0.5	%VO
+Load regulation	Legacy chip IO = 10mA to 1500mA, TJ = 0°C to 125°C VO ≤ 5V		20	70	mV
+Load regulation	Legacy chip IO = 10mA to 1500mA, TJ = 0°C to 125°C VO ≥ 5V		0.3	1.5	%VO
+Load regulation	New chip 10mA ≤ IOUT ≤ IMAX TJ = 25°C		0.1	0.5	%VO
+Load regulation	New chip 10mA ≤ IOUT ≤ IMAX (over full operating temperature range)		0.3	1.5	%VO
+Thermal regulation	20ms pulse		0.04	0.07	%/W
+Adjustment pin current	Over full operating temperature range		50	100	µA
+Adjustment pin current change	10mA ≤ IOUT ≤ IMAX 3V ≤ (VIN - VOUT) ≤ 40V Over full operating temperature range		0.2	5	µA
+Temperature stability	Legacy chip TMIN ≤ TJ ≤ TMAX Over full operating temperature range		0.7		%VO
+Temperature stability	New chip TMIN ≤ TJ ≤ TMAX Over full operating temperature range		1%		%VO
+Minimum load current	(VIN - VOUT) = 40V Over full operating temperature range		3.5	10	mA
+Current limit	(VIN - VOUT) ≤ 15V PD < PMAX	1.5	2.2		A
+Current limit	(VIN - VOUT) = 40V PD < PMAX, TJ = 25°C	0.15	0.4		A
+RMS output noise, % of VOUT	10Hz ≤ f ≤ 10kHz		0.003		%
+Ripple rejection ratio	Legacy chip VOUT = 10V, f = 120Hz, CADJ = 0µF		57		dB
+Ripple rejection ratio	Legacy chip VOUT = 10V, f = 120Hz, CADJ = 10µF	62	64		dB
+Ripple rejection ratio	New chip VOUT = 10V, f = 120Hz, CADJ = 0µF (over full operating temperature range)		65		dB
+Ripple rejection ratio	New chip VOUT = 10V, f = 120Hz, CADJ = 10µF (over full operating temperature range)	66	80		dB
+Long-term stability	TJ = 25°C		0.3	1	%/1k hr

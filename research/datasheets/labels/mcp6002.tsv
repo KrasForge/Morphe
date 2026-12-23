@@ -1,0 +1,18 @@
+parameter	condition	min	typ	max	unit
+Input Offset Voltage	VCM = VSS (Note 1)	-4.5		+4.5	mV
+Input Offset Drift with Temperature	TA= -40°C to +125°C, VCM = VSS		±2.0		µV/°C
+Power Supply Rejection Ratio	VCM = VSS		86		dB
+Input Bias Current:			±1.0		pA
+Industrial Temperature	TA = +85°C		19		pA
+Extended Temperature	TA = +125°C		1100		pA
+Input Offset Current			±1.0		pA
+Common-Mode Input Impedance			10^13‖6		Ω‖pF
+Differential Input Impedance			10^13‖3		Ω‖pF
+Common-Mode Input Range		VSS - 0.3		VDD + 0.3	V
+Common-Mode Rejection Ratio	VCM = -0.3V to 5.3V, VDD = 5V	60	76		dB
+DC Open-Loop Gain (Large Signal)	VOUT = 0.3V to VDD - 0.3V, VCM = VSS	88	112		dB
+Maximum Output Voltage Swing	VDD = 5.5V, 0.5V input overdrive	VSS + 25		VDD - 25	mV
+Output Short-Circuit Current	VDD = 1.8V		±6		mA
+Output Short-Circuit Current	VDD = 5.5V		±23		mA
+Supply Voltage	Note 2	1.8		6.0	V
+Quiescent Current per Amplifier	IO = 0, VDD = 5.5V, VCM = 5V	50	100	170	µA

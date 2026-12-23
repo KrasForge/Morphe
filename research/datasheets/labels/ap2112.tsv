@@ -1,0 +1,25 @@
+parameter	condition	min	typ	max	unit
+Output Voltage	VIN = 2.5V, 1mA ≤ IOUT ≤ 30mA	VOUT*98.5%	1.2	VOUT*101.5%	V
+Maximum Output Current	VIN = 2.5V, VOUT = 1.182V to 1.218V	600			mA
+Load Regulation	VIN = 2.5V, 1mA ≤ IOUT ≤ 600mA	-1	0.2	1	%/A
+Line Regulation	2.5V ≤ VIN ≤ 6V, IOUT = 30mA	-0.1	0.02	0.1	%/V
+Dropout Voltage	IOUT = 10mA		1000	1300	mV
+Dropout Voltage	IOUT = 300mA		1000	1300	mV
+Dropout Voltage	IOUT = 600mA		1000	1300	mV
+Quiescent Current	VIN = 2.5V, IOUT = 0mA		55	80	µA
+Standby Current	VIN = 2.5V, VEN in OFF mode		0.01	1.0	µA
+Power Supply Rejection Ratio	Ripple 0.5Vp-p VIN = 2.5V, IOUT = 100mA f = 100Hz		65		dB
+Power Supply Rejection Ratio	Ripple 0.5Vp-p VIN = 2.5V, IOUT = 100mA f = 1kHz		65		dB
+Output Voltage Temperature Coefficient	IOUT = 30mA TA = -40°C to +85°C		±100		ppm/°C
+Short Current Limit	VOUT = 0V		50		mA
+RMS Output Noise	No Load, 10Hz ≤ f ≤ 100kHz		50		µVRMS
+VEN High Voltage	Enable logic high, regulator on	1.5		6.0	V
+VEN Low Voltage	Enable logic low, regulator off	0		0.4	V
+Start-up Time	No Load		20		µs
+EN Pull Down Resistor			3.0		MΩ
+VOUT Discharge Resistor	Set EN pin at Low		60		Ω
+Thermal Shutdown Temperature			+160		°C
+Thermal Shutdown Hysteresis			+25		°C
+Thermal Resistance (Junction to Case)	SOT25		96		°C/W
+Thermal Resistance (Junction to Case)	SO-8		75		°C/W
+Thermal Resistance (Junction to Case)	SOT89-5		47		°C/W

@@ -1,0 +1,185 @@
+{
+  "documents": {
+    "opa1656": {
+      "manufacturer": "Texas Instruments",
+      "revision": "SBOS901C",
+      "url": "https://www.ti.com/lit/ds/symlink/opa1656.pdf",
+      "sha256": "4243b58e553e6f27274858637c596596dbb89bba94d05b44fedd32877d988e9d"
+    },
+    "opa1656-2019": {
+      "manufacturer": "Texas Instruments",
+      "revision": "SBOS901",
+      "url": "https://web.archive.org/web/20190606172958id_/http://www.ti.com:80/lit/ds/symlink/opa1656.pdf",
+      "sha256": "7861e49bfe41daaf7f251561d6903118e37e60297403667fabdfdcbab4ced277"
+    },
+    "tlv1117": {
+      "manufacturer": "Texas Instruments",
+      "revision": "SLVS561O",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv1117.pdf",
+      "sha256": "e01707efdfe640bbbc96a8294c1e60b7b2dbd8a8159e32970896ab1afd1298d7"
+    },
+    "lm317": {
+      "manufacturer": "Texas Instruments",
+      "revision": "SLVS044Z",
+      "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+      "sha256": "1646fb2e4f8cf8c2cbd93aaf22edad368571619ad062476deca8ee29f95c65d3"
+    },
+    "ne5532": {
+      "manufacturer": "Texas Instruments",
+      "revision": "SLOS075K",
+      "url": "https://www.ti.com/lit/ds/symlink/ne5532.pdf",
+      "sha256": "e007b4be12e011011ae949311f72407dc6a99466aa17bb63ede1af6504ad1214"
+    },
+    "ap2112": {
+      "manufacturer": "Diodes Incorporated",
+      "revision": "DS39724 Rev. 2 - 2",
+      "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+    },
+    "1n4148": {
+      "manufacturer": "Vishay",
+      "revision": "81857 Rev. 1.6",
+      "url": "https://www.vishay.com/docs/81857/1n4148.pdf",
+      "sha256": "aefe85400a427ed886a4e1c88205ceabb9f9b38044b29c6acee4bb00146a44b7"
+    },
+    "mcp6002": {
+      "manufacturer": "Microchip",
+      "revision": "DS20001733L",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf",
+      "sha256": "4f879ab31115ecfa149dfea62073c9efdbc4beccbdfc3a8d7e10281f3877f8fb"
+    },
+    "ld1117": {
+      "manufacturer": "STMicroelectronics",
+      "revision": "DocID2572 Rev 38",
+      "url": "https://www.st.com/resource/en/datasheet/ld1117.pdf",
+      "sha256": "4fd8415a20d932fdc1de5be99e1aa5d2af1546f05c0a785a047ff93420364348"
+    },
+    "signetics7410": {
+      "manufacturer": "Signetics",
+      "revision": "December 4, 1985",
+      "url": "https://archive.org/download/Signetics741011Datasheet/Signetics%207410-11%20datasheet.pdf",
+      "sha256": "3a1b56f2ffa7c91c19ddc0cf90b1012ae16b427d7691c00d664cbdcde09314e3"
+    },
+    "clipper-1987": {
+      "manufacturer": "Fairchild",
+      "revision": "December 1987",
+      "url": "https://archive.org/download/bitsavers_fairchildctaSheetDec87_8094315/CLIPPER_C100_Data_Sheet_Dec87.pdf",
+      "sha256": "7eec516317a5646de76614773d628e7bf5c6648f94488c1903d47716c5409768"
+    },
+    "rtul-1966": {
+      "manufacturer": "Fairchild",
+      "revision": "June 1966",
+      "url": "https://archive.org/download/fairchild-rtu-l-composite-data-sheet-jun.-1966/Fairchild%20RT%C2%B5L%20Composite%20Data%20Sheet%20Jun.%201966.pdf",
+      "sha256": "ec536ede270927daac26e350d62de5f0d1b716eb6288029a6187fda5094fb086"
+    }
+  },
+  "pages": [
+    {
+      "document": "opa1656",
+      "page": 6,
+      "set": "development",
+      "labels": [
+        "opa1656-c"
+      ],
+      "scan": false
+    },
+    {
+      "document": "opa1656-2019",
+      "page": 5,
+      "set": "development",
+      "labels": [
+        "opa1656-2019"
+      ],
+      "scan": false
+    },
+    {
+      "document": "tlv1117",
+      "page": 7,
+      "set": "development",
+      "labels": [
+        "tlv1117"
+      ],
+      "scan": false
+    },
+    {
+      "document": "lm317",
+      "page": 8,
+      "set": "development",
+      "labels": [
+        "lm317"
+      ],
+      "scan": false
+    },
+    {
+      "document": "ne5532",
+      "page": 4,
+      "set": "development",
+      "labels": [
+        "ne5532",
+        "ne5532-variants"
+      ],
+      "scan": false
+    },
+    {
+      "document": "ap2112",
+      "page": 4,
+      "set": "development",
+      "labels": [
+        "ap2112"
+      ],
+      "scan": false
+    },
+    {
+      "document": "1n4148",
+      "page": 2,
+      "set": "development",
+      "labels": [
+        "1n4148"
+      ],
+      "scan": false
+    },
+    {
+      "document": "mcp6002",
+      "page": 3,
+      "set": "held-out",
+      "labels": [
+        "mcp6002"
+      ],
+      "scan": false
+    },
+    {
+      "document": "ld1117",
+      "page": 9,
+      "set": "held-out",
+      "labels": [
+        "ld1117"
+      ],
+      "scan": false
+    },
+    {
+      "document": "signetics7410",
+      "page": 3,
+      "set": "held-out",
+      "labels": [
+        "signetics-1985"
+      ],
+      "scan": true
+    },
+    {
+      "document": "clipper-1987",
+      "page": 94,
+      "set": "held-out",
+      "labels": [
+        "clipper-1987"
+      ],
+      "scan": true
+    },
+    {
+      "document": "rtul-1966",
+      "page": 19,
+      "set": "held-out",
+      "labels": [],
+      "scan": true
+    }
+  ]
+}

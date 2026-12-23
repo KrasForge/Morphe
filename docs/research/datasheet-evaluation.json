@@ -1,0 +1,1072 @@
+{
+  "versions": {
+    "pymupdf": "2.3",
+    "rapidocr-onnxruntime": "1.4.4",
+    "opencv-python": "5.1.0.95"
+  },
+  "extractor_sha256": "612985372e6164803366cf4ce39fc0a591bd4da4a5cca87a2d2837ba26ad3746",
+  "totals": {
+    "development: text lines": {
+      "rows": 202,
+      "values": 319,
+      "values_right": 224,
+      "parameter_right": 3,
+      "condition_right": 12,
+      "unit_right": 93,
+      "rows_right": 0,
+      "rows_flagged": 0,
+      "rows_wrong_without_flag": 221,
+      "errors": {
+        "parameter wrong": 174,
+        "numbers in the condition wrong": 159,
+        "unit missing": 82,
+        "value under the wrong heading": 44,
+        "row invented": 44,
+        "values joined": 39,
+        "row missing": 25,
+        "digits wrong": 6,
+        "words in the condition wrong": 6,
+        "value invented": 3,
+        "value missing": 3,
+        "unit wrong": 2
+      }
+    },
+    "development: table finder": {
+      "rows": 202,
+      "values": 319,
+      "values_right": 48,
+      "parameter_right": 135,
+      "condition_right": 71,
+      "unit_right": 146,
+      "rows_right": 11,
+      "rows_flagged": 0,
+      "rows_wrong_without_flag": 175,
+      "errors": {
+        "values joined": 153,
+        "numbers in the condition wrong": 93,
+        "value under the wrong heading": 74,
+        "parameter wrong": 53,
+        "value invented": 44,
+        "unit missing": 37,
+        "words in the condition wrong": 24,
+        "row missing": 14,
+        "value missing": 7,
+        "unit wrong": 5
+      }
+    },
+    "development: geometry": {
+      "rows": 202,
+      "values": 319,
+      "values_right": 319,
+      "parameter_right": 202,
+      "condition_right": 202,
+      "unit_right": 202,
+      "rows_right": 202,
+      "rows_flagged": 12,
+      "rows_wrong_without_flag": 0,
+      "errors": {
+        "row invented": 1
+      }
+    },
+    "development: geometry, clean": {
+      "rows": 202,
+      "values": 319,
+      "values_right": 314,
+      "parameter_right": 201,
+      "condition_right": 106,
+      "unit_right": 87,
+      "rows_right": 46,
+      "rows_flagged": 163,
+      "rows_wrong_without_flag": 8,
+      "errors": {
+        "unit missing": 106,
+        "words in the condition wrong": 64,
+        "numbers in the condition wrong": 32,
+        "unit wrong": 9,
+        "digits wrong": 5,
+        "value invented": 5,
+        "row invented": 2,
+        "parameter wrong": 1
+      }
+    },
+    "development: geometry, worn": {
+      "rows": 202,
+      "values": 319,
+      "values_right": 310,
+      "parameter_right": 180,
+      "condition_right": 66,
+      "unit_right": 139,
+      "rows_right": 36,
+      "rows_flagged": 156,
+      "rows_wrong_without_flag": 23,
+      "errors": {
+        "words in the condition wrong": 71,
+        "numbers in the condition wrong": 65,
+        "unit wrong": 47,
+        "parameter wrong": 22,
+        "unit missing": 16,
+        "digits wrong": 5,
+        "row invented": 4,
+        "sign wrong": 2,
+        "value missing": 2
+      }
+    },
+    "held-out: text lines": {
+      "rows": 34,
+      "values": 58,
+      "values_right": 30,
+      "parameter_right": 0,
+      "condition_right": 6,
+      "unit_right": 15,
+      "rows_right": 0,
+      "rows_flagged": 0,
+      "rows_wrong_without_flag": 27,
+      "errors": {
+        "parameter wrong": 21,
+        "numbers in the condition wrong": 15,
+        "row missing": 13,
+        "row invented": 6,
+        "digits wrong": 4,
+        "unit missing": 4,
+        "unit wrong": 2,
+        "value under the wrong heading": 2,
+        "values joined": 2
+      }
+    },
+    "held-out: table finder": {
+      "rows": 34,
+      "values": 58,
+      "values_right": 49,
+      "parameter_right": 16,
+      "condition_right": 5,
+      "unit_right": 26,
+      "rows_right": 0,
+      "rows_flagged": 0,
+      "rows_wrong_without_flag": 17,
+      "errors": {
+        "words in the condition wrong": 16,
+        "parameter wrong": 14,
+        "numbers in the condition wrong": 9,
+        "unit wrong": 4,
+        "row missing": 4,
+        "value invented": 2,
+        "values joined": 2,
+        "digits wrong": 1,
+        "row invented": 1
+      }
+    },
+    "held-out: geometry": {
+      "rows": 34,
+      "values": 58,
+      "values_right": 52,
+      "parameter_right": 30,
+      "condition_right": 17,
+      "unit_right": 27,
+      "rows_right": 17,
+      "rows_flagged": 14,
+      "rows_wrong_without_flag": 0,
+      "errors": {
+        "numbers in the condition wrong": 8,
+        "words in the condition wrong": 6,
+        "unit wrong": 4,
+        "row missing": 3,
+        "value invented": 2,
+        "values joined": 2,
+        "parameter wrong": 1,
+        "digits wrong": 1
+      }
+    },
+    "held-out: geometry, scan": {
+      "rows": 54,
+      "values": 81,
+      "values_right": 24,
+      "parameter_right": 0,
+      "condition_right": 9,
+      "unit_right": 18,
+      "rows_right": 0,
+      "rows_flagged": 20,
+      "rows_wrong_without_flag": 0,
+      "errors": {
+        "row missing": 34,
+        "parameter wrong": 20,
+        "row invented": 14,
+        "numbers in the condition wrong": 8,
+        "words in the condition wrong": 3,
+        "digits wrong": 2,
+        "unit wrong": 1,
+        "unit missing": 1
+      }
+    }
+  },
+  "revision_changes": {
+    "labelled": 17,
+    "geometry": {
+      "found": 17,
+      "false": 0
+    },
+    "geometry, clean": {
+      "found": 5,
+      "false": 65
+    },
+    "geometry, worn": {
+      "found": 7,
+      "false": 58
+    }
+  },
+  "pages": [
+    {
+      "document": "opa1656",
+      "page": 6,
+      "set": "development",
+      "text lines": {
+        "rows": 38,
+        "values": 47,
+        "values_right": 32,
+        "parameter_right": 0,
+        "condition_right": 3,
+        "unit_right": 27,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 40,
+        "errors": {
+          "parameter wrong": 36,
+          "numbers in the condition wrong": 33,
+          "unit missing": 8,
+          "value under the wrong heading": 6,
+          "values joined": 6,
+          "row invented": 4,
+          "value invented": 2,
+          "digits wrong": 2,
+          "row missing": 2,
+          "value missing": 1,
+          "unit wrong": 1
+        }
+      },
+      "table finder": {
+        "rows": 38,
+        "values": 47,
+        "values_right": 0,
+        "parameter_right": 38,
+        "condition_right": 16,
+        "unit_right": 6,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 38,
+        "errors": {
+          "values joined": 38,
+          "unit missing": 32,
+          "value under the wrong heading": 31,
+          "numbers in the condition wrong": 22,
+          "value missing": 6,
+          "value invented": 3
+        }
+      },
+      "geometry": {
+        "rows": 38,
+        "values": 47,
+        "values_right": 47,
+        "parameter_right": 38,
+        "condition_right": 38,
+        "unit_right": 38,
+        "rows_right": 38,
+        "rows_flagged": 4,
+        "rows_wrong_without_flag": 0,
+        "errors": {},
+        "citations_right": 47,
+        "citations": 47
+      },
+      "geometry, clean": {
+        "rows": 38,
+        "values": 47,
+        "values_right": 44,
+        "parameter_right": 38,
+        "condition_right": 28,
+        "unit_right": 6,
+        "rows_right": 2,
+        "rows_flagged": 36,
+        "rows_wrong_without_flag": 2,
+        "errors": {
+          "unit missing": 32,
+          "words in the condition wrong": 5,
+          "numbers in the condition wrong": 5,
+          "digits wrong": 3
+        },
+        "citations_right": 44,
+        "citations": 47
+      },
+      "geometry, worn": {
+        "rows": 38,
+        "values": 47,
+        "values_right": 43,
+        "parameter_right": 34,
+        "condition_right": 18,
+        "unit_right": 26,
+        "rows_right": 5,
+        "rows_flagged": 26,
+        "rows_wrong_without_flag": 5,
+        "errors": {
+          "numbers in the condition wrong": 13,
+          "unit wrong": 12,
+          "words in the condition wrong": 7,
+          "parameter wrong": 4,
+          "digits wrong": 3,
+          "sign wrong": 1
+        },
+        "citations_right": 43,
+        "citations": 47
+      }
+    },
+    {
+      "document": "opa1656-2019",
+      "page": 5,
+      "set": "development",
+      "text lines": {
+        "rows": 36,
+        "values": 45,
+        "values_right": 30,
+        "parameter_right": 0,
+        "condition_right": 3,
+        "unit_right": 29,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 39,
+        "errors": {
+          "parameter wrong": 33,
+          "numbers in the condition wrong": 30,
+          "value under the wrong heading": 6,
+          "values joined": 6,
+          "row invented": 6,
+          "unit missing": 3,
+          "row missing": 3,
+          "value invented": 1,
+          "value missing": 1,
+          "digits wrong": 1,
+          "unit wrong": 1
+        }
+      },
+      "table finder": {
+        "rows": 36,
+        "values": 45,
+        "values_right": 0,
+        "parameter_right": 34,
+        "condition_right": 0,
+        "unit_right": 31,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 36,
+        "errors": {
+          "values joined": 36,
+          "numbers in the condition wrong": 28,
+          "value under the wrong heading": 27,
+          "words in the condition wrong": 8,
+          "unit wrong": 5,
+          "value invented": 5,
+          "parameter wrong": 2,
+          "value missing": 1
+        }
+      },
+      "geometry": {
+        "rows": 36,
+        "values": 45,
+        "values_right": 45,
+        "parameter_right": 36,
+        "condition_right": 36,
+        "unit_right": 36,
+        "rows_right": 36,
+        "rows_flagged": 4,
+        "rows_wrong_without_flag": 0,
+        "errors": {},
+        "citations_right": 44,
+        "citations": 45
+      },
+      "geometry, clean": {
+        "rows": 36,
+        "values": 45,
+        "values_right": 43,
+        "parameter_right": 36,
+        "condition_right": 24,
+        "unit_right": 6,
+        "rows_right": 1,
+        "rows_flagged": 33,
+        "rows_wrong_without_flag": 3,
+        "errors": {
+          "unit missing": 30,
+          "numbers in the condition wrong": 8,
+          "words in the condition wrong": 4,
+          "digits wrong": 2
+        },
+        "citations_right": 42,
+        "citations": 45
+      },
+      "geometry, worn": {
+        "rows": 36,
+        "values": 45,
+        "values_right": 42,
+        "parameter_right": 32,
+        "condition_right": 17,
+        "unit_right": 24,
+        "rows_right": 7,
+        "rows_flagged": 22,
+        "rows_wrong_without_flag": 6,
+        "errors": {
+          "numbers in the condition wrong": 14,
+          "unit wrong": 11,
+          "words in the condition wrong": 5,
+          "parameter wrong": 4,
+          "digits wrong": 2,
+          "sign wrong": 1,
+          "unit missing": 1
+        },
+        "citations_right": 41,
+        "citations": 45
+      }
+    },
+    {
+      "document": "tlv1117",
+      "page": 7,
+      "set": "development",
+      "text lines": {
+        "rows": 44,
+        "values": 102,
+        "values_right": 99,
+        "parameter_right": 0,
+        "condition_right": 0,
+        "unit_right": 6,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 46,
+        "errors": {
+          "numbers in the condition wrong": 44,
+          "parameter wrong": 44,
+          "unit missing": 38,
+          "value under the wrong heading": 3,
+          "values joined": 3,
+          "row invented": 2
+        }
+      },
+      "table finder": {
+        "rows": 44,
+        "values": 102,
+        "values_right": 0,
+        "parameter_right": 18,
+        "condition_right": 44,
+        "unit_right": 44,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 44,
+        "errors": {
+          "values joined": 44,
+          "parameter wrong": 26,
+          "value invented": 22,
+          "value under the wrong heading": 4
+        }
+      },
+      "geometry": {
+        "rows": 44,
+        "values": 102,
+        "values_right": 102,
+        "parameter_right": 44,
+        "condition_right": 44,
+        "unit_right": 44,
+        "rows_right": 44,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 0,
+        "errors": {},
+        "citations_right": 102,
+        "citations": 102
+      },
+      "geometry, clean": {
+        "rows": 44,
+        "values": 102,
+        "values_right": 102,
+        "parameter_right": 44,
+        "condition_right": 0,
+        "unit_right": 0,
+        "rows_right": 0,
+        "rows_flagged": 44,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "unit missing": 44,
+          "words in the condition wrong": 30,
+          "numbers in the condition wrong": 14
+        },
+        "citations_right": 102,
+        "citations": 102
+      },
+      "geometry, worn": {
+        "rows": 44,
+        "values": 102,
+        "values_right": 100,
+        "parameter_right": 31,
+        "condition_right": 0,
+        "unit_right": 29,
+        "rows_right": 0,
+        "rows_flagged": 31,
+        "rows_wrong_without_flag": 11,
+        "errors": {
+          "words in the condition wrong": 26,
+          "numbers in the condition wrong": 18,
+          "unit missing": 15,
+          "parameter wrong": 13,
+          "value missing": 2
+        },
+        "citations_right": 100,
+        "citations": 100
+      }
+    },
+    {
+      "document": "lm317",
+      "page": 8,
+      "set": "development",
+      "text lines": {
+        "rows": 24,
+        "values": 42,
+        "values_right": 31,
+        "parameter_right": 3,
+        "condition_right": 0,
+        "unit_right": 9,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 23,
+        "errors": {
+          "numbers in the condition wrong": 20,
+          "parameter wrong": 20,
+          "unit missing": 14,
+          "value under the wrong heading": 5,
+          "values joined": 5,
+          "words in the condition wrong": 3,
+          "row missing": 1
+        }
+      },
+      "table finder": {
+        "rows": 24,
+        "values": 42,
+        "values_right": 0,
+        "parameter_right": 0,
+        "condition_right": 0,
+        "unit_right": 15,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 15,
+        "errors": {
+          "parameter wrong": 15,
+          "values joined": 15,
+          "numbers in the condition wrong": 10,
+          "value invented": 10,
+          "row missing": 9,
+          "words in the condition wrong": 5,
+          "value under the wrong heading": 2
+        }
+      },
+      "geometry": {
+        "rows": 24,
+        "values": 42,
+        "values_right": 42,
+        "parameter_right": 24,
+        "condition_right": 24,
+        "unit_right": 24,
+        "rows_right": 24,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 0,
+        "errors": {},
+        "citations_right": 42,
+        "citations": 42
+      },
+      "geometry, clean": {
+        "rows": 24,
+        "values": 42,
+        "values_right": 42,
+        "parameter_right": 24,
+        "condition_right": 12,
+        "unit_right": 21,
+        "rows_right": 12,
+        "rows_flagged": 12,
+        "rows_wrong_without_flag": 3,
+        "errors": {
+          "words in the condition wrong": 8,
+          "numbers in the condition wrong": 4,
+          "unit wrong": 3
+        },
+        "citations_right": 42,
+        "citations": 42
+      },
+      "geometry, worn": {
+        "rows": 24,
+        "values": 42,
+        "values_right": 42,
+        "parameter_right": 24,
+        "condition_right": 3,
+        "unit_right": 19,
+        "rows_right": 2,
+        "rows_flagged": 24,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "words in the condition wrong": 14,
+          "numbers in the condition wrong": 7,
+          "unit wrong": 5
+        },
+        "citations_right": 42,
+        "citations": 42
+      }
+    },
+    {
+      "document": "ne5532",
+      "page": 4,
+      "set": "development",
+      "text lines": {
+        "rows": 27,
+        "values": 37,
+        "values_right": 15,
+        "parameter_right": 0,
+        "condition_right": 3,
+        "unit_right": 7,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 23,
+        "errors": {
+          "parameter wrong": 21,
+          "numbers in the condition wrong": 15,
+          "value under the wrong heading": 15,
+          "unit missing": 14,
+          "values joined": 10,
+          "row missing": 6,
+          "words in the condition wrong": 3,
+          "row invented": 2
+        }
+      },
+      "table finder": {
+        "rows": 27,
+        "values": 37,
+        "values_right": 2,
+        "parameter_right": 21,
+        "condition_right": 0,
+        "unit_right": 17,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 20,
+        "errors": {
+          "values joined": 20,
+          "numbers in the condition wrong": 11,
+          "words in the condition wrong": 11,
+          "value under the wrong heading": 10,
+          "unit missing": 5,
+          "row missing": 5,
+          "value invented": 4,
+          "parameter wrong": 1
+        }
+      },
+      "geometry": {
+        "rows": 27,
+        "values": 37,
+        "values_right": 37,
+        "parameter_right": 27,
+        "condition_right": 27,
+        "unit_right": 27,
+        "rows_right": 27,
+        "rows_flagged": 1,
+        "rows_wrong_without_flag": 0,
+        "errors": {},
+        "citations_right": 37,
+        "citations": 37
+      },
+      "geometry, clean": {
+        "rows": 27,
+        "values": 37,
+        "values_right": 37,
+        "parameter_right": 26,
+        "condition_right": 25,
+        "unit_right": 26,
+        "rows_right": 23,
+        "rows_flagged": 10,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "words in the condition wrong": 2,
+          "unit wrong": 1,
+          "parameter wrong": 1
+        },
+        "citations_right": 37,
+        "citations": 37
+      },
+      "geometry, worn": {
+        "rows": 27,
+        "values": 37,
+        "values_right": 37,
+        "parameter_right": 26,
+        "condition_right": 12,
+        "unit_right": 16,
+        "rows_right": 11,
+        "rows_flagged": 25,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "numbers in the condition wrong": 12,
+          "unit wrong": 11,
+          "words in the condition wrong": 3,
+          "parameter wrong": 1,
+          "row invented": 1
+        },
+        "citations_right": 38,
+        "citations": 38
+      }
+    },
+    {
+      "document": "ap2112",
+      "page": 4,
+      "set": "development",
+      "text lines": {
+        "rows": 24,
+        "values": 37,
+        "values_right": 17,
+        "parameter_right": 0,
+        "condition_right": 3,
+        "unit_right": 6,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 11,
+        "errors": {
+          "row missing": 13,
+          "parameter wrong": 11,
+          "numbers in the condition wrong": 8,
+          "unit missing": 5,
+          "digits wrong": 3,
+          "value missing": 1
+        }
+      },
+      "table finder": {
+        "rows": 24,
+        "values": 37,
+        "values_right": 37,
+        "parameter_right": 24,
+        "condition_right": 11,
+        "unit_right": 24,
+        "rows_right": 11,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 13,
+        "errors": {
+          "numbers in the condition wrong": 13
+        }
+      },
+      "geometry": {
+        "rows": 24,
+        "values": 37,
+        "values_right": 37,
+        "parameter_right": 24,
+        "condition_right": 24,
+        "unit_right": 24,
+        "rows_right": 24,
+        "rows_flagged": 3,
+        "rows_wrong_without_flag": 0,
+        "errors": {},
+        "citations_right": 35,
+        "citations": 37
+      },
+      "geometry, clean": {
+        "rows": 24,
+        "values": 37,
+        "values_right": 37,
+        "parameter_right": 24,
+        "condition_right": 11,
+        "unit_right": 19,
+        "rows_right": 2,
+        "rows_flagged": 19,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "words in the condition wrong": 12,
+          "value invented": 5,
+          "unit wrong": 5,
+          "numbers in the condition wrong": 1
+        },
+        "citations_right": 35,
+        "citations": 42
+      },
+      "geometry, worn": {
+        "rows": 24,
+        "values": 37,
+        "values_right": 37,
+        "parameter_right": 24,
+        "condition_right": 11,
+        "unit_right": 16,
+        "rows_right": 6,
+        "rows_flagged": 19,
+        "rows_wrong_without_flag": 1,
+        "errors": {
+          "words in the condition wrong": 12,
+          "unit wrong": 8,
+          "numbers in the condition wrong": 1
+        },
+        "citations_right": 35,
+        "citations": 37
+      }
+    },
+    {
+      "document": "1n4148",
+      "page": 2,
+      "set": "development",
+      "text lines": {
+        "rows": 9,
+        "values": 9,
+        "values_right": 0,
+        "parameter_right": 0,
+        "condition_right": 0,
+        "unit_right": 9,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 39,
+        "errors": {
+          "row invented": 30,
+          "numbers in the condition wrong": 9,
+          "parameter wrong": 9,
+          "value under the wrong heading": 9,
+          "values joined": 9
+        }
+      },
+      "table finder": {
+        "rows": 9,
+        "values": 9,
+        "values_right": 9,
+        "parameter_right": 0,
+        "condition_right": 0,
+        "unit_right": 9,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 9,
+        "errors": {
+          "numbers in the condition wrong": 9,
+          "parameter wrong": 9
+        }
+      },
+      "geometry": {
+        "rows": 9,
+        "values": 9,
+        "values_right": 9,
+        "parameter_right": 9,
+        "condition_right": 9,
+        "unit_right": 9,
+        "rows_right": 9,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "row invented": 1
+        },
+        "citations_right": 10,
+        "citations": 10
+      },
+      "geometry, clean": {
+        "rows": 9,
+        "values": 9,
+        "values_right": 9,
+        "parameter_right": 9,
+        "condition_right": 6,
+        "unit_right": 9,
+        "rows_right": 6,
+        "rows_flagged": 9,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "words in the condition wrong": 3,
+          "row invented": 2
+        },
+        "citations_right": 9,
+        "citations": 11
+      },
+      "geometry, worn": {
+        "rows": 9,
+        "values": 9,
+        "values_right": 9,
+        "parameter_right": 9,
+        "condition_right": 5,
+        "unit_right": 9,
+        "rows_right": 5,
+        "rows_flagged": 9,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "words in the condition wrong": 4,
+          "row invented": 3
+        },
+        "citations_right": 9,
+        "citations": 12
+      }
+    },
+    {
+      "document": "mcp6002",
+      "page": 3,
+      "set": "held-out",
+      "text lines": {
+        "rows": 17,
+        "values": 25,
+        "values_right": 0,
+        "parameter_right": 0,
+        "condition_right": 4,
+        "unit_right": 0,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 4,
+        "errors": {
+          "row missing": 13,
+          "digits wrong": 4,
+          "parameter wrong": 4,
+          "unit wrong": 2,
+          "unit missing": 2
+        }
+      },
+      "table finder": {
+        "rows": 17,
+        "values": 25,
+        "values_right": 16,
+        "parameter_right": 0,
+        "condition_right": 5,
+        "unit_right": 9,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 14,
+        "errors": {
+          "parameter wrong": 13,
+          "numbers in the condition wrong": 7,
+          "unit wrong": 4,
+          "row missing": 4,
+          "value invented": 2,
+          "values joined": 2,
+          "words in the condition wrong": 1,
+          "digits wrong": 1,
+          "row invented": 1
+        }
+      },
+      "geometry": {
+        "rows": 17,
+        "values": 25,
+        "values_right": 19,
+        "parameter_right": 13,
+        "condition_right": 0,
+        "unit_right": 10,
+        "rows_right": 0,
+        "rows_flagged": 14,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "numbers in the condition wrong": 8,
+          "words in the condition wrong": 6,
+          "unit wrong": 4,
+          "row missing": 3,
+          "value invented": 2,
+          "values joined": 2,
+          "parameter wrong": 1,
+          "digits wrong": 1
+        },
+        "citations_right": 24,
+        "citations": 26
+      }
+    },
+    {
+      "document": "ld1117",
+      "page": 9,
+      "set": "held-out",
+      "text lines": {
+        "rows": 17,
+        "values": 33,
+        "values_right": 30,
+        "parameter_right": 0,
+        "condition_right": 2,
+        "unit_right": 15,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 23,
+        "errors": {
+          "parameter wrong": 17,
+          "numbers in the condition wrong": 15,
+          "row invented": 6,
+          "value under the wrong heading": 2,
+          "values joined": 2,
+          "unit missing": 2
+        }
+      },
+      "table finder": {
+        "rows": 17,
+        "values": 33,
+        "values_right": 33,
+        "parameter_right": 16,
+        "condition_right": 0,
+        "unit_right": 17,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 3,
+        "errors": {
+          "words in the condition wrong": 15,
+          "numbers in the condition wrong": 2,
+          "parameter wrong": 1
+        }
+      },
+      "geometry": {
+        "rows": 17,
+        "values": 33,
+        "values_right": 33,
+        "parameter_right": 17,
+        "condition_right": 17,
+        "unit_right": 17,
+        "rows_right": 17,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 0,
+        "errors": {},
+        "citations_right": 33,
+        "citations": 33
+      }
+    },
+    {
+      "document": "signetics7410",
+      "page": 3,
+      "set": "held-out",
+      "geometry, scan": {
+        "rows": 34,
+        "values": 55,
+        "values_right": 0,
+        "parameter_right": 0,
+        "condition_right": 0,
+        "unit_right": 0,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "row missing": 34,
+          "row invented": 14
+        }
+      }
+    },
+    {
+      "document": "clipper-1987",
+      "page": 94,
+      "set": "held-out",
+      "geometry, scan": {
+        "rows": 20,
+        "values": 26,
+        "values_right": 24,
+        "parameter_right": 0,
+        "condition_right": 9,
+        "unit_right": 18,
+        "rows_right": 0,
+        "rows_flagged": 20,
+        "rows_wrong_without_flag": 0,
+        "errors": {
+          "parameter wrong": 20,
+          "numbers in the condition wrong": 8,
+          "words in the condition wrong": 3,
+          "digits wrong": 2,
+          "unit wrong": 1,
+          "unit missing": 1
+        }
+      }
+    },
+    {
+      "document": "rtul-1966",
+      "page": 19,
+      "set": "held-out",
+      "geometry, scan": {
+        "rows": 0,
+        "values": 0,
+        "values_right": 0,
+        "parameter_right": 0,
+        "condition_right": 0,
+        "unit_right": 0,
+        "rows_right": 0,
+        "rows_flagged": 0,
+        "rows_wrong_without_flag": 0,
+        "errors": {}
+      }
+    }
+  ]
+}
