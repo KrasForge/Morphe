@@ -15,6 +15,7 @@ from morphe.kicad.visual import ViewSet
 from morphe.kicad.visual_review import VisualReview
 from morphe.project import Project
 from morphe.receipt import Receipt
+from morphe.verifier.planned import PLANNED
 
 SCHEMAS = {
     "morphe.project-v1.json": Project,
@@ -34,6 +35,7 @@ CHECK_INPUTS = {
     "power-sequencing.schema.json": SequencingRules,
     "visual-review.schema.json": VisualReview,
 }
+PLANNED_INPUTS = {f"planned/{name}.schema.json": model for name, (model, _) in PLANNED.items()}
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
 DIRECTORY = Path(__file__).parents[1] / "schemas"
 
@@ -49,5 +51,6 @@ def input_text(model) -> str:
 if __name__ == "__main__":
     for name, model in SCHEMAS.items():
         (DIRECTORY / name).write_text(text(model))
-    for name, model in CHECK_INPUTS.items():
+    (DIRECTORY / "planned").mkdir(exist_ok=True)
+    for name, model in (CHECK_INPUTS | PLANNED_INPUTS).items():
         (DIRECTORY / name).write_text(input_text(model))

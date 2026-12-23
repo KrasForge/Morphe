@@ -1,0 +1,230 @@
+{
+  "$defs": {
+    "DatasheetEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "manufacturer": {
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "extracted_constraint": {
+          "minLength": 1,
+          "title": "Extracted Constraint",
+          "type": "string"
+        },
+        "source_location": {
+          "minLength": 1,
+          "title": "Source Location",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "document",
+        "manufacturer",
+        "revision",
+        "extracted_constraint",
+        "source_location"
+      ],
+      "title": "DatasheetEvidence",
+      "type": "object"
+    },
+    "SourceDigest": {
+      "additionalProperties": false,
+      "description": "Ties extracted values to the file they come from. The verifier never opens it.",
+      "properties": {
+        "file": {
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "extractor": {
+          "description": "Name and version of the program that read it",
+          "minLength": 1,
+          "title": "Extractor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "extractor"
+      ],
+      "title": "SourceDigest",
+      "type": "object"
+    },
+    "TypedPin": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "pin": {
+          "minLength": 1,
+          "title": "Pin",
+          "type": "string"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None if the pin is not connected",
+          "title": "Net"
+        },
+        "symbol_type": {
+          "description": "Type in the schematic symbol",
+          "enum": [
+            "input",
+            "output",
+            "bidirectional",
+            "tri_state",
+            "passive",
+            "power_in",
+            "power_out",
+            "open_collector",
+            "open_emitter",
+            "no_connect",
+            "unspecified"
+          ],
+          "title": "Symbol Type",
+          "type": "string"
+        },
+        "datasheet_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "input",
+                "output",
+                "bidirectional",
+                "tri_state",
+                "passive",
+                "power_in",
+                "power_out",
+                "open_collector",
+                "open_emitter",
+                "no_connect",
+                "unspecified"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Type in the data sheet; None if nobody looked it up",
+          "title": "Datasheet Type"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasheetEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "reference",
+        "pin",
+        "net",
+        "symbol_type"
+      ],
+      "title": "TypedPin",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/SourceDigest"
+    },
+    "pins": {
+      "items": {
+        "$ref": "#/$defs/TypedPin"
+      },
+      "maxItems": 20000,
+      "minItems": 1,
+      "title": "Pins",
+      "type": "array"
+    },
+    "driven_externally": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {},
+      "description": "Net: why it has a source outside of the schematic",
+      "title": "Driven Externally",
+      "type": "object"
+    }
+  },
+  "required": [
+    "source",
+    "pins"
+  ],
+  "title": "PinElectricalTypesInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
