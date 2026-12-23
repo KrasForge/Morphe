@@ -1,0 +1,21 @@
+parameter	condition	min	typ	max	unit
+Setup Time		15.0			ns
+Hold Time		0			ns
+Clock to Transition Time		0		20	ns
+Clock to Transition Time		0		17	ns
+Clock to Transition Time		0		15	ns
+Output Rise Time				11	ns
+Output Fall Time				7	ns
+Input HIGH Voltage		2.0		VCC	V
+Input LOW Voltage		-0.5		0.8	V
+Output HIGH Voltage	VCC = 4.75 V IOH = -20µA	4.7			V
+Output HIGH Voltage	VCC = 4.35 V IOH = -2mA	4.3			V
+Output LOW Voltage	VCC = 5.25 V IOL = +20µA	.2		0.4	V
+Output LOW Voltage	VCC = 5.25 V IOL = +2mA			0.45	V
+Input Leakage Current	VIN = 0 to 5.25 V Inputs Only			±10	µA
+Input HIGH Current RP = 220 ohms	Bidirectional I/O Only			±10	µA
+Input LOW Current RP = 220 ohms	Bidirectional I/O Only VIL = 0.55 V			-22	mA
+Input Capacitance	Inputs			18	pF
+Input Capacitance	Bidirectional I/O			28	pF
+Supply Current	TA = 0°C, VCC = 5.25 V			1.2	A
+Power Dissipation	fosc = 66.7 MHz BCLK load = 100pF			6.0	W

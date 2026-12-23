@@ -127,3 +127,45 @@ def score(rows: list[dict], expected: list[dict]) -> dict:
         "rows_wrong_without_flag": silent + sum(not r["problems"] for r in extra),
         "errors": dict(sorted(taxonomy.items(), key=lambda item: -item[1])),
     }
+
+
+def changes(old: list[dict], new: list[dict]) -> set[tuple]:
+    """What differs between two revisions: (kind, parameter, condition, field, old, new)."""
+
+    def index(rows):
+        found: dict[tuple, dict] = {}
+        for r in rows:
+            key = (bare(r["parameter"]), bare(r["condition"]), bare(r["unit"]))
+            while key in found:
+                key = (*key, "again")
+            found[key] = r
+        return found
+
+    before, after, result = index(old), index(new), set()
+    for key in before.keys() | after.keys():
+        one, two = before.get(key), after.get(key)
+        if one is None or two is None:
+            result.add(("added" if one is None else "removed", *key))
+            continue
+        for f in LIMITS:
+            if not same(f, one[f], two[f]):
+                result.add(("changed", *key, f, bare(one[f]), bare(two[f])))
+    return result
+
+
+def cited(rows: list[dict], words: list) -> tuple[int, int]:
+    """For how many values does the page itself hold the value at the place cited?
+
+    `words` are those of the PDF, also for rows that were read from an image of the page.
+    """
+    right = total = 0
+    for r in rows:
+        for field, (x0, y0, x1, y1) in r["box"].items():
+            total += 1
+            there = [
+                w
+                for w in sorted(words, key=lambda w: w[0])
+                if x0 - 2 <= (w[0] + w[2]) / 2 <= x1 + 2 and y0 - 2 <= (w[1] + w[3]) / 2 <= y1 + 2
+            ]
+            right += bare(r[field]) == bare(" ".join(w[4] for w in there))
+    return right, total

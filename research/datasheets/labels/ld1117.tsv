@@ -1,0 +1,18 @@
+parameter	condition	min	typ	max	unit
+Output voltage	Vin = 3.2 V, IO = 10 mA, TJ = 25 °C	1.188	1.20	1.212	V
+Output voltage	IO = 10 to 800 mA Vin - VO = 1.4 to 10 V	1.140	1.20	1.260	V
+Line regulation	Vin - VO = 1.5 to 13.75 V, IO = 10 mA		0.035	0.2	%
+Load regulation	Vin - VO = 3 V, IO = 10 to 800 mA		0.1	0.4	%
+Temperature stability			0.5		%
+Long term stability	1000 hrs, TJ = 125 °C		0.3		%
+Operating input voltage				15	V
+Adjustment pin current	Vin ≤ 15 V		60	120	µA
+Adjustment pin current change	Vin - VO = 1.4 to 10 V IO = 10 to 800 mA		1	5	µA
+Minimum load current	Vin = 15 V		2	5	mA
+Output current	Vin - VO = 5 V, TJ = 25 °C	800	950	1300	mA
+Output noise (%VO)	B = 10 Hz to 10 kHz, TJ = 25 °C		0.003		%
+Supply voltage rejection	IO = 40 mA, f = 120 Hz, TJ = 25 °C Vin - VO = 3 V, Vripple = 1 VPP	60	75		dB
+Dropout voltage	IO = 100 mA		1	1.1	V
+Dropout voltage	IO = 500 mA		1.05	1.15	V
+Dropout voltage	IO = 800 mA		1.10	1.2	V
+Thermal regulation	Ta = 25 °C, 30 ms Pulse		0.01	0.1	%/W

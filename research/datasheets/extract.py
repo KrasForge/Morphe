@@ -213,6 +213,8 @@ def _headings(words):
                 groups.append({})
             groups[-1][name] = w
         result.append((groups, max(w[3] for _, w in line), min(right, default=None)))
+    if not result:
+        return []
     ends = [min(w[1] for g in groups for w in g.values()) for groups, _, _ in result[1:]]
     return [
         (groups, top, end, unit)
