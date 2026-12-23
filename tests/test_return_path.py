@@ -17,7 +17,7 @@ from research.return_path_solver import (  # noqa: E402
     solve,
 )
 
-REPORT = Path(__file__).parents[1] / "docs/research/return-path-solver.json"
+REPORT = Path(__file__).parents[1] / "research/results/return-path-solver.json"
 LINE = [(2.0, 4.0), (12.0, 4.0)]
 
 

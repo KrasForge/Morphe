@@ -38,7 +38,7 @@ Answer `fault`, `nothing` or `occluded` for each. Use `occluded` for everything 
 an inner layer or behind a missing model, and say what hides it. An image only nominates a fault:
 add the result of another check, or leave it unconfirmed. Exchanged nets look perfectly normal.
 Record the review as `kicad.visual_review.VisualReview`. The
-[evaluation](../../../docs/research/visual-review.md) shows what images found and missed.
+[evaluation](../../../research/results/visual-review-evaluation.json) shows what images found and missed.
 
 Write structured blocker/major/minor/observation findings with evidence, affected objects,
 explanation and remediation. State what could not be seen. Verify suspected faults in

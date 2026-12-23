@@ -37,4 +37,5 @@ provenance and avoid committing documents without permission.
 Python >=3.12; run pytest, ruff check ., and CLI smoke checks. Prefer typed boundaries,
 shell-free bounded processes, explicit units and fail-closed parsing. Tests must not require
 KiCad or ngspice unless marked integration. Source design files are inputs to verification;
-outputs belong in separate invocation directories. See docs/architecture.md and role profiles.
+outputs belong in separate invocation directories. See openwiki/architecture/overview.md
+and role profiles.
