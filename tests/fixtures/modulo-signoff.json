@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "format": "modulo.signoff-v1",
+    "key_id": "3ef21435c3e5c05119155b717a1fd0a35a09081fe5525d536487c95980e411b6",
+    "receipt_id": "00000000-0000-4000-8000-000000000011",
+    "card_id": "00000000-0000-4000-8000-000000000012",
+    "card_revision": "2",
+    "source": "audit-core",
+    "kind": "security_finding_triage",
+    "external_id": "demo/F-1",
+    "artifact_sha256": "8bf18252cb6dadd5f42fca108271e688696209cdb6fae22e32318b204e6eb37d",
+    "artifact_checked": "card",
+    "outcome": "MERGED",
+    "principal": "https://id.example.test|person",
+    "rationale": "Same as F-2 ✓ 😀\n\"quoted\"",
+    "decided_at": "2026-12-01T10:00:00.000Z"
+  },
+  "canonical": "[\"modulo.signoff-v1\",\"3ef21435c3e5c05119155b717a1fd0a35a09081fe5525d536487c95980e411b6\",\"00000000-0000-4000-8000-000000000011\",\"00000000-0000-4000-8000-000000000012\",\"2\",\"audit-core\",\"security_finding_triage\",\"demo/F-1\",\"8bf18252cb6dadd5f42fca108271e688696209cdb6fae22e32318b204e6eb37d\",\"card\",\"MERGED\",\"https://id.example.test|person\",\"Same as F-2 ✓ 😀\\n\\\"quoted\\\"\",\"2026-12-01T10:00:00.000Z\"]",
+  "envelope": {
+    "decisionId": "00000000-0000-4000-8000-000000000011",
+    "signatureState": "SERVER_SIGNED",
+    "formatVersion": 1,
+    "algorithm": "Ed25519",
+    "keyId": "3ef21435c3e5c05119155b717a1fd0a35a09081fe5525d536487c95980e411b6",
+    "publicKey": "MCowBQYDK2VwAyEA04JJGjpSmjZoFawCrfIehKsB3AhhCfZzviOEsr2IJk8=",
+    "statement": "[\"modulo.signoff-v1\",\"3ef21435c3e5c05119155b717a1fd0a35a09081fe5525d536487c95980e411b6\",\"00000000-0000-4000-8000-000000000011\",\"00000000-0000-4000-8000-000000000012\",\"2\",\"audit-core\",\"security_finding_triage\",\"demo/F-1\",\"8bf18252cb6dadd5f42fca108271e688696209cdb6fae22e32318b204e6eb37d\",\"card\",\"MERGED\",\"https://id.example.test|person\",\"Same as F-2 ✓ 😀\\n\\\"quoted\\\"\",\"2026-12-01T10:00:00.000Z\"]",
+    "digest": "6ba380c247cce44cd733ff66ca395c1a94e57fc9ba7691bfd934cf7da115063a",
+    "signature": "+5VRp5uD30dsjqgYPI41WvZDhpJ/Ds879VlvpcQzbMqJkYvKFaQdiqESFi5R0t7njR4ITweobtsikYPtZjeBDw==",
+    "anchored": false
+  }
+}

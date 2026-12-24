@@ -14,6 +14,8 @@ from morphe.bom.adafruit import Adafruit
 from morphe.bom.importer import import_bom
 from morphe.bom.jlcsearch import JLCSearch
 from morphe.bom.policy import BOMPolicy, audit_bom
+from morphe.bom.rollup import Bom
+from morphe.bom.stock import book_stock, check_stock, client
 from morphe.card import make_card
 from morphe.config import load_yaml, validate_document
 from morphe.datasheets.registry import Registry, SourcedLimit
@@ -29,6 +31,7 @@ from morphe.receipt import verify as verify_receipt
 from morphe.release import GateConfig, evaluate
 from morphe.release.attestations import Attestation, TrustedSigner
 from morphe.release.coordinator import ReleaseProject, finalize_release, identify, release
+from morphe.signoff import make_signoff_card, verify_signoff
 from morphe.simulation.corners import AudioFilterSweep, PowerSweep
 from morphe.simulation.workflow import SimulationJob, run_job
 from morphe.verification.environment import diagnose
@@ -69,6 +72,16 @@ def main(argv: list[str] | None = None) -> int:
     card.add_argument("--key", required=True, help="Name of the proposal")
     card.add_argument("--previous", type=Path, help="Export to compare with")
     card.add_argument("--public-key", type=Path, help="Refuse a receipt this key did not sign")
+    ask = sub.add_parser("signoff-card", help="Print the card that asks Modulo's inbox to release")
+    ask.add_argument("output", type=Path, help="Directory written by export-fab")
+    signoff = sub.add_parser(
+        "verify-signoff", help="Check a signed approval of exactly these files"
+    )
+    signoff.add_argument("output", type=Path, help="Directory written by export-fab")
+    signoff.add_argument(
+        "--receipts", type=Path, required=True, help="Receipts fetched from Modulo"
+    )
+    signoff.add_argument("--trusted-key", required=True, help="SHA-256 of Modulo's signing key")
     environment = sub.add_parser("doctor", help="Look for the external tools")
     environment.add_argument("--probe-mcp", action="store_true")
     validate = sub.add_parser("validate")
@@ -96,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
     bom = sub.add_parser("check-bom")
     bom.add_argument("document", type=Path)
     bom.add_argument("--policy", type=Path)
+    for name in ("check-stock", "book-stock"):  # the second takes the parts out
+        stock = sub.add_parser(name)
+        stock.add_argument("document", type=Path, help="bom.json of audit_bom (morphe.bom-v1)")
+        stock.add_argument("--boards", type=int, default=1)
+    stock.add_argument("--id", required=True, help="name of the booking; the same one counts once")
     power = sub.add_parser("check-power")
     power.add_argument("document", type=Path)
     sourcing = sub.add_parser("source-part")
@@ -146,6 +164,13 @@ def main(argv: list[str] | None = None) -> int:
                 if args.policy
                 else VerificationReport(results=check_bom(items))
             )
+        elif args.command in {"check-stock", "book-stock"}:
+            bom_ = Bom.model_validate_json(args.document.read_text(encoding="utf-8"))
+            if args.command == "check-stock":
+                check, _ = check_stock(bom_, args.boards, client())
+            else:
+                check = book_stock(bom_, args.boards, args.id, client())
+            report = VerificationReport(results=(check,))
         elif args.command == "check-power":
             report = PowerTree.model_validate(load_yaml(args.document)).audit()
         elif args.command == "source-part":
@@ -187,6 +212,15 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 receipt = verify_receipt(args.output, args.public_key)
             print(json.dumps({"status": "PASS", "key_id": receipt.signature.key_id}))
+            return 0
+        elif args.command == "signoff-card":
+            print(json.dumps(make_signoff_card(args.output), indent=2))
+            return 0
+        elif args.command == "verify-signoff":
+            signed = verify_signoff(
+                args.output, json.loads(args.receipts.read_text()), args.trusted_key
+            )
+            print(json.dumps({"status": "PASS", **signed}))
             return 0
         elif args.command == "release-card":
             proposal = make_card(
