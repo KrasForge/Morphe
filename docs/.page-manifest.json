@@ -30,11 +30,11 @@
       "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6"
     },
     "/docs/domains/engineering-checks.md": {
-      "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
-      "sourceFingerprint": "sha256:992b29cc6b22cbc054b506cf98f02f1584e2b87908baedf49a6652dc28fb9eba",
-      "pageVersion": "sha256:0e5fb8d74c429861c901fa94159f769b5c772d6d11c58569ec60a74b786038d9",
+      "pageVersion": "sha256:ae2f50d9b28a84214441d2698b74206937e6dddb90c8dd0f4ab5189ec01f3aa0",
       "completedBy": "claude-code",
-      "completedRunId": "1cba1035-084b-48ce-a227-9afa321116f6"
+      "completedRunId": "a4b35bd8-2524-4019-9a88-5596ff0b61fa",
+      "gitHead": "de132962b307c00945dcceb8ad9941b2293d2f13",
+      "sourceFingerprint": "sha256:1b8b52f3427fbb46000928aac34a5b67d928f3f4939c3cab9db4df5371668f91"
     },
     "/docs/domains/kicad.md": {
       "gitHead": "6f76aaa0955284c304ec0efaa991c72caa0c0b2e",
