@@ -14,6 +14,8 @@ from morphe.bom.adafruit import Adafruit
 from morphe.bom.importer import import_bom
 from morphe.bom.jlcsearch import JLCSearch
 from morphe.bom.policy import BOMPolicy, audit_bom
+from morphe.bom.rollup import Bom
+from morphe.bom.stock import book_stock, check_stock, client
 from morphe.card import make_card
 from morphe.config import load_yaml, validate_document
 from morphe.datasheets.registry import Registry, SourcedLimit
@@ -107,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
     bom = sub.add_parser("check-bom")
     bom.add_argument("document", type=Path)
     bom.add_argument("--policy", type=Path)
+    for name in ("check-stock", "book-stock"):  # the second takes the parts out
+        stock = sub.add_parser(name)
+        stock.add_argument("document", type=Path, help="bom.json of audit_bom (morphe.bom-v1)")
+        stock.add_argument("--boards", type=int, default=1)
+    stock.add_argument("--id", required=True, help="name of the booking; the same one counts once")
     power = sub.add_parser("check-power")
     power.add_argument("document", type=Path)
     sourcing = sub.add_parser("source-part")
@@ -157,6 +164,13 @@ def main(argv: list[str] | None = None) -> int:
                 if args.policy
                 else VerificationReport(results=check_bom(items))
             )
+        elif args.command in {"check-stock", "book-stock"}:
+            bom_ = Bom.model_validate_json(args.document.read_text(encoding="utf-8"))
+            if args.command == "check-stock":
+                check, _ = check_stock(bom_, args.boards, client())
+            else:
+                check = book_stock(bom_, args.boards, args.id, client())
+            report = VerificationReport(results=(check,))
         elif args.command == "check-power":
             report = PowerTree.model_validate(load_yaml(args.document)).audit()
         elif args.command == "source-part":
