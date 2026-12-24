@@ -138,7 +138,7 @@ def verify_project(root: Path, output: Path) -> VerificationReport:
 
 NOTICE = (
     "Every automatic gate passed for exactly these sources. Nobody has approved them for "
-    "manufacturing: that takes the signed release in openwiki/workflows/manufacturing-release.md."
+    "manufacturing: that takes the signed release in docs/workflows/manufacturing-release.md."
 )
 
 
