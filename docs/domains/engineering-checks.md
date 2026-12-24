@@ -5,8 +5,10 @@ description: Checks of power, sequencing, FPGA pins, boot wiring, clocks, audio,
 tags: [electrical, fpga, power, simulation]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T21:21:40.407Z
+    at: 2026-12-24T01:45:53.752Z
 sources:
+  - id: openwiki-source-34966f9d17f77010c1307111
+    resource: repo://src/morphe/engineering/boot.py
   - id: openwiki-source-99c784594b607f0421a57744
     resource: repo://src/morphe/engineering/constraints.py
   - id: openwiki-source-aff840973b28b3bad19543a9
@@ -17,7 +19,7 @@ sources:
     resource: repo://src/morphe/simulation/models.py
   - id: openwiki-source-3dca18851ae5c7ae28efc3f3
     resource: repo://src/morphe/verifier/planned.py
-generated: { by: "claude-code", at: "2026-12-23T21:21:40.407Z" }
+generated: { by: "claude-code", at: "2026-12-24T01:45:53.752Z" }
 ---
 
 # Electrical checks and simulation
@@ -37,7 +39,7 @@ Most checks in `src/morphe/engineering/` work on data that somebody declared, wi
 
 Device facts come from a JSON file in the project, with cited documents. Morphe has no built-in voltages of any manufacturer.
 
-`check_fpga_banks`, `check_fpga_pin_plan`, `check_fpga_boot` and `check_fpga_boot_wiring` work on a declared plan. The boot check follows links, straps, pulls and supplies through the netlist. It does not add up parallel resistors and reports them as unknown.
+`check_fpga_banks`, `check_fpga_pin_plan`, `check_fpga_boot` and `check_fpga_boot_wiring` work on a declared plan. The boot check follows links, straps, pulls and supplies through the netlist. For a pull it calculates the total of parallel resistors. Several parallel resistors in a link are reported as unknown.
 
 ## Power
 

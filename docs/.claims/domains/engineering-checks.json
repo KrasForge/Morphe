@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0e5fb8d74c429861c901fa94159f769b5c772d6d11c58569ec60a74b786038d9",
+  "pageVersion": "sha256:ae2f50d9b28a84214441d2698b74206937e6dddb90c8dd0f4ab5189ec01f3aa0",
   "claims": [
     {
       "id": "claim_70ab2b4e20a84acd8b8b30bbbcae70a4",
@@ -51,10 +51,24 @@
           "version": "repo-lines-v1:sha256:5ae40fd80f8ec9168918279032aa43358b5a9929be67a10ac0cd6deae7836d1f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5Y2FkYTU2OGEwZjM4MWQ2NGZiNmQwY2NkMWMyNjY2ZmFmYjA3YjY0M2I4M2I4NjY5OTgwZGNmODMyZmU1YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzRhOWRmNzc5Yjk1NjZiMDRhZDJiOWU2Y2RkZTNiMWQ1ZTZjMWE4YzhiOTdhYjdjMjhhN2IxM2EzM2JkNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNTMwZWRlNGYzZTg4MmQ2ZTg1ZTllNmE3N2JiYTI5NTk5OTk3MWU2NTk5NGU0ZTA0MWJjMDAzYjE1NzhkMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NTllZmQ3MWYyNDIwY2MwYzdlZjRhZGFhOGFiYWQwMDI0OWFiN2ZmNWFhOTU1MzRlZjM1MDc0MWY3NmNmM2YifQ"
         }
       ]
+    },
+    {
+      "id": "claim_52efa9125ba3423e8f88aa19584ee223",
+      "statement": "In the boot wiring check, parallel pull resistors count with their total resistance, but several parallel resistors in a link make its result unknown.",
+      "evidence": [
+        {
+          "resource": "repo://src/morphe/engineering/boot.py#L187-L192",
+          "version": "repo-lines-v1:sha256:ecd11ff92907d1959fc7540ece870d0f5ad9e5c42c69f20d4ef4eb3486cc7d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg4MDZlM2Y2ZDNlYjkxYjM5OTgxZWExYmIxMDQ2ZDgyNmI4ODZhMTEzZjg3MjYzOTg2YjNkMjRiZDAzOGQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM0NDI4YWQ5MjY0NWVjZDY4MjM2MDJhZGRjODQyZGM3YzJjYjliYjI5M2FhOWMwZGM1OWZmMGQ0Nzg5ZWFlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGIyYzk1Y2M1MDQ3YmQ5NGI0Mzk3MzAzMWVjYWQwODMyMzI4ZWY5MTllMDI4ODY3M2E5MDZhZmI5N2YwNTMxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNiNTEzMDkzNGYxMzhjNDkyNzEwYTMwZjc2NDIyNTNlZjY0N2JiZjY5ZmM4MjQ0NzVkNWUwMmYzYzE0MDBlMCJ9"
+        },
+        {
+          "resource": "repo://src/morphe/engineering/boot.py#L259-L270",
+          "version": "repo-lines-v1:sha256:3ad722ce80ff1e6509aaa0565658db2ac9a264ab80ca00aae223fcfdf84a3307:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1N2QyYmZkYWI1ZjI1ZTc5ZTIzZWI0MjlhMjg1N2EwYTcxOTc3NTM3NDA0N2ZiNjViZGM1MDU0ODkzMzQyMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxN2Q0MmM2OWIxZGI3ODQzMjViODRhODU2MjdmNDNhZGNhNjdiNjJhMzUzMjU5N2NlMWVjMjRkMzRiNWEwNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMDhiZTg2YzQzNDA0OThkNWJiYzdmN2Q3ODBkNDk5MTM5N2Q3YzYzYTlhZjE2ZWE1OGUxZjllOWVhMjVhNDAifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T21:21:40.407Z"
+    "at": "2026-12-24T01:45:53.752Z"
   }
 }
