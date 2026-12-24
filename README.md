@@ -18,22 +18,22 @@ uv run morphe doctor                  # which external tools are there
 
 Exit codes: 0 all passed, 1 failed, 2 only warnings or skipped checks.
 
-The wiki in `openwiki/` is written by [OpenWiki](https://github.com/langchain-ai/openwiki) from source and tests.
+The wiki in `docs/` is written by [OpenWiki](https://github.com/langchain-ai/openwiki) from source and tests.
 Do not edit its pages by hand; ask your coding agent to update it after a change.
 
 | Topic | |
 |---|---|
-| Where to start | [quickstart.md](openwiki/quickstart.md) |
-| Architecture | [architecture/overview.md](openwiki/architecture/overview.md) |
-| Results, statuses and evidence | [concepts/verification-model.md](openwiki/concepts/verification-model.md) |
-| The manifest, its gates and fabrication files | [workflows/project-verification.md](openwiki/workflows/project-verification.md) |
-| Two-phase release with signatures | [workflows/manufacturing-release.md](openwiki/workflows/manufacturing-release.md) |
-| KiCad | [domains/kicad.md](openwiki/domains/kicad.md) |
-| Electrical checks and simulation | [domains/engineering-checks.md](openwiki/domains/engineering-checks.md) |
-| CAD, mechanical checks, FEA | [domains/mechanical-and-fea.md](openwiki/domains/mechanical-and-fea.md) |
-| Parts, sourcing, datasheets | [domains/components-and-datasheets.md](openwiki/domains/components-and-datasheets.md) |
-| Agents and independent review | [agents/roles-and-review.md](openwiki/agents/roles-and-review.md) |
-| MCP servers | [integrations/mcp-servers.md](openwiki/integrations/mcp-servers.md) |
-| Development, CI, container image | [operations/development.md](openwiki/operations/development.md) |
+| Where to start | [quickstart.md](docs/quickstart.md) |
+| Architecture | [architecture/overview.md](docs/architecture/overview.md) |
+| Results, statuses and evidence | [concepts/verification-model.md](docs/concepts/verification-model.md) |
+| The manifest, its gates and fabrication files | [workflows/project-verification.md](docs/workflows/project-verification.md) |
+| Two-phase release with signatures | [workflows/manufacturing-release.md](docs/workflows/manufacturing-release.md) |
+| KiCad | [domains/kicad.md](docs/domains/kicad.md) |
+| Electrical checks and simulation | [domains/engineering-checks.md](docs/domains/engineering-checks.md) |
+| CAD, mechanical checks, FEA | [domains/mechanical-and-fea.md](docs/domains/mechanical-and-fea.md) |
+| Parts, sourcing, datasheets | [domains/components-and-datasheets.md](docs/domains/components-and-datasheets.md) |
+| Agents and independent review | [agents/roles-and-review.md](docs/agents/roles-and-review.md) |
+| MCP servers | [integrations/mcp-servers.md](docs/integrations/mcp-servers.md) |
+| Development, CI, container image | [operations/development.md](docs/operations/development.md) |
 
 The repository was called Kanon until December 2026, and its package `astra_pcb`. MIT license.
