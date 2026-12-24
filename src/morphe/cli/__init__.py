@@ -29,6 +29,7 @@ from morphe.receipt import verify as verify_receipt
 from morphe.release import GateConfig, evaluate
 from morphe.release.attestations import Attestation, TrustedSigner
 from morphe.release.coordinator import ReleaseProject, finalize_release, identify, release
+from morphe.signoff import make_signoff_card, verify_signoff
 from morphe.simulation.corners import AudioFilterSweep, PowerSweep
 from morphe.simulation.workflow import SimulationJob, run_job
 from morphe.verification.environment import diagnose
@@ -69,6 +70,16 @@ def main(argv: list[str] | None = None) -> int:
     card.add_argument("--key", required=True, help="Name of the proposal")
     card.add_argument("--previous", type=Path, help="Export to compare with")
     card.add_argument("--public-key", type=Path, help="Refuse a receipt this key did not sign")
+    ask = sub.add_parser("signoff-card", help="Print the card that asks Modulo's inbox to release")
+    ask.add_argument("output", type=Path, help="Directory written by export-fab")
+    signoff = sub.add_parser(
+        "verify-signoff", help="Check a signed approval of exactly these files"
+    )
+    signoff.add_argument("output", type=Path, help="Directory written by export-fab")
+    signoff.add_argument(
+        "--receipts", type=Path, required=True, help="Receipts fetched from Modulo"
+    )
+    signoff.add_argument("--trusted-key", required=True, help="SHA-256 of Modulo's signing key")
     environment = sub.add_parser("doctor", help="Look for the external tools")
     environment.add_argument("--probe-mcp", action="store_true")
     validate = sub.add_parser("validate")
@@ -187,6 +198,15 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 receipt = verify_receipt(args.output, args.public_key)
             print(json.dumps({"status": "PASS", "key_id": receipt.signature.key_id}))
+            return 0
+        elif args.command == "signoff-card":
+            print(json.dumps(make_signoff_card(args.output), indent=2))
+            return 0
+        elif args.command == "verify-signoff":
+            signed = verify_signoff(
+                args.output, json.loads(args.receipts.read_text()), args.trusted_key
+            )
+            print(json.dumps({"status": "PASS", **signed}))
             return 0
         elif args.command == "release-card":
             proposal = make_card(
