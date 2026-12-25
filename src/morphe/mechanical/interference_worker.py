@@ -10,6 +10,7 @@ from nanocct.Bnd import Bnd_Box
 from nanocct.BRepAlgoAPI import BRepAlgoAPI_Common
 from nanocct.BRepBndLib import BRepBndLib
 from nanocct.BRepCheck import BRepCheck_Analyzer
+from nanocct.BRepExtrema import BRepExtrema_DistShapeShape
 from nanocct.BRepGProp import BRepGProp
 from nanocct.GProp import GProp_GProps
 
@@ -56,6 +57,62 @@ def load(job):
         yield keepout["name"], "keepout", Pos(*center) * Box(*size)
 
 
+def _matches(solids, selector):
+    return [
+        entry
+        for entry in solids
+        if entry[0] == selector
+        or entry[1] == selector
+        or (entry[1] == "hardware" and entry[0].partition("#")[0] == selector)
+    ]
+
+
+def check_clearances(solids, rules):
+    """Exact minimum Euclidean distance between selected bodies via OpenCASCADE."""
+    measured = []
+    for rule in rules:
+        first = _matches(solids, rule["a"])
+        second = _matches(solids, rule["b"])
+        if not first:
+            measured.append(rule | {"error": f"No body matches {rule['a']!r}"})
+            continue
+        if not second:
+            measured.append(rule | {"error": f"No body matches {rule['b']!r}"})
+            continue
+        best = None
+        for name_a, _, shape_a, _ in first:
+            for name_b, _, shape_b, _ in second:
+                if name_a == name_b:
+                    continue
+                extrema = BRepExtrema_DistShapeShape(shape_a, shape_b)
+                if not extrema.IsDone() or extrema.NbSolution() < 1:
+                    raise ValueError(f"Could not measure distance between {name_a} and {name_b}")
+                dist = extrema.Value()
+                if best is None or dist < best[0]:
+                    p1, p2 = extrema.PointOnShape1(1), extrema.PointOnShape2(1)
+                    pts = [
+                        [round(p1.X(), 6), round(p1.Y(), 6), round(p1.Z(), 6)],
+                        [round(p2.X(), 6), round(p2.Y(), 6), round(p2.Z(), 6)],
+                    ]
+                    best = (dist, name_a, name_b, pts)
+        if best is None:
+            measured.append(
+                rule | {"error": f"No distinct body pair for {rule['a']!r} and {rule['b']!r}"}
+            )
+        else:
+            dist, name_a, name_b, pts = best
+            measured.append(
+                rule
+                | {
+                    "distance_mm": round(dist, 6),
+                    "pair": [name_a, name_b],
+                    "points": pts,
+                    "error": None,
+                }
+            )
+    return measured
+
+
 def main():
     sys.path.insert(0, str(Path(__file__).parent))  # for drawing.py; `python -P` leaves it out
     job = json.loads(Path(sys.argv[1]).read_text())
@@ -95,7 +152,13 @@ def main():
                     collisions.append((one, two, common.Shape()))
     # What the check looked at, so that a report shows what it covers.
     names = sorted({(name, group) for name, group, _, _ in solids})
-    result = {"overlaps": list(pairs.values()), "bodies": names, "compared": compared}
+    clearances = check_clearances(solids, job.get("clearances", []))
+    result = {
+        "overlaps": list(pairs.values()),
+        "clearances": clearances,
+        "bodies": names,
+        "compared": compared,
+    }
     Path(job["result"]).write_text(json.dumps(result, sort_keys=True, allow_nan=False))
     if job["drawings"]:
         draw(job, solids, collisions)

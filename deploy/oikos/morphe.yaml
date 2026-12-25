@@ -1,0 +1,288 @@
+# Morphe (OIKOS-018 / Wave 11): headless OpenCASCADE + KiCad verification and MCP server (:8250).
+#
+# Runs air-gapped with zero network egress (MORPHE-INV-04). All CAD kernels, KiCad libraries, and
+# Python dependencies are baked into the pinned OCI image (deploy/oci/Dockerfile).
+#
+# Separation of duties:
+# - Techne workers hold `morphe:read` and `morphe:build` only (never `morphe:fabricate`).
+# - Praxis holds `morphe:validate` only and validates signed receipts at `POST /v1/validate`.
+# - Only the Ed25519 receipt *public* key is mounted here; private signing keys stay outside the pod.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: morphe
+  labels:
+    oikos.io/mesh: mtls
+    oikos.io/tier: apps
+    oikos.io/wave: '11'
+    oikos.io/change: OIKOS-018
+    pod-security.kubernetes.io/enforce: restricted
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: morphe-state
+  namespace: morphe
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: local-nvme
+  resources:
+    requests:
+      storage: 20Gi
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: morphe-projects
+  namespace: morphe
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: local-nvme
+  resources:
+    requests:
+      storage: 10Gi
+
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: morphe-clients
+  namespace: morphe
+  annotations:
+    argocd.argoproj.io/sync-wave: '11'
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao
+  target:
+    name: morphe-clients
+    template:
+      data:
+        tokens.json: |
+          {
+            "{{ .techne }}": {"client_id": "techne", "scopes": ["morphe:read", "morphe:build"]},
+            "{{ .praxis }}": {"client_id": "praxis", "scopes": ["morphe:validate"]}
+          }
+  data:
+  - secretKey: techne
+    remoteRef:
+      key: apis/morphe
+      property: MORPHE_MCP_TOKEN_TECHNE
+  - secretKey: praxis
+    remoteRef:
+      key: apis/morphe
+      property: MORPHE_VALIDATE_TOKEN_PRAXIS
+
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: morphe-receipt-public-key
+  namespace: morphe
+  annotations:
+    argocd.argoproj.io/sync-wave: '11'
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao
+  target:
+    name: morphe-receipt-public-key
+  data:
+  - secretKey: receipt.pub
+    remoteRef:
+      key: infra/oikos/morphe-receipts
+      property: public_key
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: morphe-tls
+  namespace: morphe
+  annotations:
+    argocd.argoproj.io/sync-wave: '11'
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  secretName: morphe-tls
+  duration: 72h
+  renewBefore: 24h
+  dnsNames:
+  - morphe.morphe.svc
+  - morphe.morphe.svc.cluster.local
+  usages:
+  - server auth
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    kind: ClusterIssuer
+    name: oikos-internal
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: morphe
+  namespace: morphe
+spec:
+  selector:
+    app: morphe
+  ports:
+  - name: mcp
+    port: 8250
+    targetPort: mcp
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: morphe
+  namespace: morphe
+  labels: &morphe_labels
+    app: morphe
+    oikos.io/single-writer: 'true'
+    oikos.io/wave: '11'
+    oikos.io/change: OIKOS-018
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: morphe
+  template:
+    metadata:
+      labels: *morphe_labels
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: morphe
+        # Replace digest with the immutable digest published by deploy/oci/Dockerfile.
+        image: ghcr.io/krasforge/morphe:v0.1.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+        imagePullPolicy: IfNotPresent
+        command:
+        - morphe
+        - serve
+        - --projects
+        - /projects
+        - --state
+        - /state
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8250'
+        - --health-port
+        - '8251'
+        - --tokens
+        - /etc/morphe/clients/tokens.json
+        - --receipt-public-key
+        - /etc/morphe/receipts/receipt.pub
+        - --tls-cert
+        - /etc/morphe/tls/tls.crt
+        - --tls-key
+        - /etc/morphe/tls/tls.key
+        - --tls-client-ca
+        - /etc/morphe/ca/oikos-internal-ca.pem
+        ports:
+        - containerPort: 8250
+          name: mcp
+        - containerPort: 8251
+          name: health
+        env:
+        - name: HOME
+          value: /tmp
+        - name: TMPDIR
+          value: /tmp
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        resources:
+          requests:
+            cpu: 500m
+            memory: 2Gi
+          limits:
+            cpu: '4'
+            memory: 8Gi
+        readinessProbe:
+          httpGet: &health
+            path: /health
+            port: health
+        startupProbe:
+          httpGet: *health
+          periodSeconds: 5
+          failureThreshold: 30
+        livenessProbe:
+          httpGet: *health
+          periodSeconds: 30
+          timeoutSeconds: 10
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: projects
+          mountPath: /projects
+          readOnly: true
+        - name: state
+          mountPath: /state
+        - name: tmp
+          mountPath: /tmp
+        - name: clients
+          mountPath: /etc/morphe/clients
+          readOnly: true
+        - name: receipts
+          mountPath: /etc/morphe/receipts
+          readOnly: true
+        - name: tls
+          mountPath: /etc/morphe/tls
+          readOnly: true
+        - name: ca
+          mountPath: /etc/morphe/ca
+          readOnly: true
+      volumes:
+      - name: projects
+        persistentVolumeClaim:
+          claimName: morphe-projects
+      - name: state
+        persistentVolumeClaim:
+          claimName: morphe-state
+      - name: tmp
+        emptyDir:
+          sizeLimit: 4Gi
+      - name: clients
+        secret:
+          secretName: morphe-clients
+          defaultMode: 0400
+      - name: receipts
+        secret:
+          secretName: morphe-receipt-public-key
+          defaultMode: 0440
+      - name: tls
+        secret:
+          secretName: morphe-tls
+          defaultMode: 0440
+      - name: ca
+        configMap:
+          name: oikos-internal-ca

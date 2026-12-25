@@ -1,0 +1,28 @@
+# Default deny in both directions; zero egress (MORPHE-INV-04 air-gapped verification pod).
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: morphe
+  namespace: morphe
+  annotations:
+    oikos.io/wave: '11'
+    oikos.io/change: OIKOS-018
+    oikos.io/why: air-gapped CAD/EDA verification server; answers Techne MCP and Praxis /v1/validate with zero egress
+spec:
+  endpointSelector: {}
+  enableDefaultDeny:
+    ingress: true
+    egress: true
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: techne
+        k8s:app: techne-worker
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: praxis
+        k8s:app: praxis
+    toPorts:
+    - ports:
+      - port: '8250'
+        protocol: TCP
+  egress: []

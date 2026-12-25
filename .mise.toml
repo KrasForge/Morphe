@@ -1,0 +1,13 @@
+# Morphe toolchain pins (Python 3.12+, uv).
+#
+# External system/container binaries outside mise:
+# - kicad-cli (v8+, tested with KiCad 10 in deploy/oci/Dockerfile and .github/workflows/kicad.yml)
+# - gmsh and calculix-ccx (`ccx`): optional FEA solvers (required only when fea.required = true)
+# - pdftotext (poppler-utils): optional fallback for PDF datasheet text extraction
+[tools]
+python = "3.13"
+uv = "0.11.30"
+
+[tasks.doctor]
+description = "Check Python, OpenCASCADE, KiCad, and optional FEA solver availability"
+run = "uv run morphe doctor"

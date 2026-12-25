@@ -206,6 +206,7 @@ def check_interference(
                 "colliders": str(work / "colliders.glb"),
                 "anchors": [a.model_dump() for a in project.anchors],
                 "sections": [s.model_dump() for s in project.sections],
+                "clearances": [c.model_dump() for c in project.clearances],
             }
             (work / "job.json").write_text(json.dumps(job))
             environment = {
@@ -274,6 +275,53 @@ def check_interference(
         head = summary(CheckStatus.FAIL, f"{len(results)} collisions among {count}", bodies)
     else:
         head = summary(CheckStatus.PASS, f"No collision among {count}", bodies)
+    clearance_results = []
+    for entry in data.get("clearances", []):
+        cid = f"assembly.clearance.{entry['name']}"
+        label = entry["kind"].replace("_", " ")
+        if entry.get("error"):
+            clearance_results.append(
+                CheckResult(
+                    check_id=cid,
+                    name=f"Clearance {entry['name']}",
+                    status=CheckStatus.FAIL,
+                    message=f"{label}: {entry['error']}",
+                    source="OpenCASCADE minimum distance",
+                )
+            )
+            continue
+        dist, limit = entry["distance_mm"], entry["min_mm"]
+        pair = tuple(entry["pair"])
+        passed = dist >= limit - 1e-6
+        detail = {
+            "rule": entry["name"],
+            "kind": entry["kind"],
+            "a": pair[0],
+            "b": pair[1],
+            "distance_mm": dist,
+            "min_mm": limit,
+        }
+        clearance_results.append(
+            CheckResult(
+                check_id=cid,
+                name=f"Clearance {entry['name']}",
+                status=CheckStatus.PASS if passed else CheckStatus.FAIL,
+                message=(
+                    f"{label}: {pair[0]} and {pair[1]} have {dist:.4f} mm clearance "
+                    f"(minimum {limit:g} mm)"
+                    if passed
+                    else f"{label}: {pair[0]} and {pair[1]} are {dist:.4f} mm apart, "
+                    f"at least {limit:g} mm required"
+                ),
+                evidence=(json.dumps(detail, sort_keys=True),),
+                affected_objects=pair,
+                locations=tuple(
+                    Location(x_mm=x, y_mm=y, z_mm=z, note=f"{pair[0]} / {pair[1]}")
+                    for x, y, z in entry["points"]
+                ),
+                source="OpenCASCADE minimum distance",
+            )
+        )
     if drawn and "anchors" in data:
         wrong = data["anchors"]
         count = len(project.anchors)
@@ -284,5 +332,5 @@ def check_interference(
             message="; ".join(wrong) or f"glTF in metres, {count} mounting anchors",
             source="OpenCASCADE tessellation",
         )
-        return head, *results, drawn, anchored
-    return head, *results, *((drawn,) if drawn else ())
+        return head, *results, *clearance_results, drawn, anchored
+    return head, *results, *clearance_results, *((drawn,) if drawn else ())

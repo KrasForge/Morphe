@@ -48,7 +48,7 @@ def synthetic_sign(private, check_id, digest, evidence=("TEST ONLY; not manufact
 @pytest.mark.skipif(not shutil.which("kicad-cli"), reason="Actual KiCad runtime unavailable")
 def test_real_populated_two_phase_release_and_negative_control(tmp_path):
     root = tmp_path / "source"
-    shutil.copytree(ROOT / "examples/populated-fixture", root)
+    shutil.copytree(ROOT / "tests/fixtures/populated-fixture", root)
     profile = load_yaml(ROOT / "config/manufacturing/jlcpcb-4layer.yaml")
     profile.update(
         name="SYNTHETIC CI profile",

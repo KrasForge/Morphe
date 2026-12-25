@@ -90,7 +90,7 @@ class FakeExporter:
 @pytest.fixture
 def package(tmp_path, monkeypatch):
     (tmp_path / "spec.yaml").write_text(
-        (ROOT / "examples/minimal-board/design-spec.yaml").read_text()
+        (ROOT / "tests/fixtures/minimal-board/design-spec.yaml").read_text()
     )
     # Native-parser-only fixture with one test reference. The FakeExporter never invokes KiCad.
     (tmp_path / "board.kicad_pcb").write_text(
@@ -327,7 +327,7 @@ def test_actual_gerber_layer_render(tmp_path):
 def test_minimal_spec_to_blocked_release_cli(tmp_path, capsys):
     from morphe.cli import main
 
-    assert main(["validate", str(ROOT / "examples/minimal-board/design-spec.yaml")]) == 0
+    assert main(["validate", str(ROOT / "tests/fixtures/minimal-board/design-spec.yaml")]) == 0
     validation = json.loads(capsys.readouterr().out)
     assert validation["results"][0]["status"] == "PASS"
     # Deliberately lacks native design files; no fictional board is released by the walkthrough.
@@ -336,7 +336,7 @@ def test_minimal_spec_to_blocked_release_cli(tmp_path, capsys):
             [
                 "release",
                 "--project",
-                str(ROOT / "examples/minimal-board/release.yaml"),
+                str(ROOT / "tests/fixtures/minimal-board/release.yaml"),
                 "--root",
                 str(ROOT),
                 "--output",

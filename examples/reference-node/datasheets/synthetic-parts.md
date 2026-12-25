@@ -15,4 +15,4 @@ reference node can cite one.
 ## 2. Printed plastic
 
 SYNTHETIC-PLASTIC: yield strength 40 MPa, Young's modulus 2000 MPa, Poisson's ratio 0.35,
-in use up to 60 C.
+in use up to 60 C, density 1.24 g/cm3.

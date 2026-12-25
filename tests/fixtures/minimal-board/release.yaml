@@ -1,6 +1,6 @@
 # Usage example only. Referenced native design/BOM do not exist yet; release must fail.
 design_author: example-designer
-spec: examples/minimal-board/design-spec.yaml
+spec: tests/fixtures/minimal-board/design-spec.yaml
 schematic: hardware/kicad/minimal-board.kicad_sch
 pcb: hardware/kicad/minimal-board.kicad_pcb
 bom: hardware/manufacturing/bom.json

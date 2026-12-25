@@ -86,3 +86,11 @@ def test_init_keeps_existing_files(tmp_path):
     before = Path(tmp_path / MANIFEST).read_text()
     assert main(["init", str(tmp_path), "--name", "other"]) == 1
     assert Path(tmp_path / MANIFEST).read_text() == before
+
+
+def test_engine_boundary_has_only_canonical_reference_node():
+    root = Path(__file__).resolve().parents[1]
+    assert [p.name for p in sorted((root / "examples").iterdir())] == ["reference-node"]
+    assert not (root / "hardware").exists()
+    assert not list((root / "config/integrations").glob("freecad*"))
+    assert not list((root / "scripts").glob("qualify_freecad*"))

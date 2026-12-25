@@ -104,6 +104,62 @@ def check_board(
     return results, netlist
 
 
+def build_project(root: Path, output: Path) -> VerificationReport:
+    """Builds the parametric CAD parts and hardware of a project."""
+    root = root.resolve()
+    before = sources(root)
+    project = Project.load(root)
+    output = fresh(root, output)
+    results: tuple[CheckResult, ...] = ()
+    if project.parts or project.hardware:
+        results += build_parts(project, root, output)[0]
+    if sources(root) != before:
+        results += (
+            CheckResult(
+                check_id="project.sources",
+                name="Project sources",
+                status=CheckStatus.ERROR,
+                message="The project changed while it was built",
+            ),
+        )
+    report = VerificationReport(input_digest=canonical_digest(before), results=results)
+    (output / "verification.json").write_text(report.model_dump_json(indent=2))
+    return report
+
+
+def interference_project(
+    root: Path, output: Path, *, cad: Path | None = None, drawings: bool = False
+) -> VerificationReport:
+    """Runs 3D mechanical-PCB interference checks (building CAD parts unless `--cad` is given)."""
+    root = root.resolve()
+    before = sources(root)
+    project = Project.load(root)
+    output = fresh(root, output)
+    results: tuple[CheckResult, ...] = ()
+    if cad is None:
+        cad_dir = output / "cad"
+        if project.parts or project.hardware:
+            results += build_parts(project, root, cad_dir)[0]
+    else:
+        cad_dir = cad.resolve()
+    if project.parts:
+        results += check_interference(
+            project, root, cad_dir, output / "drawings" if drawings else None
+        )
+    if sources(root) != before:
+        results += (
+            CheckResult(
+                check_id="project.sources",
+                name="Project sources",
+                status=CheckStatus.ERROR,
+                message="The project changed while it was checked",
+            ),
+        )
+    report = VerificationReport(input_digest=canonical_digest(before), results=results)
+    (output / "verification.json").write_text(report.model_dump_json(indent=2))
+    return report
+
+
 def verify_project(root: Path, output: Path) -> VerificationReport:
     root = root.resolve()
     before = sources(root)
@@ -192,7 +248,8 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
         shutil.copy(output / "colliders.glb", unfinished)
         (unfinished / "cad").mkdir()
         for part in project.parts:
-            shutil.copy(output / "cad" / f"{part.name}.step", unfinished / "cad")
+            for fmt in part.process.exports:
+                shutil.copy(output / "cad" / f"{part.name}.{fmt}", unfinished / "cad")
     if canonical_digest(sources(root)) != report.input_digest:
         failed.append("The project changed during the export")
     export = CheckResult(

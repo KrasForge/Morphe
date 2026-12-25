@@ -193,6 +193,14 @@ MUTATIONS = (
         "10 is a bare value: cite the document",
     ),
     Mutation(
+        "bare_derating_ratio",
+        RATINGS,
+        "voltage = { value = 0.95,",
+        "voltage = 0.95 # {",
+        "bom.ratings",
+        "0.95 is a bare value: cite the document",
+    ),
+    Mutation(
         "rating_the_quote_does_not_state",
         RATINGS,
         "voltage_v = { value = 3.6,",

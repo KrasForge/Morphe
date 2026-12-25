@@ -19,7 +19,7 @@ from morphe.release.attestations import Attestation, TrustedSigner
 
 
 def test_spec_semantics_and_migration():
-    spec = load_yaml(Path("examples/minimal-board/design-spec.yaml"))
+    spec = load_yaml(Path("tests/fixtures/minimal-board/design-spec.yaml"))
     validate_spec(spec)
     old = {**spec, "schema_version": "0.1"}
     old["requirements"] = old.pop("functional_requirements")
@@ -32,7 +32,7 @@ def test_spec_semantics_and_migration():
 
 @pytest.mark.parametrize("failure", ["cycle", "domain", "duplicate", "temperature"])
 def test_spec_semantic_failures(failure):
-    spec = load_yaml(Path("examples/minimal-board/design-spec.yaml"))
+    spec = load_yaml(Path("tests/fixtures/minimal-board/design-spec.yaml"))
     if failure == "cycle":
         spec["rails"] = [dict(id="A", source="B"), dict(id="B", source="A")]
     elif failure == "domain":

@@ -65,7 +65,11 @@ def test_the_reference_node_exports(node, capsys):
         "kicad-bom.csv",
         "positions.csv",
         "cad/base.step",
+        "cad/base.stl",
+        "cad/base.3mf",
         "cad/lid.step",
+        "cad/lid.stl",
+        "cad/lid.3mf",
     } < set(manifest["files"])
     for name, digest in manifest["files"].items():
         assert file_digest(output / "fab" / name) == digest

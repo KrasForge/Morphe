@@ -123,15 +123,15 @@ def derate(
             stress = max(use.voltage_v, stress)
         elif not complete:
             wrong.append(f"{reference} is on nets without a known voltage: state use.voltage_v")
-        allowed = policy.voltage * rating.voltage_v.value
+        allowed = policy.voltage.value * rating.voltage_v.value
         found.append(limit("voltage_v", rating.voltage_v, stress, allowed))
         if rating.power_w:
-            allowed = policy.power * rating.power_w.value
+            allowed = policy.power.value * rating.power_w.value
             found.append(limit("power_w", rating.power_w, use.power_w, allowed))
         if use.power_w and not rating.theta_ja_c_per_w and not rating.power_w:
             wrong.append(f"{reference} dissipates power, but has no cited power or theta_ja")
         rise = use.power_w * rating.theta_ja_c_per_w.value if rating.theta_ja_c_per_w else 0.0
-        allowed = rating.temperature_c.value - policy.temperature_margin_c
+        allowed = rating.temperature_c.value - policy.temperature_margin_c.value
         found.append(limit("temperature_c", rating.temperature_c, policy.ambient_c + rise, allowed))
         limits[reference] = tuple(found)
         units = {"voltage_v": "V", "power_w": "W", "temperature_c": "degrees C"}
@@ -173,7 +173,7 @@ def check_materials(project: Project, ratings: Ratings) -> CheckResult:
             faults.append(f"{part.name}: no cited values for {part.material}")
         elif material.temperature_c and ratings.derating:
             policy = ratings.derating
-            allowed = material.temperature_c.value - policy.temperature_margin_c
+            allowed = material.temperature_c.value - policy.temperature_margin_c.value
             if policy.ambient_c <= allowed:
                 continue
             faults.append(
