@@ -21,7 +21,7 @@ trap clean EXIT
 
 run "$image" sh -ec '
   ! getent hosts pypi.org
-  kicad-cli version; gmsh --version; test -n "$(ls /usr/share/kicad/3dmodels)" -a -n "$(ls /usr/share/kicad/footprints)"
+  kicad-cli version; gmsh --version; bwrap --version; ngspice --version; test -n "$(ls /usr/share/kicad/3dmodels)" -a -n "$(ls /usr/share/kicad/footprints)"
   test -f /opt/morphe-examples/reference-node/morphe.toml; test ! -w /opt/morphe'
 
 fabricate() {
