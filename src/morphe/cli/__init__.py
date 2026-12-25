@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from jsonschema.exceptions import ValidationError as SchemaError
@@ -20,7 +21,13 @@ from morphe.card import make_card
 from morphe.config import load_yaml, validate_document
 from morphe.datasheets.registry import Registry, SourcedLimit
 from morphe.engineering.power import PowerTree
-from morphe.gates import export_fab, init_project, verify_project
+from morphe.gates import (
+    build_project,
+    export_fab,
+    init_project,
+    interference_project,
+    verify_project,
+)
 from morphe.kicad.verification import verify_design
 from morphe.models import CheckResult, CheckStatus, VerificationReport
 from morphe.models.engineering import Review
@@ -54,12 +61,32 @@ def main(argv: list[str] | None = None) -> int:
     initialize = sub.add_parser("init", help="Start a project")
     initialize.add_argument("project", type=Path)
     initialize.add_argument("--name")
+    project_build = sub.add_parser(
+        "build", help="Build parametric CAD parts of a project's morphe.toml"
+    )
+    project_build.add_argument("project", type=Path, nargs="?", default=Path("."))
+    project_build.add_argument("--output", type=Path, help="New directory, default build/cad")
+    project_interference = sub.add_parser(
+        "interference", help="Run 3D mechanical-PCB interference checks"
+    )
+    project_interference.add_argument("project", type=Path, nargs="?", default=Path("."))
+    project_interference.add_argument(
+        "--cad", type=Path, help="Directory with pre-built part STEP files"
+    )
+    project_interference.add_argument(
+        "--output", type=Path, help="New directory, default build/interference"
+    )
+    project_interference.add_argument(
+        "--drawings", action="store_true", help="Also generate HLR SVG views and glTF colliders"
+    )
     project_verify = sub.add_parser("verify", help="Run every gate of a project's morphe.toml")
     project_verify.add_argument("project", type=Path, nargs="?", default=Path("."))
     project_verify.add_argument("--output", type=Path, help="New directory, default build/verify")
     fab = sub.add_parser("export-fab", help="Fabrication files, if every gate passes")
     fab.add_argument("project", type=Path, nargs="?", default=Path("."))
     fab.add_argument("--output", type=Path, help="New directory, default build/export")
+    serve = sub.add_parser("serve", add_help=False, help="Run the morphe-mcp server")
+    serve.add_argument("server_args", nargs=argparse.REMAINDER)
     signing = sub.add_parser("sign-receipt", help="Sign the receipt of an export with your key")
     signing.add_argument("output", type=Path, help="Directory written by export-fab")
     signing.add_argument("--key", type=Path, required=True, help="Ed25519 private key, PEM")
@@ -131,7 +158,16 @@ def main(argv: list[str] | None = None) -> int:
     releasing.add_argument("--trusted-signers", type=Path)
     releasing.add_argument("--identity-only", action="store_true")
     releasing.add_argument("--finalize", action="store_true")
-    args = parser.parse_args(argv)
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv[:1] == ["serve"]:
+        try:
+            from morphe.server import main as serve_main
+        except ImportError as exc:
+            msg = f"Server dependencies unavailable: {exc}"
+            print(json.dumps({"status": "ERROR", "message": msg}))
+            return 1
+        return serve_main(raw_argv[1:])
+    args = parser.parse_args(raw_argv)
     try:
         if args.command == "check":
             report = VerificationReport.model_validate(
@@ -202,6 +238,15 @@ def main(argv: list[str] | None = None) -> int:
             init_project(args.project, args.name or args.project.resolve().name)
             print(json.dumps({"status": "PASS", "message": f"Created {args.project / MANIFEST}"}))
             return 0
+        elif args.command == "build":
+            report = build_project(args.project, args.output or args.project / "build" / "cad")
+        elif args.command == "interference":
+            report = interference_project(
+                args.project,
+                args.output or args.project / "build" / "interference",
+                cad=args.cad,
+                drawings=args.drawings,
+            )
         elif args.command == "verify":
             report = verify_project(args.project, args.output or args.project / "build" / "verify")
         elif args.command == "export-fab":
