@@ -215,6 +215,51 @@
       "title": "Case",
       "type": "object"
     },
+    "Clearance": {
+      "additionalProperties": false,
+      "description": "Minimum distance between two bodies (e.g. ergonomic grip or fastener tool access).",
+      "properties": {
+        "a": {
+          "minLength": 1,
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "minLength": 1,
+          "title": "B",
+          "type": "string"
+        },
+        "kind": {
+          "default": "clearance",
+          "enum": [
+            "clearance",
+            "ergonomic_grip",
+            "fastener_access"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "min_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Min Mm",
+          "type": "number"
+        },
+        "name": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "a",
+        "b",
+        "min_mm"
+      ],
+      "title": "Clearance",
+      "type": "object"
+    },
     "Fpga": {
       "additionalProperties": false,
       "description": "An FPGA whose constraint file has to agree with the schematic.",
@@ -612,6 +657,19 @@
           "default": null,
           "title": "Material"
         },
+        "max_mass_g": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Mass G"
+        },
         "name": {
           "maxLength": 64,
           "pattern": "^[a-z0-9][a-z0-9_-]*$",
@@ -682,6 +740,45 @@
       "additionalProperties": false,
       "description": "How a part is made. The limits are the shop's, so the project has to state them.",
       "properties": {
+        "build_direction": {
+          "default": [
+            0,
+            0,
+            1
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Build Direction",
+          "type": "array"
+        },
+        "exports": {
+          "default": [
+            "step",
+            "stl",
+            "3mf"
+          ],
+          "items": {
+            "enum": [
+              "step",
+              "stl",
+              "3mf"
+            ],
+            "type": "string"
+          },
+          "title": "Exports",
+          "type": "array"
+        },
         "kind": {
           "enum": [
             "FDM",
@@ -691,6 +788,34 @@
           ],
           "title": "Kind",
           "type": "string"
+        },
+        "max_overhang_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 90,
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Overhang Deg"
+        },
+        "min_draft_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 90,
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Draft Deg"
         },
         "min_wall_mm": {
           "exclusiveMinimum": 0,
@@ -758,6 +883,14 @@
         }
       ],
       "default": null
+    },
+    "clearance": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Clearance"
+      },
+      "title": "Clearance",
+      "type": "array"
     },
     "fea": {
       "default": [],

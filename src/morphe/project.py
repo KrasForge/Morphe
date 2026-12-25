@@ -25,6 +25,20 @@ class Process(StrictModel):
 
     kind: Literal["FDM", "SLA", "CNC", "sheet_metal"]
     min_wall_mm: Positive
+    max_overhang_deg: Annotated[float, Field(gt=0, lt=90)] | None = None
+    min_draft_deg: Annotated[float, Field(gt=0, lt=90)] | None = None
+    build_direction: "Point" = (0, 0, 1)
+    exports: tuple[Literal["step", "stl", "3mf"], ...] = ("step", "stl", "3mf")
+
+    @model_validator(mode="after")
+    def valid_process(self):
+        if not any(self.build_direction):
+            raise ValueError("build_direction cannot be the zero vector")
+        if "step" not in self.exports:
+            raise ValueError("process.exports must include 'step'")
+        if len(self.exports) != len(set(self.exports)):
+            raise ValueError("process.exports cannot repeat a format")
+        return self
 
 
 Point = tuple[float, float, float]
@@ -52,6 +66,7 @@ class Part(Shape):
 
     process: Process
     material: str | None = None  # a name in the ratings file
+    max_mass_g: Positive | None = None
     at: Point = (0, 0, 0)
     rotate: Point = (0, 0, 0)
 
@@ -79,6 +94,16 @@ class Keepout(StrictModel):
         if any(a >= b for a, b in zip(self.low_mm, self.high_mm, strict=True)):
             raise ValueError("low_mm has to be below high_mm on every axis")
         return self
+
+
+class Clearance(StrictModel):
+    """Minimum distance between two bodies (e.g. ergonomic grip or fastener tool access)."""
+
+    name: Name
+    a: str = Field(min_length=1)
+    b: str = Field(min_length=1)
+    min_mm: Positive
+    kind: Literal["clearance", "ergonomic_grip", "fastener_access"] = "clearance"
 
 
 Box = tuple[Point, Point]  # lowest and highest corner
@@ -174,6 +199,7 @@ class Project(StrictModel):
     parts: tuple[Part, ...] = Field(default=(), alias="part")
     hardware: tuple[Hardware, ...] = ()
     keepouts: tuple[Keepout, ...] = Field(default=(), alias="keepout")
+    clearances: tuple[Clearance, ...] = Field(default=(), alias="clearance")
     sections: tuple[Section, ...] = Field(default=(), alias="section")
     fea: tuple[Case, ...] = ()
     anchors: tuple[Anchor, ...] = Field(default=(), alias="anchor")
@@ -191,6 +217,8 @@ class Project(StrictModel):
             raise ValueError("Names of FEA cases must be unique")
         if len({a.name for a in self.anchors}) != len(self.anchors):
             raise ValueError("Names of anchors must be unique")
+        if len({c.name for c in self.clearances}) != len(self.clearances):
+            raise ValueError("Names of clearances must be unique")
         for anchor in self.anchors:
             if anchor.part not in {p.name for p in self.parts}:
                 raise ValueError(f"{anchor.name} is on something that is no part")

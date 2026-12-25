@@ -248,7 +248,8 @@ def export_fab(root: Path, output: Path) -> VerificationReport:
         shutil.copy(output / "colliders.glb", unfinished)
         (unfinished / "cad").mkdir()
         for part in project.parts:
-            shutil.copy(output / "cad" / f"{part.name}.step", unfinished / "cad")
+            for fmt in part.process.exports:
+                shutil.copy(output / "cad" / f"{part.name}.{fmt}", unfinished / "cad")
     if canonical_digest(sources(root)) != report.input_digest:
         failed.append("The project changed during the export")
     export = CheckResult(

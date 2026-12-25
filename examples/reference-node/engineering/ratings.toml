@@ -12,7 +12,7 @@ components = ["all"]
 manufacturer = "Morphe test fixture"
 revision = "1"
 local_path = "datasheets/synthetic-parts.md"
-sha256 = "9b16b360cd669dc161fbe9ff82d40cc3ab8798c2bafd1b52ed5a583bbd3346c2"
+sha256 = "20a4cae43f39d41c05d51fa2445ae43a70e1444a972a0a5c65747c148d87f4bd"
 
 [[component]]
 mpn = "SYNTHETIC-FPGA16"
@@ -53,6 +53,7 @@ yield_mpa = { value = 40, document = "parts", section = "2", quote = "yield stre
 youngs_modulus_mpa = { value = 2000, document = "parts", section = "2", quote = "Young's modulus 2000 MPa" }
 poisson_ratio = { value = 0.35, document = "parts", section = "2", quote = "Poisson's ratio 0.35" }
 temperature_c = { value = 60, document = "parts", section = "2", quote = "in use up to 60 C" }
+density_g_cm3 = { value = 1.24, document = "parts", section = "2", quote = "density 1.24 g/cm3" }
 
 [use]
 U1 = { power_w = 0.1, voltage_v = 3.3, basis = "assumed for the example" }

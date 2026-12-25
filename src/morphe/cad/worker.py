@@ -8,6 +8,7 @@ import importlib.util
 import json
 import math
 import sys
+import zipfile
 from pathlib import Path
 
 from nanocct import TopoDS
@@ -21,6 +22,7 @@ from nanocct.BRepClass import BRepClass_FaceClassifier
 from nanocct.BRepClass3d import BRepClass3d_SolidClassifier
 from nanocct.BRepExtrema import BRepExtrema_DistShapeShape
 from nanocct.BRepGProp import BRepGProp
+from nanocct.BRepMesh import BRepMesh_IncrementalMesh
 from nanocct.BRepTools import BRepTools
 from nanocct.GeomAbs import GeomAbs_SurfaceType
 from nanocct.gp import gp_Dir, gp_Lin, gp_Pnt, gp_Pnt2d, gp_Vec
@@ -29,8 +31,13 @@ from nanocct.IntCurvesFace import IntCurvesFace_ShapeIntersector
 from nanocct.ShapeAnalysis import ShapeAnalysis_Surface
 from nanocct.TopAbs import TopAbs_Orientation, TopAbs_ShapeEnum, TopAbs_State
 from nanocct.TopExp import TopExp_Explorer
+from nanocct.TopLoc import TopLoc_Location
 
 SMALL = 1e-6  # mm
+BED_TOL = 1e-3  # mm above build plate
+ANGLE_TOL = 0.01  # degrees
+MESH_TOL = 0.05  # mm between surface and exported triangles
+MESH_ANGLE = 0.35  # radians
 # Two faces form a wall if they face away from each other to within this angle.
 OPPOSED = -math.cos(math.radians(45))
 SAMPLES = 9  # per direction on a curved face
@@ -356,6 +363,193 @@ def volume_of(shape):
     return properties.Mass(), properties.CentreOfMass()
 
 
+def face_normal(face, surface, point):
+    uv = surface.ValueOfUV(point, SMALL)
+    position, du, dv = gp_Pnt(), gp_Vec(), gp_Vec()
+    BRepAdaptor_Surface(face).D1(uv.X(), uv.Y(), position, du, dv)
+    normal = du.Crossed(dv)
+    if normal.Magnitude() < 1e-12:
+        return None
+    normal.Normalize()
+    if face.Orientation() == TopAbs_Orientation.TopAbs_REVERSED:
+        normal.Reverse()
+    return normal
+
+
+def check_angles(shape, build_direction, max_overhang_deg, min_draft_deg):
+    """Measures overhang and draft angles relative to `build_direction`."""
+    bx, by, bz = build_direction
+    length = math.sqrt(bx * bx + by * by + bz * bz)
+    bx, by, bz = bx / length, by / length, bz / length
+
+    def proj(point):
+        return point[0] * bx + point[1] * by + point[2] * bz
+
+    vertices = [xyz(BRep_Tool.Pnt_s(TopoDS.Vertex(v))) for v in explore(shape, VERTEX)]
+    bed = min((proj(p) for p in vertices), default=0.0)
+    worst_overhang = 0.0
+    worst_draft = None
+    overhang_findings = []
+    draft_findings = []
+
+    for raw in explore(shape, FACE):
+        face = TopoDS.Face(raw)
+        adaptor = BRepAdaptor_Surface(face)
+        surface = ShapeAnalysis_Surface(BRep_Tool.Surface_s(face))
+        samples = []
+        if adaptor.GetType() == GeomAbs_SurfaceType.GeomAbs_Plane:
+            center = middle(face)
+            fverts = [xyz(BRep_Tool.Pnt_s(TopoDS.Vertex(v))) for v in explore(face, VERTEX)]
+            on_bed = bool(fverts) and all(proj(p) <= bed + BED_TOL for p in fverts)
+            normal = face_normal(face, surface, gp_Pnt(*center))
+            if normal:
+                samples.append((center, normal, on_bed))
+        else:
+            u0, u1, v0, v1 = BRepTools.UVBounds_s(face)
+            for u in range(SAMPLES):
+                for v in range(SAMPLES):
+                    at = (
+                        u0 + (u1 - u0) * (u + 0.5) / SAMPLES,
+                        v0 + (v1 - v0) * (v + 0.5) / SAMPLES,
+                    )
+                    if BRepClass_FaceClassifier(face, gp_Pnt2d(*at), SMALL).State() != (
+                        TopAbs_State.TopAbs_IN
+                    ):
+                        continue
+                    pt = adaptor.Value(*at)
+                    normal = face_normal(face, surface, pt)
+                    if normal:
+                        coords = [round(c, 6) for c in xyz(pt)]
+                        samples.append((coords, normal, proj(coords) <= bed + BED_TOL))
+
+        face_overhang = None
+        face_draft = None
+        for coords, normal, on_bed in samples:
+            dot = max(-1.0, min(1.0, normal.X() * bx + normal.Y() * by + normal.Z() * bz))
+            if not on_bed and dot < -SMALL:
+                angle = math.degrees(math.asin(min(1.0, -dot)))
+                if angle > worst_overhang:
+                    worst_overhang = angle
+                if max_overhang_deg is not None and angle > max_overhang_deg + ANGLE_TOL:
+                    if face_overhang is None or angle > face_overhang[0]:
+                        face_overhang = (angle, coords)
+            # Side walls (non-horizontal faces above the build plate): check draft angle.
+            if not on_bed and abs(dot) < 0.999:
+                draft = math.degrees(math.asin(dot))
+                if worst_draft is None or draft < worst_draft:
+                    worst_draft = draft
+                if min_draft_deg is not None and draft < min_draft_deg - ANGLE_TOL:
+                    if face_draft is None or draft < face_draft[0]:
+                        face_draft = (draft, coords)
+
+        if face_overhang is not None:
+            angle, coords = face_overhang
+            msg = f"Overhang of {angle:.1f} degrees, at most {max_overhang_deg:g} degrees allowed"
+            overhang_findings.append((angle, finding("overhang", msg, coords)))
+        if face_draft is not None:
+            draft, coords = face_draft
+            msg = f"Draft angle of {draft:.1f} degrees, at least {min_draft_deg:g} degrees required"
+            draft_findings.append((draft, finding("insufficient_draft", msg, coords)))
+
+    overhang_findings.sort(key=lambda entry: -entry[0])
+    draft_findings.sort(key=lambda entry: entry[0])
+    findings = [e[1] for e in overhang_findings[:20]] + [e[1] for e in draft_findings[:20]]
+    return (
+        round(worst_overhang, 4),
+        None if worst_draft is None else round(worst_draft, 4),
+        findings,
+    )
+
+
+def _fmt_coord(value):
+    text = f"{round(value, 6) + 0.0:.6f}".rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def write_3mf(shape, target):
+    """Writes a deterministic 3MF Core Specification archive in millimetres."""
+    BRepMesh_IncrementalMesh(shape, MESH_TOL, False, MESH_ANGLE, False)
+    vertices, index, tris = [], {}, []
+    for raw in explore(shape, FACE):
+        face = TopoDS.Face(raw)
+        place = TopLoc_Location()
+        mesh = BRep_Tool.Triangulation_s(face, place)
+        if mesh is None:
+            raise ValueError("A face could not be meshed for 3MF export")
+        move = place.Transformation()
+        nodes = [mesh.Node(i).Transformed(move) for i in range(1, mesh.NbNodes() + 1)]
+        pts = [(round(p.X(), 6) + 0.0, round(p.Y(), 6) + 0.0, round(p.Z(), 6) + 0.0) for p in nodes]
+        turned = face.Orientation() == TopAbs_Orientation.TopAbs_REVERSED
+        for number in range(1, mesh.NbTriangles() + 1):
+            tri = mesh.Triangle(number)
+            a, b, c = (pts[tri.Value(i) - 1] for i in (1, 2, 3))
+            ordered = (a, c, b) if turned else (a, b, c)
+            ids = []
+            for pt in ordered:
+                if pt not in index:
+                    index[pt] = len(vertices)
+                    vertices.append(pt)
+                ids.append(index[pt])
+            if len(set(ids)) == 3:
+                tris.append(tuple(ids))
+    if not tris:
+        raise ValueError("3MF export produced no triangles")
+    v_xml = "\n".join(
+        f'          <vertex x="{_fmt_coord(x)}" y="{_fmt_coord(y)}" z="{_fmt_coord(z)}"/>'
+        for x, y, z in vertices
+    )
+    t_xml = "\n".join(
+        f'          <triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in tris
+    )
+    model = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<model unit="millimeter" xml:lang="en-US" '
+        'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n'
+        "  <resources>\n"
+        '    <object id="1" type="model">\n'
+        "      <mesh>\n"
+        "        <vertices>\n"
+        f"{v_xml}\n"
+        "        </vertices>\n"
+        "        <triangles>\n"
+        f"{t_xml}\n"
+        "        </triangles>\n"
+        "      </mesh>\n"
+        "    </object>\n"
+        "  </resources>\n"
+        "  <build>\n"
+        '    <item objectid="1"/>\n'
+        "  </build>\n"
+        "</model>\n"
+    )
+    content_types = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n'
+        '  <Default Extension="rels" '
+        'ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n'
+        '  <Default Extension="model" '
+        'ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n'
+        "</Types>\n"
+    )
+    rels = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n'
+        '  <Relationship Target="/3D/3dmodel.model" Id="rel0" '
+        'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n'
+        "</Relationships>\n"
+    )
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, body in (
+            ("[Content_Types].xml", content_types),
+            ("_rels/.rels", rels),
+            ("3D/3dmodel.model", model),
+        ):
+            info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, body.encode("utf-8"))
+
+
 def measure(job, part):
     shape = part.wrapped
     findings = [*invalid(shape), *open_or_shared(shape), *loose(shape)]
@@ -369,14 +563,44 @@ def measure(job, part):
             findings.append(finding("volume", "Solid without positive volume", middle(solid)))
     if solids and not findings:
         findings = self_intersections(shape)
+    sound = bool(solids and not findings)
     thinnest = None
     # Distances mean nothing in a broken solid, and a bought part has no process to suit.
-    if solids and not findings and job["min_wall_mm"] is not None:
+    if sound and job["min_wall_mm"] is not None:
         for solid in solids:
             walls = Walls(solid, job["min_wall_mm"])
             findings += walls.measure()
             if math.isfinite(walls.thinnest):
                 thinnest = min(walls.thinnest, math.inf if thinnest is None else thinnest)
+    max_overhang, min_draft = None, None
+    if sound and job.get("build_direction"):
+        max_overhang, min_draft, angle_findings = check_angles(
+            shape,
+            job["build_direction"],
+            job.get("max_overhang_deg"),
+            job.get("min_draft_deg"),
+        )
+        findings += angle_findings
+    density = job.get("density_g_cm3")
+    mass_g = None if density is None else round(volume * density / 1000.0, 6)
+    max_mass = job.get("max_mass_g")
+    if max_mass is not None:
+        if mass_g is None:
+            findings.append(
+                finding(
+                    "mass",
+                    "max_mass_g requires a cited density_g_cm3 in material ratings",
+                    middle(shape),
+                )
+            )
+        elif mass_g > max_mass + SMALL:
+            findings.append(
+                finding(
+                    "mass",
+                    f"Mass of {mass_g:.4f} g exceeds maximum {max_mass:g} g",
+                    middle(shape),
+                )
+            )
     box = Bnd_Box()
     BRepBndLib.AddOptimal_s(shape, box, False, False)
     if box.IsVoid():
@@ -389,6 +613,10 @@ def measure(job, part):
         findings.append(finding("envelope", f"Size {text} mm exceeds the envelope", low, high))
     return {
         "volume_mm3": volume,
+        "mass_g": mass_g,
+        "density_g_cm3": density,
+        "max_overhang_deg": max_overhang,
+        "min_draft_deg": min_draft,
         "center_of_mass_mm": xyz(center),
         "bounding_box_mm": [low, high],
         "thinnest_wall_mm": thinnest,
@@ -401,7 +629,7 @@ def measure(job, part):
 def main():
     import datetime
 
-    from build123d import Unit, export_step, import_step
+    from build123d import Unit, export_step, export_stl, import_step
 
     job = json.loads(Path(sys.argv[1]).read_text())
     part = build(job)
@@ -414,6 +642,17 @@ def main():
         written = volume_of(import_step(job["step"]).wrapped)[0]
         if abs(written - result["volume_mm3"]) > 1e-6 * result["volume_mm3"]:
             raise ValueError("The STEP file differs from the model")
+        if job.get("stl"):
+            if not export_stl(
+                part,
+                job["stl"],
+                tolerance=MESH_TOL,
+                angular_tolerance=MESH_ANGLE,
+                ascii_format=False,
+            ):
+                raise ValueError("STL export failed")
+        if job.get("threemf"):
+            write_3mf(part.wrapped, job["threemf"])
     Path(job["result"]).write_text(json.dumps(result, sort_keys=True, allow_nan=False))
 
 

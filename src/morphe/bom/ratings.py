@@ -54,6 +54,7 @@ class Material(StrictModel):
     poisson_ratio: Rating | None = None
     thermal_expansion_per_k: Rating | None = None
     temperature_c: Rating | None = None
+    density_g_cm3: Rating | None = None
 
 
 class Use(StrictModel):
