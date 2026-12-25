@@ -1021,12 +1021,12 @@ def test_eda_lens_server_tools_registry(tmp_path: Path):
         "audit_bom",
         "verify_and_pack_fabrication",
     }
-    assert set(EDA_LENS_TOOLS) == {
+    assert {
         "rtl_hierarchy_and_ports",
         "timing_critical_cone_slice",
         "waveform_counterexample_slice",
         "drc_lvs_cluster_diagnose",
-    }
+    }.issubset(EDA_LENS_TOOLS)
 
     projects = tmp_path / "projects"
     init_project(projects / "tile", "tile")

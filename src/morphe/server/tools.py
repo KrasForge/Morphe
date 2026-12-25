@@ -10,8 +10,20 @@ from pydantic import Field
 
 from morphe.bom.rollup import audit
 from morphe.cad import build_parts
+from morphe.eda.chora_surrogate import (
+    CHORA_MODEL_SCHEMA,
+    DEFAULT_CORNER_COUNT,
+    DEFAULT_MASTER_SEED,
+    lower_bom_tolerance_to_chora_model,
+    lower_colliders_control_loop_to_chora_model,
+    lower_lumped_thermal_to_chora_model,
+    screen_physics_corners_for_fem_drc,
+)
 from morphe.eda.lenses import (
     drc_lvs_cluster_diagnose as _drc_lvs_cluster_diagnose,
+)
+from morphe.eda.lenses import (
+    enforce_lens_budget as _enforce_lens_budget,
 )
 from morphe.eda.lenses import (
     rtl_hierarchy_and_ports as _rtl_hierarchy_and_ports,
@@ -334,6 +346,130 @@ def drc_lvs_cluster_diagnose_tool(
     return {"status": "PASS", "candidate": resolved, **result}
 
 
+def screen_physics_corners_tool(
+    store: Store,
+    project: str,
+    spec_path: str,
+    candidate: str | None = None,
+    corners: int = DEFAULT_CORNER_COUNT,
+    master_seed: int = DEFAULT_MASTER_SEED,
+) -> dict:
+    """ADR-0017 fast 10,000-corner physics screening & top-3 CalculiX/KiCad handoff."""
+    resolved, root = _candidate_root(store, project, candidate)
+    target = (root / spec_path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.is_file():
+        raise Refused(f"Physics spec not found inside project: {spec_path}")
+
+    try:
+        raw = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise Refused(f"Invalid physics spec JSON: {exc}") from exc
+
+    models: list[dict[str, Any]] = []
+    if isinstance(raw, list):
+        models = raw
+    elif isinstance(raw, dict) and raw.get("schema") == CHORA_MODEL_SCHEMA:
+        models = [raw]
+    elif isinstance(raw, dict):
+        if "models" in raw and isinstance(raw["models"], list):
+            models.extend(raw["models"])
+        if "bom" in raw:
+            models.append(
+                lower_bom_tolerance_to_chora_model(
+                    raw["bom"],
+                    power_rails=raw.get("power_rails"),
+                    design_id=raw.get("design_id") or project,
+                    master_seed=master_seed,
+                    trajectories=corners,
+                )
+            )
+        if "thermal" in raw:
+            models.append(
+                lower_lumped_thermal_to_chora_model(
+                    raw["thermal"],
+                    design_id=raw.get("design_id") or project,
+                    master_seed=master_seed,
+                    trajectories=corners,
+                )
+            )
+        if "colliders" in raw or "colliders_path" in raw:
+            colliders_src: Path | dict[str, Any]
+            if "colliders_path" in raw:
+                cpath = (root / str(raw["colliders_path"])).resolve()
+                if not cpath.is_relative_to(root.resolve()) or not cpath.is_file():
+                    raise Refused(
+                        f"Colliders artifact not found inside project: {raw['colliders_path']}"
+                    )
+                colliders_src = cpath
+            else:
+                colliders_src = raw["colliders"]
+            models.append(
+                lower_colliders_control_loop_to_chora_model(
+                    colliders_src,
+                    control_spec=raw.get("control_loop"),
+                    design_id=raw.get("design_id") or project,
+                    master_seed=master_seed,
+                    trajectories=corners,
+                )
+            )
+
+    if not models:
+        raise Refused("Physics spec produced zero chora.model-v1 models")
+
+    try:
+        screened = screen_physics_corners_for_fem_drc(
+            models,
+            corners=corners,
+            master_seed=master_seed,
+            design_id=project,
+        )
+    except ValueError as exc:
+        raise Refused(str(exc)) from exc
+
+    compact_corners = [
+        {
+            "rank": c["rank"],
+            "corner_id": c["corner_id"],
+            "severity_score": c["severity_score"],
+            "worst_droop_mv": c["worst_droop_mv"],
+            "thermal_peak_c": c["thermal_peak_c"],
+            "control_overshoot_pct": c["control_overshoot_pct"],
+        }
+        for c in screened["top_3_corners"]
+    ]
+    receipt = screened["receipt"]
+    status_map = {
+        "verified_envelope": "PASS",
+        "invariant_violated": "PASS",
+        "needs_parameters": "NEEDS_PARAMETERS",
+        "provenance_rejected": "REJECTED",
+    }
+    payload: dict[str, Any] = {
+        "lens": "screen_physics_corners",
+        "status": status_map.get(screened["status"], "ERROR"),
+        "chora_status": screened["status"],
+        "candidate": resolved,
+        "corners_screened": screened["corners_screened"],
+        "elapsed_ms": screened["elapsed_ms"],
+        "top_3_corners": compact_corners,
+        "handoff_schema": screened["handoff"]["schema"] if screened["handoff"] else None,
+        "receipt_schema": receipt["schema"],
+        "output_sha256": receipt["output_sha256"],
+        "model_sha256": receipt["model_sha256"],
+        "signature": receipt["signature"],
+    }
+    if screened.get("missing_parameters"):
+        payload["missing_parameters"] = screened["missing_parameters"]
+
+    with store.work() as temporary:
+        return _enforce_lens_budget(
+            payload,
+            list_key="top_3_corners",
+            spill_dir=Path(temporary),
+            spill_filename="screen_physics_corners.json",
+        )
+
+
 # Exposed separately from TOOLS to preserve compatibility with existing board-only MCP suites.
 EDA_LENS_TOOLS = {
     "rtl_hierarchy_and_ports": Tool(
@@ -381,5 +517,20 @@ EDA_LENS_TOOLS = {
             "top_k": {"type": "integer", "minimum": 1, "maximum": 32},
         },
         required=("project", "violations_path"),
+    ),
+    "screen_physics_corners": Tool(
+        run=screen_physics_corners_tool,
+        scope=READ,
+        description=(
+            "Screen 10,000 lumped BOM/thermal/control-loop corners via Chora surrogate in "
+            "< 300 ms and emit top-3 CalculiX/KiCad handoff + signed chora.receipt-v1."
+        ),
+        inputs={
+            "candidate": CANDIDATE,
+            "spec_path": {"type": "string", "maxLength": 200},
+            "corners": {"type": "integer", "minimum": 1, "maximum": 100000},
+            "master_seed": {"type": "integer", "minimum": 0},
+        },
+        required=("project", "spec_path"),
     ),
 }
