@@ -14,13 +14,14 @@ from morphe.engineering.sequencing import SequencingRules
 from morphe.kicad.visual import ViewSet
 from morphe.kicad.visual_review import VisualReview
 from morphe.project import Project
-from morphe.receipt import Receipt
+from morphe.receipt import Receipt, TrustedKeyRing
 from morphe.verifier.planned import PLANNED
 
 SCHEMAS = {
     "morphe.project-v1.json": Project,
     "morphe.bom-v1.json": Bom,
     "morphe.receipt-v1.json": Receipt,
+    "morphe.trusted-keys-v1.json": TrustedKeyRing,
     "morphe.views-v1.json": ViewSet,
 }
 CHECK_INPUTS = {

@@ -1,5 +1,5 @@
 # Morphe with everything a project needs, for hosts without a network: KiCad with its symbol,
-# footprint and 3D model libraries, build123d, Gmsh, CalculiX and morphe-mcp.
+# footprint and 3D model libraries, build123d, Gmsh, CalculiX, ngspice, bubblewrap and morphe-mcp.
 #
 # Every input is pinned: images and archives by digest, Debian by the day of its snapshot, Python
 # packages by uv.lock.
@@ -20,9 +20,9 @@ RUN set -e; \
     done > /tmp/sources.list; \
     apt="-o Dir::Etc::sourcelist=/tmp/sources.list -o Dir::Etc::sourceparts=- -o Acquire::Retries=5"; \
     apt-get $apt update -q; \
-    apt-get $apt install -qy --no-install-recommends ca-certificates gmsh libarpack2t64 libgfortran5 liblapack3 libopenmpi40; \
+    apt-get $apt install -qy --no-install-recommends bubblewrap ca-certificates gmsh libarpack2t64 libgfortran5 liblapack3 libopenmpi40 ngspice; \
     for d in /debs/*.deb; do dpkg-deb -x "$d" /; done; \
-    ldconfig; ! ldd /usr/bin/ccx | grep 'not found'; ccx -v | grep Version; gmsh --version; \
+    ldconfig; ! ldd /usr/bin/ccx | grep 'not found'; ccx -v | grep Version; gmsh --version; bwrap --version; ngspice --version; \
     rm -rf /debs /tmp/* /var/lib/apt/lists/* /var/cache/apt /var/cache/ldconfig/* /var/log/*.log /var/log/apt
 
 FROM base AS python

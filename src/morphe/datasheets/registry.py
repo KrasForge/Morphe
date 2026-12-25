@@ -6,6 +6,7 @@ from pathlib import Path
 from pydantic import Field, model_validator
 
 from morphe.datasheets import DatasheetEvidence
+from morphe.datasheets.locator import LocatorField
 from morphe.models import CheckResult, CheckStatus, StrictModel
 from morphe.models.provenance import Digest, file_digest
 
@@ -83,6 +84,7 @@ class SourcedLimit(StrictModel):
     unit: str = Field(min_length=1)
     applicability: str = Field(min_length=1)
     evidence: DatasheetEvidence
+    locator: LocatorField | None = None
 
     @model_validator(mode="after")
     def ordered(self):
@@ -92,6 +94,18 @@ class SourcedLimit(StrictModel):
             raise ValueError("Inverted limit")
         if self.evidence.sha256 is None:
             raise ValueError("Constraint evidence requires document content identity")
+        if self.locator is not None:
+            if self.locator.digest != self.evidence.sha256:
+                raise ValueError("Locator sha256 does not match evidence sha256")
+            if (
+                self.evidence.page is not None
+                and self.evidence.page.strip().isdigit()
+                and int(self.evidence.page.strip()) != self.locator.page
+            ):
+                raise ValueError(
+                    f"Evidence page {self.evidence.page!r} does not match "
+                    f"locator page {self.locator.page}"
+                )
         return self
 
     def check(self, value: float, unit: str, registry: Registry) -> CheckResult:
@@ -109,6 +123,15 @@ class SourcedLimit(StrictModel):
             if not matching:
                 raise ValueError("Constraint evidence is not registered")
             registry.validate(matching[0])
+            if self.locator is not None:
+                from morphe.bom.ratings import verify_pdf_locator
+
+                verify_pdf_locator(
+                    registry.root / matching[0].local_path,
+                    self.locator,
+                    self.evidence.extracted_constraint,
+                    expected_sha256=matching[0].sha256,
+                )
             if unit != self.unit or not math.isfinite(value):
                 raise ValueError("Unit mismatch or nonfinite observation")
             passed = (self.minimum is None or value >= self.minimum) and (

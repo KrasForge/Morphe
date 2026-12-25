@@ -82,6 +82,14 @@
           "title": "Flat",
           "type": "array"
         },
+        "models": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
         "pcb": {
           "pattern": "\\.kicad_pcb$",
           "title": "Pcb",
@@ -830,6 +838,102 @@
       "title": "Process",
       "type": "object"
     },
+    "ReleaseConfig": {
+      "additionalProperties": false,
+      "description": "Release settings stored directly inside `morphe.toml` (deduplicating `release.yaml`).",
+      "properties": {
+        "additional_inputs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Additional Inputs",
+          "type": "array"
+        },
+        "bom": {
+          "minLength": 1,
+          "title": "Bom",
+          "type": "string"
+        },
+        "critical_net_plan": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Critical Net Plan"
+        },
+        "design_author": {
+          "minLength": 1,
+          "title": "Design Author",
+          "type": "string"
+        },
+        "expected_drills": {
+          "default": [
+            "combined"
+          ],
+          "items": {
+            "enum": [
+              "combined",
+              "PTH",
+              "NPTH"
+            ],
+            "type": "string"
+          },
+          "title": "Expected Drills",
+          "type": "array"
+        },
+        "gerber_layers": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "title": "Gerber Layers",
+          "type": "array"
+        },
+        "manufacturing_profile": {
+          "minLength": 1,
+          "title": "Manufacturing Profile",
+          "type": "string"
+        },
+        "model_exemptions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Model Exemptions",
+          "type": "object"
+        },
+        "parity": {
+          "const": true,
+          "default": true,
+          "title": "Parity",
+          "type": "boolean"
+        },
+        "pick_and_place": {
+          "default": true,
+          "title": "Pick And Place",
+          "type": "boolean"
+        },
+        "spec": {
+          "minLength": 1,
+          "title": "Spec",
+          "type": "string"
+        }
+      },
+      "required": [
+        "design_author",
+        "spec",
+        "bom",
+        "manufacturing_profile",
+        "gerber_layers"
+      ],
+      "title": "ReleaseConfig",
+      "type": "object"
+    },
     "Section": {
       "additionalProperties": false,
       "description": "A cut for the drawings, across the axis at the given place in the frame of the board.",
@@ -950,6 +1054,17 @@
       ],
       "default": null,
       "title": "Ratings"
+    },
+    "release": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReleaseConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "revision": {
       "minLength": 1,

@@ -3,90 +3,45 @@
 import re
 import shutil
 import tomllib
-import zlib
 from pathlib import Path
 from typing import Annotated, Any
 
 from pydantic import BeforeValidator, Field, model_validator
 
+from morphe.datasheets.locator import (
+    Locator,
+    LocatorField,
+    PdfLocator,
+    extract_pdf_mediaboxes,
+    extract_pdf_pages_fallback,
+)
 from morphe.datasheets.registry import Document, Registry
 from morphe.models import StrictModel
+from morphe.models.provenance import file_digest
 from morphe.verification.process import run
 
 TEXT = {".md", ".txt", ".csv"}
 PDF = ".pdf"
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?:e[+-]?\d+)?", re.IGNORECASE)
 
-
-def _decode_pdf_literal(raw: bytes) -> str:
-    """Decodes a PDF literal string (the bytes inside parentheses)."""
-    out = bytearray()
-    i, n = 0, len(raw)
-    escapes = {ord("n"): 10, ord("r"): 13, ord("t"): 9, ord("b"): 8, ord("f"): 12}
-    while i < n:
-        ch = raw[i]
-        if ch == 92 and i + 1 < n:
-            nxt = raw[i + 1]
-            if nxt in escapes:
-                out.append(escapes[nxt])
-                i += 2
-            elif 48 <= nxt <= 55:
-                end = min(i + 4, n)
-                octal = bytearray()
-                j = i + 1
-                while j < end and 48 <= raw[j] <= 55:
-                    octal.append(raw[j])
-                    j += 1
-                out.append(int(octal.decode("ascii"), 8) & 0xFF)
-                i = j
-            elif nxt in (10, 13):
-                i += 3 if (nxt == 13 and i + 2 < n and raw[i + 2] == 10) else 2
-            else:
-                out.append(nxt)
-                i += 2
-        else:
-            out.append(ch)
-            i += 1
-    return out.decode("latin-1")
+__all__ = [
+    "Cited",
+    "ComponentRating",
+    "Derating",
+    "Locator",
+    "Material",
+    "PdfLocator",
+    "Rating",
+    "Ratings",
+    "Use",
+    "extract_pdf_pages",
+    "extract_pdf_text",
+    "verify_pdf_locator",
+]
 
 
-def _extract_pdf_streams_fallback(data: bytes) -> str:
-    """Pure-Python fallback extracting literal text strings from PDF content streams."""
-    if not data.startswith(b"%PDF-"):
-        raise ValueError("File is not a valid PDF document")
-    chunks: list[str] = []
-    for match in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, re.DOTALL):
-        stream = match.group(1)
-        try:
-            content = zlib.decompress(stream)
-        except zlib.error:
-            content = stream
-        for block in re.finditer(rb"BT\b(.*?)\bET", content, re.DOTALL):
-            body = block.group(1)
-            i, length = 0, len(body)
-            while i < length:
-                if body[i : i + 1] == b"(":
-                    depth, start = 1, i + 1
-                    j = start
-                    while j < length and depth > 0:
-                        if body[j] == 92:
-                            j += 2
-                            continue
-                        if body[j] == 40:
-                            depth += 1
-                        elif body[j] == 41:
-                            depth -= 1
-                        j += 1
-                    if depth == 0:
-                        chunks.append(_decode_pdf_literal(body[start : j - 1]))
-                        i = j
-                        continue
-                i += 1
-    return " ".join(chunks)
-
-
-def extract_pdf_text(path: Path) -> str:
-    """Extracts text from a PDF datasheet via pypdf, pdftotext, or pure-Python stream parsing."""
+def extract_pdf_pages(path: Path) -> list[str]:
+    """Extracts per-page text from a PDF via pypdf, pdftotext, or pure-Python stream parsing."""
     data = path.read_bytes()
     if not data.startswith(b"%PDF-"):
         raise ValueError(f"{path.name}: not a valid PDF document")
@@ -96,14 +51,81 @@ def extract_pdf_text(path: Path) -> str:
         pypdf = None
     if pypdf is not None:
         reader = pypdf.PdfReader(str(path))
-        return "\n".join(page.extract_text() or "" for page in reader.pages)
+        return [page.extract_text() or "" for page in reader.pages]
     if shutil.which("pdftotext"):
         result = run(["pdftotext", "-enc", "UTF-8", str(path), "-"], timeout=30)
         if result.error or result.exit_code != 0:
             reason = result.error or result.stderr.strip() or f"exit code {result.exit_code}"
             raise ValueError(f"Could not extract text from PDF {path.name}: {reason}")
-        return result.stdout
-    return _extract_pdf_streams_fallback(data)
+        pages = result.stdout.split("\x0c")
+        if pages and pages[-1] == "":
+            pages.pop()
+        return pages or [""]
+    return extract_pdf_pages_fallback(data)[0]
+
+
+def extract_pdf_text(path: Path) -> str:
+    """Extracts text from a PDF datasheet via pypdf, pdftotext, or pure-Python stream parsing."""
+    return "\n".join(extract_pdf_pages(path))
+
+
+def verify_pdf_locator(
+    path: Path,
+    locator: PdfLocator,
+    quote: str,
+    *,
+    expected_sha256: str | None = None,
+) -> str:
+    """Verifies a `locator.v1` PDF coordinate (digest, page range, MediaBox, and page quote)."""
+    if path.suffix.lower() != PDF:
+        raise ValueError(f"{path.name}: pdf_bbox locator requires a PDF document")
+    actual_sha256 = file_digest(path)
+    if expected_sha256 is not None and locator.digest != expected_sha256:
+        raise ValueError(
+            f"{path.name}: locator sha256 {locator.digest} does not match "
+            f"document sha256 {expected_sha256}"
+        )
+    if locator.digest != actual_sha256:
+        raise ValueError(
+            f"{path.name}: locator sha256 {locator.digest} does not match "
+            f"file digest {actual_sha256}"
+        )
+    pages = extract_pdf_pages(path)
+    if not pages:
+        raise ValueError(f"{path.name}: PDF contains no pages")
+    if locator.page < 1 or locator.page > len(pages):
+        raise ValueError(
+            f"{path.name}: locator page {locator.page} is out of range (1..{len(pages)})"
+        )
+    mediaboxes = extract_pdf_mediaboxes(path)
+    if locator.page <= len(mediaboxes) and mediaboxes[locator.page - 1] is not None:
+        mx0, my0, mx1, my1 = mediaboxes[locator.page - 1]  # type: ignore[misc]
+        x0, y0, x1, y1 = locator.bbox
+        if not (mx0 <= x0 and my0 <= y0 and x1 <= mx1 and y1 <= my1):
+            raise ValueError(
+                f"{path.name}: locator bbox {list(locator.bbox)} lies outside "
+                f"page {locator.page} MediaBox {[mx0, my0, mx1, my1]}"
+            )
+    page_text = " ".join(pages[locator.page - 1].split())
+    if not page_text:
+        raise ValueError(
+            f"{path.name}: page {locator.page} contains no extractable text"
+        )
+    norm_quote = " ".join(quote.split())
+    if norm_quote not in page_text:
+        raise ValueError(f"{path.name}: page {locator.page} does not say {quote!r}")
+    if locator.excerpt is not None:
+        norm_excerpt = " ".join(locator.excerpt.split())
+        if norm_excerpt not in page_text:
+            raise ValueError(
+                f"{path.name}: page {locator.page} does not contain locator text "
+                f"{locator.excerpt!r}"
+            )
+        if norm_quote not in norm_excerpt and norm_excerpt not in norm_quote:
+            raise ValueError(
+                f"{path.name}: quote {quote!r} does not match locator text {locator.excerpt!r}"
+            )
+    return page_text
 
 
 class Cited(StrictModel):
@@ -112,11 +134,21 @@ class Cited(StrictModel):
     page: str | None = None
     section: str | None = None
     quote: str = Field(min_length=1)  # the words of the document that state the value
+    locator: LocatorField | None = None
 
     @model_validator(mode="after")
     def locatable(self):
-        if not self.page and not self.section:
-            raise ValueError("A citation needs a page or a section")
+        if not self.page and not self.section and self.locator is None:
+            raise ValueError("A citation needs a page, a section, or a locator")
+        if (
+            self.locator is not None
+            and self.page is not None
+            and self.page.strip().isdigit()
+            and int(self.page.strip()) != self.locator.page
+        ):
+            raise ValueError(
+                f"Citation page {self.page!r} does not match locator page {self.locator.page}"
+            )
         if self.value not in (float(n) for n in NUMBER.findall(self.quote)):
             raise ValueError(f"The quote {self.quote!r} does not state {self.value:g}")
         return self
@@ -206,8 +238,19 @@ class Ratings(StrictModel):
             document = registry.documents.get(cited.document)
             if document is None:
                 raise ValueError(f"{owner}: {name} cites the unknown document {cited.document!r}")
+            doc_path = root / document.local_path
+            if cited.locator is not None:
+                try:
+                    verify_pdf_locator(
+                        doc_path,
+                        cited.locator,
+                        cited.quote,
+                        expected_sha256=document.sha256,
+                    )
+                except ValueError as exc:
+                    raise ValueError(f"{owner}: {exc}") from exc
+                continue
             if document.id not in extracted:
-                doc_path = root / document.local_path
                 suffix = doc_path.suffix.lower()
                 if suffix in TEXT:
                     raw_text = doc_path.read_text(encoding="utf-8")
