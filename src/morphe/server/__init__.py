@@ -29,6 +29,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
+from morphe.receipt import load_trusted_keys
 from morphe.server.access import READ, SCOPES, VALIDATE, Caller, Refused, Tokens, record
 from morphe.server.store import Store
 from morphe.server.tools import TOOLS
@@ -267,7 +268,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--tokens", type=Path, help="Token file, required for HTTP")
     parser.add_argument(
-        "--receipt-public-key", type=Path, help="Serve /v1/validate for receipts of this key"
+        "--receipt-public-key",
+        type=Path,
+        help="Serve /v1/validate using an Ed25519 PEM public key or trusted_keys.json ring",
+    )
+    parser.add_argument(
+        "--trusted-keys",
+        type=Path,
+        help="Serve /v1/validate using a multi-key trusted_keys.json ring",
     )
     parser.add_argument("--tls-cert", type=Path)
     parser.add_argument("--tls-key", type=Path)
@@ -290,9 +298,12 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("TLS needs --tls-cert, --tls-key and --tls-client-ca")
         if not loopback(args.host) and not all(tls.values()):
             parser.error("A listener that others can reach needs TLS with client certificates")
-        app = application(store, Tokens(args.tokens), args.receipt_public_key)
-        if args.receipt_public_key:
-            args.receipt_public_key.read_bytes()
+        if args.receipt_public_key and args.trusted_keys:
+            parser.error("Use either --receipt-public-key or --trusted-keys, not both")
+        key_source = args.trusted_keys or args.receipt_public_key
+        app = application(store, Tokens(args.tokens), key_source)
+        if key_source:
+            load_trusted_keys(key_source)
         tls = tls if all(tls.values()) else {}
         asyncio.run(serve_http(app, args.host, args.port, tls, args.health_port))
     except (OSError, ValueError) as exc:

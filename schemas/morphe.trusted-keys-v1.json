@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "TrustedKey": {
+      "additionalProperties": false,
+      "description": "One Ed25519 verification key in a `trusted_keys.json` ring.",
+      "properties": {
+        "key_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Id"
+        },
+        "public_key_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Key Base64"
+        },
+        "public_key_pem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Key Pem"
+        },
+        "retired_valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retired Valid Until"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "active",
+                "retired"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        }
+      },
+      "title": "TrustedKey",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Multi-key receipt verification ring (`morphe.trusted-keys-v1`).",
+  "properties": {
+    "keys": {
+      "items": {
+        "$ref": "#/$defs/TrustedKey"
+      },
+      "minItems": 1,
+      "title": "Keys",
+      "type": "array"
+    },
+    "schema": {
+      "const": "morphe.trusted-keys-v1",
+      "default": "morphe.trusted-keys-v1",
+      "title": "Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "keys"
+  ],
+  "title": "TrustedKeyRing",
+  "type": "object"
+}

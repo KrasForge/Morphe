@@ -92,7 +92,9 @@ def main(argv: list[str] | None = None) -> int:
     signing.add_argument("--key", type=Path, required=True, help="Ed25519 private key, PEM")
     checking_receipt = sub.add_parser("verify-receipt", help="Check receipt, files and signature")
     checking_receipt.add_argument("output", type=Path)
-    checking_receipt.add_argument("--public-key", type=Path, required=True, help="Ed25519, PEM")
+    key_group = checking_receipt.add_mutually_exclusive_group(required=True)
+    key_group.add_argument("--public-key", type=Path, help="Ed25519 public key PEM or key ring")
+    key_group.add_argument("--trusted-keys", type=Path, help="Multi-key trusted_keys.json ring")
     card = sub.add_parser("release-card", help="Ask for approval in Modulo's Reviewer Inbox")
     card.add_argument("output", type=Path, help="Directory written by export-fab")
     card.add_argument("--workspace", type=Path, required=True, help="Workspace of the Praxis task")
@@ -255,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "sign-receipt":
                 receipt = sign(args.output, args.key)
             else:
-                receipt = verify_receipt(args.output, args.public_key)
+                receipt = verify_receipt(args.output, args.trusted_keys or args.public_key)
             print(json.dumps({"status": "PASS", "key_id": receipt.signature.key_id}))
             return 0
         elif args.command == "signoff-card":

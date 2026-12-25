@@ -1,8 +1,8 @@
 """`POST /v1/validate`: the gate that Praxis asks before it publishes fabrication files.
 
 Praxis sends the files of a snapshot (`praxis.validation-request` v1). They pass only if they hold
-the output of `morphe export-fab` with a receipt signed by the configured key. Nothing of what was
-sent is run.
+the output of `morphe export-fab` with a receipt signed by the configured key or multi-key
+`trusted_keys.json` ring. Nothing of what was sent is run.
 """
 
 import base64
