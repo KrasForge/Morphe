@@ -2,16 +2,18 @@
 
 import json
 import shutil
+import tomllib
 import uuid
 from datetime import UTC, datetime
-from pathlib import Path
-from typing import Literal
+from pathlib import Path, PurePosixPath
+from typing import Any, Literal
 
 from pydantic import Field, model_validator
 
 from morphe.agents.critical_nets import Net, NetReview, check_critical_nets
 from morphe.bom import check_board_bom, check_bom
 from morphe.bom.importer import import_bom
+from morphe.bom.ratings import Ratings
 from morphe.config import load_yaml, validate_document
 from morphe.kicad import KiCadCLI
 from morphe.kicad.reports import interpret
@@ -22,19 +24,64 @@ from morphe.mechanical.models import model_inventory
 from morphe.models import CheckResult, CheckStatus, StrictModel, VerificationReport
 from morphe.models.engineering import Review
 from morphe.models.provenance import InputIdentity, canonical_digest, file_digest
+from morphe.project import Fpga, Project, relative
 from morphe.release import GateConfig, ReleaseGate, evaluate
 from morphe.release.artifacts import Manifest, artifact, check_export
 from morphe.release.attestations import Attestation, TrustedSigner
 from morphe.verification.process import run
 
 
+def _prefix_rel(prefix: PurePosixPath, path: str) -> str:
+    relative(path)
+    joined = PurePosixPath(path) if prefix == PurePosixPath(".") else prefix / path
+    return relative(joined.as_posix())
+
+
+def _inherit_from_project(project: Project, prefix: PurePosixPath) -> dict[str, Any]:
+    if project.board is None:
+        raise ValueError("Release requires a [board] section in morphe.toml")
+    board = project.board
+    fpgas = tuple(
+        fpga.model_copy(
+            update={
+                "constraints": _prefix_rel(prefix, fpga.constraints),
+                "device": _prefix_rel(prefix, fpga.device),
+            }
+        )
+        for fpga in project.fpgas
+    )
+    shapes = (*project.parts, *project.hardware)
+    model_paths = tuple(
+        dict.fromkeys(
+            (
+                *(_prefix_rel(prefix, model) for model in board.models),
+                *(_prefix_rel(prefix, shape.module) for shape in shapes),
+            )
+        )
+    )
+    return {
+        "pcb": _prefix_rel(prefix, board.pcb),
+        "schematic": _prefix_rel(prefix, board.schematic),
+        "ratings": _prefix_rel(prefix, project.ratings) if project.ratings else None,
+        "fpgas": fpgas,
+        "model_paths": model_paths,
+        "flat_exemptions": {
+            ref: "Declared flat in morphe.toml [board].flat" for ref in board.flat
+        },
+    }
+
+
 class ReleaseProject(StrictModel):
+    project: str | None = None  # optional project-relative path to morphe.toml
     design_author: str = Field(min_length=1)
     spec: str
     schematic: str
     pcb: str
     bom: str
     manufacturing_profile: str
+    ratings: str | None = None
+    fpgas: tuple[Fpga, ...] = ()
+    model_paths: tuple[str, ...] = ()
     critical_net_plan: str | None = None
     model_exemptions: dict[str, str] = Field(default_factory=dict)
     expected_drills: tuple[Literal["combined", "PTH", "NPTH"], ...] = ("combined",)
@@ -56,15 +103,119 @@ class ReleaseProject(StrictModel):
         return self
 
     def paths_to_hash(self) -> tuple[str, ...]:
-        return (
-            self.spec,
-            self.schematic,
-            self.pcb,
-            self.bom,
-            self.manufacturing_profile,
-            *((self.critical_net_plan,) if self.critical_net_plan else ()),
-            *self.additional_inputs,
+        fpga_paths = tuple(p for fpga in self.fpgas for p in (fpga.constraints, fpga.device))
+        return tuple(
+            dict.fromkeys(
+                (
+                    *((self.project,) if self.project else ()),
+                    self.spec,
+                    self.schematic,
+                    self.pcb,
+                    self.bom,
+                    self.manufacturing_profile,
+                    *((self.ratings,) if self.ratings else ()),
+                    *((self.critical_net_plan,) if self.critical_net_plan else ()),
+                    *fpga_paths,
+                    *self.model_paths,
+                    *self.additional_inputs,
+                )
+            )
         )
+
+    @classmethod
+    def from_project(
+        cls,
+        project_file: Path,
+        *,
+        root: Path | None = None,
+        overrides: dict[str, Any] | None = None,
+    ) -> "ReleaseProject":
+        """Builds a ReleaseProject directly from a `morphe.toml` manifest."""
+        base = (root or project_file.parent).resolve()
+        manifest = project_file.resolve()
+        if not manifest.is_relative_to(base) or not manifest.is_file():
+            raise ValueError(f"Project manifest must exist inside root: {project_file}")
+        manifest_rel = manifest.relative_to(base).as_posix()
+        prefix = PurePosixPath(manifest_rel).parent
+        proj = Project.load_file(manifest)
+        inherited = _inherit_from_project(proj, prefix)
+
+        release_defaults: dict[str, Any] = {}
+        if proj.release is not None:
+            release_defaults = proj.release.model_dump()
+            for key in ("spec", "bom", "manufacturing_profile", "critical_net_plan"):
+                if release_defaults.get(key):
+                    release_defaults[key] = _prefix_rel(prefix, release_defaults[key])
+            release_defaults["additional_inputs"] = tuple(
+                _prefix_rel(prefix, p) for p in release_defaults.get("additional_inputs", ())
+            )
+
+        extra = dict(overrides or {})
+        if proj.release is None and not extra:
+            raise ValueError(f"{manifest_rel}: morphe.toml has no [release] section")
+
+        for field in ("pcb", "schematic", "ratings"):
+            if (
+                extra.get(field) is not None
+                and inherited[field] is not None
+                and PurePosixPath(extra[field]).as_posix() != inherited[field]
+            ):
+                raise ValueError(
+                    f"Release config {field} ({extra[field]!r}) conflicts with "
+                    f"{manifest_rel} ({inherited[field]!r})"
+                )
+        if extra.get("fpgas") is not None and inherited["fpgas"]:
+            explicit_fpgas = tuple(Fpga.model_validate(f) for f in extra["fpgas"])
+            if explicit_fpgas != inherited["fpgas"]:
+                raise ValueError(f"Release config fpgas conflicts with {manifest_rel}")
+
+        merged_exemptions = {
+            **inherited["flat_exemptions"],
+            **release_defaults.get("model_exemptions", {}),
+            **(extra.get("model_exemptions") or {}),
+        }
+        merged_models = tuple(
+            dict.fromkeys((*inherited["model_paths"], *(extra.get("model_paths") or ())))
+        )
+        merged_additional = tuple(
+            dict.fromkeys(
+                (
+                    *release_defaults.get("additional_inputs", ()),
+                    *(extra.get("additional_inputs") or ()),
+                )
+            )
+        )
+        data = {
+            **release_defaults,
+            **extra,
+            "project": manifest_rel,
+            "pcb": inherited["pcb"],
+            "schematic": inherited["schematic"],
+            "ratings": extra.get("ratings") or inherited["ratings"],
+            "fpgas": extra.get("fpgas") or inherited["fpgas"],
+            "model_paths": merged_models,
+            "model_exemptions": merged_exemptions,
+            "additional_inputs": merged_additional,
+        }
+        return cls.model_validate(data)
+
+    @classmethod
+    def load(cls, path: Path, *, root: Path | None = None) -> "ReleaseProject":
+        """Loads a ReleaseProject from either `morphe.toml` or `release.yaml`."""
+        if path.suffix.lower() == ".toml":
+            return cls.from_project(path, root=root)
+        raw = load_yaml(path)
+        if not isinstance(raw, dict):
+            raise ValueError("Release project file must be a mapping")
+        project_ref = raw.get("project")
+        if project_ref is None:
+            return cls.model_validate(raw)
+        if not isinstance(project_ref, str):
+            raise ValueError("`project` in release.yaml must be a relative path string")
+        relative(project_ref)
+        base = (root or path.parent).resolve()
+        overrides = {k: v for k, v in raw.items() if k != "project"}
+        return cls.from_project(base / project_ref, root=base, overrides=overrides)
 
 
 def identify(
@@ -78,6 +229,14 @@ def identify(
         str(config_file.resolve().relative_to(root.resolve())),
         str(gate_file.resolve().relative_to(root.resolve())),
     }
+    if project.ratings:
+        ratings_file = (root / project.ratings).resolve()
+        if ratings_file.is_relative_to(root.resolve()) and ratings_file.is_file():
+            with ratings_file.open("rb") as stream:
+                ratings_data = tomllib.load(stream)
+            for doc in ratings_data.get("document", ()):
+                if isinstance(doc, dict) and isinstance(doc.get("local_path"), str):
+                    paths.add(doc["local_path"])
     pcb = Path(project.pcb)
     for suffix in (".kicad_pro", ".kicad_dru"):
         sibling = pcb.with_suffix(suffix)
@@ -209,6 +368,16 @@ def release(
         bom_items = import_bom(root / project.bom)
         checks.extend(check_bom(bom_items))
         checks.append(check_board_bom(bom_items, (root / project.pcb).read_text()))
+        if project.ratings:
+            Ratings.load(root, project.ratings)
+            checks.append(
+                CheckResult(
+                    check_id="bom.ratings",
+                    name="Cited ratings",
+                    status=CheckStatus.PASS,
+                    message="All cited ratings and datasheets verified",
+                )
+            )
         source_nets = frozenset(n[-1] for n in nodes(board_tree, "net") if len(n) >= 2 and n[-1])
         if not project.critical_net_plan:
             raise ValueError("Critical-net classification plan is required for release")
@@ -287,6 +456,8 @@ def release(
             "mechanical.models": "AUTOMATED",
             "spec.schema": "AUTOMATED",
         }
+        if project.ratings:
+            mandatory["bom.ratings"] = "AUTOMATED"
         configured = {g.check_id: g for g in gates.gates}
         for name, mode in mandatory.items():
             if name in configured and (

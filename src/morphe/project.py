@@ -167,6 +167,7 @@ class Board(StrictModel):
     rails: dict[str, Annotated[float, Field(ge=0)]] = Field(default_factory=dict)  # net: volts
     flat: tuple[str, ...] = ()  # components without a body worth checking, such as fiducials
     extra_pads: dict[str, tuple[str, ...]] = Field(default_factory=dict)  # pads without a pin
+    models: tuple[str, ...] = ()  # explicit project-relative 3D model files (.step/.stp/.wrl)
 
     @model_validator(mode="after")
     def together(self):
@@ -175,6 +176,41 @@ class Board(StrictModel):
             != PurePosixPath(relative(self.schematic)).parent
         ):
             raise ValueError("The board and its schematic belong into one directory")
+        for model in self.models:
+            relative(model)
+        return self
+
+
+class ReleaseConfig(StrictModel):
+    """Release settings stored directly inside `morphe.toml` (deduplicating `release.yaml`)."""
+
+    design_author: str = Field(min_length=1)
+    spec: str = Field(min_length=1)
+    bom: str = Field(min_length=1)
+    manufacturing_profile: str = Field(min_length=1)
+    critical_net_plan: str | None = None
+    model_exemptions: dict[str, str] = Field(default_factory=dict)
+    expected_drills: tuple[Literal["combined", "PTH", "NPTH"], ...] = ("combined",)
+    additional_inputs: tuple[str, ...] = ()
+    gerber_layers: tuple[str, ...] = Field(min_length=3)
+    parity: Literal[True] = True
+    pick_and_place: bool = True
+
+    @model_validator(mode="after")
+    def valid_release(self):
+        for path in (
+            self.spec,
+            self.bom,
+            self.manufacturing_profile,
+            *((self.critical_net_plan,) if self.critical_net_plan else ()),
+            *self.additional_inputs,
+        ):
+            relative(path)
+        if (
+            len(self.gerber_layers) != len(set(self.gerber_layers))
+            or "Edge.Cuts" not in self.gerber_layers
+        ):
+            raise ValueError("Distinct layers including Edge.Cuts required")
         return self
 
 
@@ -203,6 +239,7 @@ class Project(StrictModel):
     sections: tuple[Section, ...] = Field(default=(), alias="section")
     fea: tuple[Case, ...] = ()
     anchors: tuple[Anchor, ...] = Field(default=(), alias="anchor")
+    release: ReleaseConfig | None = None
 
     @model_validator(mode="after")
     def consistent(self):
@@ -236,11 +273,17 @@ class Project(StrictModel):
             relative(fpga.constraints), relative(fpga.device)
         if self.fpgas and not self.board:
             raise ValueError("An FPGA needs a board")
+        if self.release and not self.board:
+            raise ValueError("A release section needs a board")
         if len({f.refdes for f in self.fpgas}) != len(self.fpgas):
             raise ValueError("Each FPGA can be listed once")
         return self
 
     @classmethod
-    def load(cls, root: Path) -> "Project":
-        with (root / MANIFEST).open("rb") as stream:
+    def load_file(cls, path: Path) -> "Project":
+        with path.open("rb") as stream:
             return cls.model_validate(tomllib.load(stream))
+
+    @classmethod
+    def load(cls, root: Path) -> "Project":
+        return cls.load_file(root / MANIFEST)

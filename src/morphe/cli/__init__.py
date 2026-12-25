@@ -325,7 +325,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 if not args.project:
                     raise ValueError("Release requires --project; no design is implicitly released")
-                project = ReleaseProject.model_validate(load_yaml(args.project))
+                project = ReleaseProject.load(args.project, root=args.root)
                 identity = identify(args.root, project, args.project, args.gates)
                 if args.identity_only:
                     print(identity.model_dump_json(indent=2))
