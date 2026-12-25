@@ -7,6 +7,7 @@ A finding never becomes a pass: whatever cannot be decided is reported as a find
 import importlib.util
 import json
 import math
+import struct
 import sys
 import zipfile
 from pathlib import Path
@@ -466,8 +467,8 @@ def _fmt_coord(value):
     return text or "0"
 
 
-def write_3mf(shape, target):
-    """Writes a deterministic 3MF Core Specification archive in millimetres."""
+def triangulate(shape):
+    """Single-threaded deterministic triangulation in millimetres (outward CCW triangles)."""
     BRepMesh_IncrementalMesh(shape, MESH_TOL, False, MESH_ANGLE, False)
     vertices, index, tris = [], {}, []
     for raw in explore(shape, FACE):
@@ -475,7 +476,7 @@ def write_3mf(shape, target):
         place = TopLoc_Location()
         mesh = BRep_Tool.Triangulation_s(face, place)
         if mesh is None:
-            raise ValueError("A face could not be meshed for 3MF export")
+            raise ValueError("A face could not be meshed for export")
         move = place.Transformation()
         nodes = [mesh.Node(i).Transformed(move) for i in range(1, mesh.NbNodes() + 1)]
         pts = [(round(p.X(), 6) + 0.0, round(p.Y(), 6) + 0.0, round(p.Z(), 6) + 0.0) for p in nodes]
@@ -493,7 +494,27 @@ def write_3mf(shape, target):
             if len(set(ids)) == 3:
                 tris.append(tuple(ids))
     if not tris:
-        raise ValueError("3MF export produced no triangles")
+        raise ValueError("Mesh export produced no triangles")
+    return vertices, tris
+
+
+def write_stl(vertices, tris, target):
+    """Writes a deterministic binary STL file in millimetres."""
+    header = b"morphe binary stl".ljust(80, b"\0")
+    chunks = [header, struct.pack("<I", len(tris))]
+    for a_i, b_i, c_i in tris:
+        a, b, c = vertices[a_i], vertices[b_i], vertices[c_i]
+        ux, uy, uz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+        vx, vy, vz = c[0] - a[0], c[1] - a[1], c[2] - a[2]
+        nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+        mag = math.sqrt(nx * nx + ny * ny + nz * nz)
+        normal = (nx / mag, ny / mag, nz / mag) if mag > 1e-12 else (0.0, 0.0, 0.0)
+        chunks.append(struct.pack("<12fH", *normal, *a, *b, *c, 0))
+    Path(target).write_bytes(b"".join(chunks))
+
+
+def write_3mf(vertices, tris, target):
+    """Writes a deterministic 3MF Core Specification archive in millimetres."""
     v_xml = "\n".join(
         f'          <vertex x="{_fmt_coord(x)}" y="{_fmt_coord(y)}" z="{_fmt_coord(z)}"/>'
         for x, y, z in vertices
@@ -629,7 +650,7 @@ def measure(job, part):
 def main():
     import datetime
 
-    from build123d import Unit, export_step, export_stl, import_step
+    from build123d import Unit, export_step, import_step
 
     job = json.loads(Path(sys.argv[1]).read_text())
     part = build(job)
@@ -642,17 +663,12 @@ def main():
         written = volume_of(import_step(job["step"]).wrapped)[0]
         if abs(written - result["volume_mm3"]) > 1e-6 * result["volume_mm3"]:
             raise ValueError("The STEP file differs from the model")
-        if job.get("stl"):
-            if not export_stl(
-                part,
-                job["stl"],
-                tolerance=MESH_TOL,
-                angular_tolerance=MESH_ANGLE,
-                ascii_format=False,
-            ):
-                raise ValueError("STL export failed")
-        if job.get("threemf"):
-            write_3mf(part.wrapped, job["threemf"])
+        if job.get("stl") or job.get("threemf"):
+            vertices, tris = triangulate(part.wrapped)
+            if job.get("stl"):
+                write_stl(vertices, tris, job["stl"])
+            if job.get("threemf"):
+                write_3mf(vertices, tris, job["threemf"])
     Path(job["result"]).write_text(json.dumps(result, sort_keys=True, allow_nan=False))
 
 
