@@ -1,9 +1,18 @@
 # What the parts withstand, and what the design asks of them.
 [derating]
-voltage = 0.95
-power = 0.5
-temperature_margin_c = 10
+voltage = { value = 0.95, document = "derating", section = "1", quote = "voltage derating factor 0.95" }
+power = { value = 0.5, document = "derating", section = "1", quote = "power derating factor 0.5" }
+temperature_margin_c = { value = 10, document = "derating", section = "1", quote = "temperature margin 10 C" }
 ambient_c = 40
+
+[[document]]
+id = "derating"
+title = "Reference Node Derating Policy"
+components = ["all"]
+manufacturer = "Morphe test fixture"
+revision = "1"
+local_path = "datasheets/derating-policy.md"
+sha256 = "929edbdafffaa0968a7ae39bda470a47b018d5be40a6ed6ac00e1e09b3fa4640"
 
 [[document]]
 id = "parts"

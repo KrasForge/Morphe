@@ -1,7 +1,9 @@
 """Ratings of components and materials. Every value cites a document that lies in the project."""
 
 import re
+import shutil
 import tomllib
+import zlib
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -9,9 +11,99 @@ from pydantic import BeforeValidator, Field, model_validator
 
 from morphe.datasheets.registry import Document, Registry
 from morphe.models import StrictModel
+from morphe.verification.process import run
 
 TEXT = {".md", ".txt", ".csv"}
+PDF = ".pdf"
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?:e[+-]?\d+)?", re.IGNORECASE)
+
+
+def _decode_pdf_literal(raw: bytes) -> str:
+    """Decodes a PDF literal string (the bytes inside parentheses)."""
+    out = bytearray()
+    i, n = 0, len(raw)
+    escapes = {ord("n"): 10, ord("r"): 13, ord("t"): 9, ord("b"): 8, ord("f"): 12}
+    while i < n:
+        ch = raw[i]
+        if ch == 92 and i + 1 < n:
+            nxt = raw[i + 1]
+            if nxt in escapes:
+                out.append(escapes[nxt])
+                i += 2
+            elif 48 <= nxt <= 55:
+                end = min(i + 4, n)
+                octal = bytearray()
+                j = i + 1
+                while j < end and 48 <= raw[j] <= 55:
+                    octal.append(raw[j])
+                    j += 1
+                out.append(int(octal.decode("ascii"), 8) & 0xFF)
+                i = j
+            elif nxt in (10, 13):
+                i += 3 if (nxt == 13 and i + 2 < n and raw[i + 2] == 10) else 2
+            else:
+                out.append(nxt)
+                i += 2
+        else:
+            out.append(ch)
+            i += 1
+    return out.decode("latin-1")
+
+
+def _extract_pdf_streams_fallback(data: bytes) -> str:
+    """Pure-Python fallback extracting literal text strings from PDF content streams."""
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("File is not a valid PDF document")
+    chunks: list[str] = []
+    for match in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, re.DOTALL):
+        stream = match.group(1)
+        try:
+            content = zlib.decompress(stream)
+        except zlib.error:
+            content = stream
+        for block in re.finditer(rb"BT\b(.*?)\bET", content, re.DOTALL):
+            body = block.group(1)
+            i, length = 0, len(body)
+            while i < length:
+                if body[i : i + 1] == b"(":
+                    depth, start = 1, i + 1
+                    j = start
+                    while j < length and depth > 0:
+                        if body[j] == 92:
+                            j += 2
+                            continue
+                        if body[j] == 40:
+                            depth += 1
+                        elif body[j] == 41:
+                            depth -= 1
+                        j += 1
+                    if depth == 0:
+                        chunks.append(_decode_pdf_literal(body[start : j - 1]))
+                        i = j
+                        continue
+                i += 1
+    return " ".join(chunks)
+
+
+def extract_pdf_text(path: Path) -> str:
+    """Extracts text from a PDF datasheet via pypdf, pdftotext, or pure-Python stream parsing."""
+    data = path.read_bytes()
+    if not data.startswith(b"%PDF-"):
+        raise ValueError(f"{path.name}: not a valid PDF document")
+    try:
+        import pypdf  # type: ignore[import-not-found]
+    except ImportError:
+        pypdf = None
+    if pypdf is not None:
+        reader = pypdf.PdfReader(str(path))
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+    if shutil.which("pdftotext"):
+        result = run(["pdftotext", "-enc", "UTF-8", str(path), "-"], timeout=30)
+        if result.error or result.exit_code != 0:
+            reason = result.error or result.stderr.strip() or f"exit code {result.exit_code}"
+            raise ValueError(f"Could not extract text from PDF {path.name}: {reason}")
+        return result.stdout
+    return _extract_pdf_streams_fallback(data)
 
 
 class Cited(StrictModel):
@@ -66,12 +158,22 @@ class Use(StrictModel):
 
 
 class Derating(StrictModel):
-    """Policy of the project: how much of a rating it uses."""
+    """Policy of the project: how much of a rating it uses. Every ratio cites a document."""
 
-    voltage: float = Field(gt=0, le=1)
-    power: float = Field(gt=0, le=1)
-    temperature_margin_c: float = Field(ge=0)
+    voltage: Rating
+    power: Rating
+    temperature_margin_c: Rating
     ambient_c: float
+
+    @model_validator(mode="after")
+    def bounds(self):
+        if not 0 < self.voltage.value <= 1:
+            raise ValueError("derating.voltage must be in (0, 1]")
+        if not 0 < self.power.value <= 1:
+            raise ValueError("derating.power must be in (0, 1]")
+        if self.temperature_margin_c.value < 0:
+            raise ValueError("derating.temperature_margin_c must be >= 0")
+        return self
 
 
 class Ratings(StrictModel):
@@ -99,17 +201,35 @@ class Ratings(StrictModel):
                 registry.validate(document)
             except ValueError as exc:
                 raise ValueError(f"{document.local_path}: {exc}") from exc
+        extracted: dict[str, str] = {}
         for owner, name, cited in ratings.citations():
             document = registry.documents.get(cited.document)
             if document is None:
                 raise ValueError(f"{owner}: {name} cites the unknown document {cited.document!r}")
-            if Path(document.local_path).suffix in TEXT:
-                words = " ".join((root / document.local_path).read_text().split())
-                if " ".join(cited.quote.split()) not in words:
-                    raise ValueError(f"{owner}: {document.local_path} does not say {cited.quote!r}")
+            if document.id not in extracted:
+                doc_path = root / document.local_path
+                suffix = doc_path.suffix.lower()
+                if suffix in TEXT:
+                    raw_text = doc_path.read_text(encoding="utf-8")
+                elif suffix == PDF:
+                    raw_text = extract_pdf_text(doc_path)
+                    if not raw_text.strip():
+                        raise ValueError(
+                            f"{owner}: {document.local_path} contains no extractable text"
+                        )
+                else:
+                    raise ValueError(
+                        f"{owner}: unsupported datasheet format {suffix!r} for quote verification"
+                    )
+                extracted[document.id] = " ".join(raw_text.split())
+            if " ".join(cited.quote.split()) not in extracted[document.id]:
+                raise ValueError(f"{owner}: {document.local_path} does not say {cited.quote!r}")
         return ratings
 
     def citations(self):
+        if self.derating is not None:
+            for name in ("voltage", "power", "temperature_margin_c"):
+                yield "derating", name, getattr(self.derating, name)
         for owner in (*self.components, *self.materials):
             label = owner.mpn if isinstance(owner, ComponentRating) else owner.name
             for name in type(owner).model_fields:
