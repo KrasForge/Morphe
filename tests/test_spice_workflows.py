@@ -7,7 +7,7 @@ from morphe.config import load_yaml
 from morphe.simulation import measurements, simulate
 from morphe.simulation.workflow import SimulationJob, run_job
 
-ROOT = Path(__file__).resolve().parents[1] / "examples/simulation"
+ROOT = Path(__file__).resolve().parents[1] / "tests/fixtures/simulation"
 
 
 def test_duplicate_measurements_and_unsafe_directives(tmp_path):

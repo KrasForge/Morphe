@@ -17,4 +17,4 @@ jobs:
       - run: uv sync --locked --extra dev --extra server
       - run: uv run pytest -ra
       - run: uv run ruff check .
-      - run: uv run python -m morphe.cli validate examples/minimal-board/design-spec.yaml
+      - run: uv run python -m morphe.cli validate tests/fixtures/minimal-board/design-spec.yaml

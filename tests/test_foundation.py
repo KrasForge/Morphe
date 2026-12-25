@@ -138,7 +138,8 @@ def test_schemas_examples_and_rejection(tmp_path):
     for path in Path("schemas").glob("*.json"):
         Draft202012Validator.check_schema(json.loads(path.read_text()))
     validate_document(
-        Path("examples/minimal-board/design-spec.yaml"), Path("schemas/design-spec.schema.json")
+        Path("tests/fixtures/minimal-board/design-spec.yaml"),
+        Path("schemas/design-spec.schema.json"),
     )
     validate_document(Path("templates/pin-plan.yaml"), Path("schemas/pin-plan.schema.json"))
     bad = tmp_path / "bad.yaml"
@@ -148,7 +149,7 @@ def test_schemas_examples_and_rejection(tmp_path):
 
 
 def test_cli_safe_defaults_and_invalid_input(tmp_path, capsys):
-    assert main(["validate", "examples/minimal-board/design-spec.yaml"]) == 0
+    assert main(["validate", "tests/fixtures/minimal-board/design-spec.yaml"]) == 0
     assert main(["evaluate-gates"]) == 1
     assert main(["release"]) == 1
     missing = tmp_path / "missing.json"

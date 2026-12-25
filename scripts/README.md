@@ -13,11 +13,7 @@ loads a content-addressed registry and a list of `{limit, value, unit}` observat
 Each limit must have applicability, units, bounds and a registered hashed citation.
 
 `simulate_power.py` and `simulate_filter.py` accept a SimulationJob YAML plus a required
-fresh `--output` directory, just like `morphe simulate`. Use the ideal examples under
-examples/simulation as reproducible controls. A topology-specific vendor model needs
+fresh `--output` directory, just like `morphe simulate`. Use the ideal fixtures under
+`tests/fixtures/simulation` as reproducible controls. A topology-specific vendor model needs
 separate model/licensing/physics qualification. These scripts never return fabricated
 success when a tool or required input is unavailable.
-
-`qualify_freecad.py` is executed by the optional integration test through FreeCADCmd,
-not ordinary Python. Its fresh output directory comes from MORPHE_FREECAD_SMOKE_ROOT.
-See [mechanical checks](../docs/domains/mechanical-and-fea.md).

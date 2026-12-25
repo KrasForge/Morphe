@@ -387,7 +387,7 @@ def test_bounded_check_cli_rejects_incomplete_bom_and_bad_inputs(tmp_path, capsy
 
     from morphe.cli import main
 
-    assert main(["check", "check_bom", "examples/minimal-board/verifier-bom.json"]) == 1
+    assert main(["check", "check_bom", "tests/fixtures/minimal-board/verifier-bom.json"]) == 1
     report = json.loads(capsys.readouterr().out)
     assert any(r["status"] == "FAIL" for r in report["results"])
     document = tmp_path / "invalid.json"
