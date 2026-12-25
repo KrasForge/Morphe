@@ -10,6 +10,18 @@ from pydantic import Field
 
 from morphe.bom.rollup import audit
 from morphe.cad import build_parts
+from morphe.eda.lenses import (
+    drc_lvs_cluster_diagnose as _drc_lvs_cluster_diagnose,
+)
+from morphe.eda.lenses import (
+    rtl_hierarchy_and_ports as _rtl_hierarchy_and_ports,
+)
+from morphe.eda.lenses import (
+    timing_critical_cone_slice as _timing_critical_cone_slice,
+)
+from morphe.eda.lenses import (
+    waveform_counterexample_slice as _waveform_counterexample_slice,
+)
 from morphe.gates import check_board, export_fab
 from morphe.kicad.netlist import read_netlist
 from morphe.mechanical.interference import check_interference
@@ -246,5 +258,128 @@ TOOLS = {
         "The result is not approved for manufacturing: people sign that elsewhere.",
         inputs={"candidate": CANDIDATE | {"description": "From build_parametric_cad."}},
         required=("project", "candidate"),
+    ),
+}
+
+
+def _candidate_root(store: Store, project: str, candidate: str | None) -> tuple[str, Path]:
+    resolved = candidate or store.candidate(project)
+    return resolved, store.open(project, resolved)
+
+
+def rtl_hierarchy_and_ports_tool(
+    store: Store, project: str, candidate: str | None = None, rtl_path: str = "rtl"
+) -> dict:
+    """Domain IV sub-2 KiB cognitive lens: body-less RTL module ports & domains."""
+    resolved, root = _candidate_root(store, project, candidate)
+    target = (root / rtl_path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.exists():
+        raise Refused(f"RTL path not found inside project: {rtl_path}")
+    with store.work() as temporary:
+        result = _rtl_hierarchy_and_ports(target, spill_dir=Path(temporary))
+    return {"status": "PASS", "candidate": resolved, **result}
+
+
+def timing_critical_cone_slice_tool(
+    store: Store,
+    project: str,
+    report_path: str,
+    candidate: str | None = None,
+    top_k: int = 5,
+) -> dict:
+    """Domain IV sub-2 KiB cognitive lens: top-K failing/near-critical STA paths."""
+    resolved, root = _candidate_root(store, project, candidate)
+    target = (root / report_path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.is_file():
+        raise Refused(f"STA report not found inside project: {report_path}")
+    with store.work() as temporary:
+        result = _timing_critical_cone_slice(target, top_k=top_k, spill_dir=Path(temporary))
+    return {"status": "PASS", "candidate": resolved, **result}
+
+
+def waveform_counterexample_slice_tool(
+    store: Store,
+    project: str,
+    waveform_path: str,
+    t_fail: int,
+    window: int = 8,
+    candidate: str | None = None,
+) -> dict:
+    """Domain IV sub-2 KiB cognitive lens: backward COI waveform delta slice."""
+    resolved, root = _candidate_root(store, project, candidate)
+    target = (root / waveform_path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.is_file():
+        raise Refused(f"Waveform file not found inside project: {waveform_path}")
+    with store.work() as temporary:
+        result = _waveform_counterexample_slice(
+            target, t_fail=t_fail, window=window, spill_dir=Path(temporary)
+        )
+    return {"status": "PASS", "candidate": resolved, **result}
+
+
+def drc_lvs_cluster_diagnose_tool(
+    store: Store,
+    project: str,
+    violations_path: str,
+    candidate: str | None = None,
+    top_k: int = 8,
+) -> dict:
+    """Domain IV sub-2 KiB cognitive lens: spatially deduplicated DRC/LVS clusters."""
+    resolved, root = _candidate_root(store, project, candidate)
+    target = (root / violations_path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.is_file():
+        raise Refused(f"Violations file not found inside project: {violations_path}")
+    with store.work() as temporary:
+        result = _drc_lvs_cluster_diagnose(target, top_k=top_k, spill_dir=Path(temporary))
+    return {"status": "PASS", "candidate": resolved, **result}
+
+
+# Exposed separately from TOOLS to preserve compatibility with existing board-only MCP suites.
+EDA_LENS_TOOLS = {
+    "rtl_hierarchy_and_ports": Tool(
+        run=rtl_hierarchy_and_ports_tool,
+        scope=READ,
+        description="Emit body-less skeleton.rtl.json (ports, parameters, clock/reset domains, "
+        "bus interfaces) wrapped in an untrusted_ip_rtl envelope under 2 KiB.",
+        inputs={
+            "candidate": CANDIDATE,
+            "rtl_path": {"type": "string", "maxLength": 200},
+        },
+    ),
+    "timing_critical_cone_slice": Tool(
+        run=timing_critical_cone_slice_tool,
+        scope=READ,
+        description="Extract top-K failing or near-critical OpenSTA paths under 2 KiB.",
+        inputs={
+            "candidate": CANDIDATE,
+            "report_path": {"type": "string", "maxLength": 200},
+            "top_k": {"type": "integer", "minimum": 1, "maximum": 32},
+        },
+        required=("project", "report_path"),
+    ),
+    "waveform_counterexample_slice": Tool(
+        run=waveform_counterexample_slice_tool,
+        scope=READ,
+        description="Slice FST/VCD counterexample waveform over [t_fail - W, t_fail] under 2 KiB.",
+        inputs={
+            "candidate": CANDIDATE,
+            "waveform_path": {"type": "string", "maxLength": 200},
+            "t_fail": {"type": "integer", "minimum": 0},
+            "window": {"type": "integer", "minimum": 1, "maximum": 64},
+        },
+        required=("project", "waveform_path", "t_fail"),
+    ),
+    "drc_lvs_cluster_diagnose": Tool(
+        run=drc_lvs_cluster_diagnose_tool,
+        scope=READ,
+        description=(
+            "Spatially deduplicate raw DRC/LVS violations into root-cause clusters under 2 KiB."
+        ),
+        inputs={
+            "candidate": CANDIDATE,
+            "violations_path": {"type": "string", "maxLength": 200},
+            "top_k": {"type": "integer", "minimum": 1, "maximum": 32},
+        },
+        required=("project", "violations_path"),
     ),
 }
