@@ -19,6 +19,18 @@ from morphe.eda.chora_surrogate import (
     lower_lumped_thermal_to_chora_model,
     screen_physics_corners_for_fem_drc,
 )
+from morphe.eda.laplace_cosim_v2 import (
+    DEFAULT_LAPLACE_SEED,
+)
+from morphe.eda.laplace_cosim_v2 import (
+    generate_verilator_dpi_fault_bus_cpp as _generate_verilator_dpi_fault_bus_cpp,
+)
+from morphe.eda.laplace_cosim_v2 import (
+    run_dual_seed_x_scramble_cosim as _run_dual_seed_x_scramble_cosim,
+)
+from morphe.eda.laplace_cosim_v2 import (
+    run_hw_glitch_and_fault_campaign as _run_hw_glitch_and_fault_campaign,
+)
 from morphe.eda.lenses import (
     drc_lvs_cluster_diagnose as _drc_lvs_cluster_diagnose,
 )
@@ -612,6 +624,179 @@ def logos_hw_verify_tool(
         )
 
 
+def laplace_hw_cosim_v2_tool(
+    store: Store,
+    project: str,
+    mode: str,
+    spec_path: str,
+    candidate: str | None = None,
+    seed: int | None = None,
+) -> dict:
+    """ADR-0022 Verilator 5.052 dual-seed 'X-scrambling, DPI fault bus & glitch campaign."""
+    resolved, root = _candidate_root(store, project, candidate)
+    target = (root / spec_path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.is_file():
+        raise Refused(f"Co-sim spec not found inside project: {spec_path}")
+
+    spec_data: dict[str, Any] = {}
+    rtl_source: Path | None = None
+    if target.suffix.lower() == ".json":
+        try:
+            loaded = json.loads(target.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise Refused(f"Invalid co-sim spec JSON: {exc}") from exc
+        if not isinstance(loaded, dict):
+            raise Refused("Co-sim spec JSON must be an object")
+        spec_data = loaded
+    else:
+        rtl_source = target
+
+    with store.work() as temporary:
+        tmp_dir = Path(temporary)
+        if mode == "dpi_bus":
+            try:
+                res = _generate_verilator_dpi_fault_bus_cpp(
+                    design_id=str(spec_data.get("design_id") or project),
+                    top_module=str(spec_data.get("top_module", "Vtop")),
+                    sram_words=int(spec_data.get("sram_words", 256)),
+                    fifo_depth=int(spec_data.get("fifo_depth", 16)),
+                    power_gated_regs=spec_data.get(
+                        "power_gated_regs",
+                        ("DMA_CTRL", "DMA_SRC", "DMA_DST", "DMA_LEN", "AES_TAG", "STATUS"),
+                    ),
+                    bus_protocol=spec_data.get("bus_protocol", "axi4_lite"),
+                    out_dir=tmp_dir / "dpi_bus",
+                )
+            except ValueError as exc:
+                raise Refused(str(exc)) from exc
+            payload: dict[str, Any] = {
+                "lens": "laplace_hw_cosim_v2",
+                "mode": mode,
+                "status": "PASS" if res["force_release_free"] else "FAIL",
+                "schema": res["schema"],
+                "design_id": res["design_id"],
+                "verilator_version": res["verilator_version"],
+                "cpp_standard": res["cpp_standard"],
+                "bus_protocol": res["bus_protocol"],
+                "force_release_free": res["force_release_free"],
+                "header_sha256": res["header_sha256"],
+                "harness_sha256": res["harness_sha256"],
+                "candidate": resolved,
+                "items": res["supported_faults"],
+            }
+        elif mode == "x_scramble":
+            eff_seed = int(
+                seed if seed is not None else spec_data.get("seed", DEFAULT_LAPLACE_SEED)
+            )
+            try:
+                res = _run_dual_seed_x_scramble_cosim(
+                    design_id=str(spec_data.get("design_id") or project),
+                    seed=eff_seed,
+                    total_cycles=int(spec_data.get("total_cycles", 32)),
+                    reset_cycles=int(spec_data.get("reset_cycles", 4)),
+                    epoch_stride_cycles=int(spec_data.get("epoch_stride_cycles", 4)),
+                    sram_base_addr=int(spec_data.get("sram_base_addr", 0x20000000)),
+                    sram_words=int(spec_data.get("sram_words", 64)),
+                    fifo_depth=int(spec_data.get("fifo_depth", 16)),
+                    reset_initializes_sram=bool(spec_data.get("reset_initializes_sram", True)),
+                    reset_initializes_fifo=bool(spec_data.get("reset_initializes_fifo", True)),
+                    reset_initializes_power_gated_regs=bool(
+                        spec_data.get("reset_initializes_power_gated_regs", True)
+                    ),
+                    dma_read_cycle=spec_data.get("dma_read_cycle"),
+                    dma_ctrl_sram_addr=int(spec_data.get("dma_ctrl_sram_addr", 0x20000010)),
+                    dma_reads_before_reset=bool(spec_data.get("dma_reads_before_reset", False)),
+                    mmio_ops=spec_data.get("mmio_ops"),
+                    rtl_source=rtl_source,
+                    spill_dir=tmp_dir,
+                )
+            except ValueError as exc:
+                raise Refused(str(exc)) from exc
+            first_leak = res["first_leak"]
+            payload = {
+                "lens": "laplace_hw_cosim_v2",
+                "mode": mode,
+                "status": res["status"],
+                "error_code": res["error_code"],
+                "sabotage_gate": res["sabotage_gate"],
+                "verilator_version": res["verilator_version"],
+                "epochs_diverged": res["epochs_diverged"],
+                "canary_epochs_diverged": res["receipt"]["canary_double_run"]["epochs_diverged"],
+                "receipt_schema": res["receipt"]["schema"],
+                "schedule_schema": res["schedule"]["schema"],
+                "slice_schema": res["slice"]["schema"] if res["slice"] else None,
+                "first_leak": (
+                    {
+                        "cycle": first_leak["cycle"],
+                        "sram_addr_hex": first_leak["sram_addr_hex"],
+                        "domain": first_leak["domain"],
+                        "target_register": first_leak["target_register"],
+                    }
+                    if first_leak
+                    else None
+                ),
+                "candidate": resolved,
+                "items": [
+                    {
+                        "cycle": d["cycle"],
+                        "sram_addr_hex": d["sram_addr_hex"],
+                        "domain": d["domain"],
+                    }
+                    for d in res["x_scramble_divergences"]
+                ],
+            }
+        elif mode == "fault_campaign":
+            if not spec_data:
+                raise Refused("fault_campaign mode requires a JSON campaign spec")
+            campaign_cfg = dict(spec_data)
+            campaign_cfg.setdefault("design_id", project)
+            if seed is not None:
+                campaign_cfg["seed"] = int(seed)
+            try:
+                res = _run_hw_glitch_and_fault_campaign(
+                    campaign_cfg,
+                    spill_dir=tmp_dir,
+                )
+            except ValueError as exc:
+                raise Refused(str(exc)) from exc
+            slice_obj = res["slice"]
+            payload = {
+                "lens": "laplace_hw_cosim_v2",
+                "mode": mode,
+                "status": res["status"],
+                "outcome": res["outcome"],
+                "error_code": res["error_code"],
+                "verilator_version": res["verilator_version"],
+                "epochs_diverged": res["epochs_diverged"],
+                "canary_epochs_diverged": res["receipt"]["canary_double_run"]["epochs_diverged"],
+                "faults_injected": res["faults_injected"],
+                "faults_recovered": res["faults_recovered"],
+                "fault_exploited": res["fault_exploited"],
+                "minimized_events_count": res["minimized_events_count"],
+                "receipt_schema": res["receipt"]["schema"],
+                "schedule_schema": res["schedule"]["schema"],
+                "slice_schema": slice_obj["schema"] if slice_obj else None,
+                "candidate": resolved,
+                "items": (
+                    slice_obj["causal_chain"]
+                    if slice_obj
+                    else res["glitch_trapped_events"]
+                ),
+            }
+        else:
+            raise Refused(
+                f"Unsupported laplace_hw_cosim_v2 mode: {mode!r} "
+                "(expected dpi_bus, x_scramble, or fault_campaign)"
+            )
+
+        return _enforce_lens_budget(
+            payload,
+            list_key="items",
+            spill_dir=tmp_dir,
+            spill_filename=f"laplace_hw_cosim_v2_{mode}.json",
+        )
+
+
 # Exposed separately from TOOLS to preserve compatibility with existing board-only MCP suites.
 EDA_LENS_TOOLS = {
     "rtl_hierarchy_and_ports": Tool(
@@ -696,5 +881,25 @@ EDA_LENS_TOOLS = {
             "depth": {"type": "integer", "minimum": 1, "maximum": 128},
         },
         required=("project", "mode", "target_path"),
+    ),
+    "laplace_hw_cosim_v2": Tool(
+        run=laplace_hw_cosim_v2_tool,
+        scope=READ,
+        description=(
+            "ADR-0022 Verilator 5.052 HW/SW co-simulation v2: isolated C++17 DPI fault bus "
+            "generation, dual-seed 2-state 'X-scrambling (SAB-LAPLACE-03), and IRQ/DMA/SEU/"
+            "voltage+clock glitch-skip campaigns with Canary Double-Run parity & sub-2 KiB "
+            "laplace.slice-v1 counterexamples."
+        ),
+        inputs={
+            "candidate": CANDIDATE,
+            "mode": {
+                "type": "string",
+                "enum": ["dpi_bus", "x_scramble", "fault_campaign"],
+            },
+            "spec_path": {"type": "string", "maxLength": 200},
+            "seed": {"type": "integer", "minimum": 0},
+        },
+        required=("project", "mode", "spec_path"),
     ),
 }
