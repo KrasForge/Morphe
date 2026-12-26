@@ -34,6 +34,18 @@ from morphe.eda.lenses import (
 from morphe.eda.lenses import (
     waveform_counterexample_slice as _waveform_counterexample_slice,
 )
+from morphe.eda.logos_bridge import (
+    emit_rdl_via_logos_glossa as _emit_rdl_via_logos_glossa,
+)
+from morphe.eda.logos_bridge import (
+    run_logos_hw_security_check as _run_logos_hw_security_check,
+)
+from morphe.eda.logos_bridge import (
+    run_logos_sva_and_lec as _run_logos_sva_and_lec,
+)
+from morphe.eda.logos_bridge import (
+    verify_pcb_power_tree_via_logos as _verify_pcb_power_tree_via_logos,
+)
 from morphe.gates import check_board, export_fab
 from morphe.kicad.netlist import read_netlist
 from morphe.mechanical.interference import check_interference
@@ -470,6 +482,136 @@ def screen_physics_corners_tool(
         )
 
 
+def logos_hw_verify_tool(
+    store: Store,
+    project: str,
+    mode: str,
+    target_path: str,
+    candidate: str | None = None,
+    gate_netlist_path: str | None = None,
+    proof_receipt_path: str | None = None,
+    depth: int = 20,
+) -> dict:
+    """ADR-0021 Morphe <-> Logos (:8300) formal hardware verification & Glossa RDL bridge."""
+    resolved, root = _candidate_root(store, project, candidate)
+    target = (root / target_path).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.exists():
+        raise Refused(f"Target path not found inside project: {target_path}")
+
+    with store.work() as temporary:
+        tmp_dir = Path(temporary)
+        if mode == "hw_security":
+            verdict = _run_logos_hw_security_check(target)
+            payload: dict[str, Any] = {
+                "lens": "logos_hw_verify",
+                "mode": mode,
+                "status": "PASS" if verdict["passed"] else "FAIL",
+                "verdict": verdict["status"],
+                "schema": verdict["schema"],
+                "pack_id": verdict["pack_id"],
+                "facts_merkle_root": verdict["facts_merkle_root"],
+                "summary": verdict["summary"],
+                "candidate": resolved,
+                "items": [
+                    {
+                        "rule_id": v["rule_id"],
+                        "severity": v["severity"],
+                        "primary": v["primary"],
+                        "secondary": v["secondary"],
+                    }
+                    for v in verdict["violations"]
+                ],
+            }
+        elif mode == "sva_lec":
+            gate_target: Path | None = None
+            if gate_netlist_path is not None:
+                gate_target = (root / gate_netlist_path).resolve()
+                if not gate_target.is_relative_to(root.resolve()) or not gate_target.is_file():
+                    raise Refused(
+                        f"Gate netlist not found inside project: {gate_netlist_path}"
+                    )
+            res = _run_logos_sva_and_lec(
+                target,
+                gate_netlist=gate_target,
+                depth=depth,
+                spill_dir=tmp_dir,
+            )
+            payload = {
+                "lens": "logos_hw_verify",
+                "mode": mode,
+                "status": "PASS" if res["passed"] else "FAIL",
+                "verdict": res["verdict"],
+                "error_code": res["error_code"],
+                "eqy_lec_status": res["eqy_lec_status"],
+                "receipt_schema": res["receipt"]["schema"],
+                "receipt_id": res["receipt"]["receipt_id"],
+                "cover_obligations_satisfied": res["receipt"]["cover_obligations_satisfied"],
+                "envelope_schema": res["envelope"]["schema"] if res["envelope"] else None,
+                "witness_kind": res["witness"]["witness_kind"] if res["witness"] else None,
+                "candidate": resolved,
+                "items": res["messages"][:6],
+            }
+        elif mode == "pcb_power_tree":
+            res = _verify_pcb_power_tree_via_logos(target)
+            payload = {
+                "lens": "logos_hw_verify",
+                "mode": mode,
+                "status": "PASS" if res["passed"] else "FAIL",
+                "verdict": res["status"],
+                "error_code": res["error_code"],
+                "receipt_schema": res["receipt"]["schema"],
+                "receipt_id": res["receipt"]["receipt_id"],
+                "witness_kind": res["witness"]["witness_kind"] if res["witness"] else None,
+                "power_up_sequence": res["power_up_sequence"],
+                "candidate": resolved,
+                "items": (
+                    res["witness"]["unsat_core_atoms"] if res["witness"] else []
+                ),
+            }
+        elif mode == "emit_rdl":
+            proof_receipt: dict[str, Any] | None = None
+            if proof_receipt_path is not None:
+                pr_target = (root / proof_receipt_path).resolve()
+                if not pr_target.is_relative_to(root.resolve()) or not pr_target.is_file():
+                    raise Refused(
+                        f"Proof receipt not found inside project: {proof_receipt_path}"
+                    )
+                try:
+                    proof_receipt = json.loads(pr_target.read_text(encoding="utf-8"))
+                except (OSError, ValueError) as exc:
+                    raise Refused(f"Invalid proof receipt JSON: {exc}") from exc
+            res = _emit_rdl_via_logos_glossa(
+                target,
+                out_dir=tmp_dir / "glossa_out",
+                proof_receipt=proof_receipt,
+            )
+            payload = {
+                "lens": "logos_hw_verify",
+                "mode": mode,
+                "status": "PASS" if res["passed"] else "FAIL",
+                "verdict": res["receipt"]["verdict"],
+                "error_code": res["error_code"],
+                "addrmap": res["addrmap"],
+                "systemrdl_sha256": res["systemrdl_sha256"],
+                "receipt_schema": res["receipt"]["schema"],
+                "receipt_id": res["receipt"]["receipt_id"],
+                "candidate": resolved,
+                "items": sorted(res["written_files"].keys()),
+            }
+        else:
+            raise Refused(
+                f"Unsupported logos_hw_verify mode: {mode!r} "
+                "(expected hw_security, sva_lec, pcb_power_tree, or emit_rdl)"
+            )
+
+        return _enforce_lens_budget(
+            payload,
+            list_key="items",
+            spill_dir=tmp_dir,
+            spill_filename=f"logos_hw_verify_{mode}.json",
+        )
+
+
 # Exposed separately from TOOLS to preserve compatibility with existing board-only MCP suites.
 EDA_LENS_TOOLS = {
     "rtl_hierarchy_and_ports": Tool(
@@ -532,5 +674,27 @@ EDA_LENS_TOOLS = {
             "master_seed": {"type": "integer", "minimum": 0},
         },
         required=("project", "spec_path"),
+    ),
+    "logos_hw_verify": Tool(
+        run=logos_hw_verify_tool,
+        scope=READ,
+        description=(
+            "ADR-0021 Morphe <-> Logos (:8300) formal hardware verification bridge: "
+            "pack-hw-security-v1 CDC/taint/trojan check, SymbiYosys+Bitwuzla SVA/eqy LEC "
+            "with cover vacuity gate & logos.envelope-v1, Clingo PCB power-tree check, "
+            "and folded Glossa emit-rdl under 2 KiB."
+        ),
+        inputs={
+            "candidate": CANDIDATE,
+            "mode": {
+                "type": "string",
+                "enum": ["hw_security", "sva_lec", "pcb_power_tree", "emit_rdl"],
+            },
+            "target_path": {"type": "string", "maxLength": 200},
+            "gate_netlist_path": {"type": "string", "maxLength": 200},
+            "proof_receipt_path": {"type": "string", "maxLength": 200},
+            "depth": {"type": "integer", "minimum": 1, "maximum": 128},
+        },
+        required=("project", "mode", "target_path"),
     ),
 }
